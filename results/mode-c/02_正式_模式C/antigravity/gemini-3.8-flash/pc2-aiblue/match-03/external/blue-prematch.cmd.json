@@ -1,0 +1,10 @@
+{
+  "thought": "第3場決勝局配兵戰術優化：維持1重裝(35)+2機器狗(40)+1工蜂(15)=90點高戰力組合。關鍵戰術革新：B4維修工蜂開局定格於C2主營後方安全區，杜絕前兩場前線陣亡問題，作為後方醫療基地；B1重裝與B2/B3雙狗開局全速搶佔F4(P3)陰眼中繼點，隨後堅守H4北橋隘口不讓敵踏進己方半場；主營雷達鎖定K7監視敵軍主力。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "type": "heavy", "target_grid": "P3", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "type": "dog", "target_grid": "P3", "stance": "advance", "focus": "support", "retreat_hp": 25 },
+    { "type": "dog", "target_grid": "P3", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "type": "repair", "target_grid": "C2", "stance": "evade", "focus": "support", "retreat_hp": 30 }
+  ]
+}

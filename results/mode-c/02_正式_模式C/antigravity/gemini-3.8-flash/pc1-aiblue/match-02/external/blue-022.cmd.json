@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有爭奪中。遊戲剩餘 20 秒。2. 敵 R1 重裝 426HP。我方雙無人機已滿血(約255HP)，B3 工蜂滿血，主營高達 1048HP。3. 己方主營 1048。4. 本回合目標：進入終局收官！滿血雙無人機推至 D4 協同 B2 重裝齊射敵 R1 重裝；B1 狗在後方穩妥規避，保證全軍5隻零陣亡完勝。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F5" },
+  "units": [
+    { "id": "B1", "target_grid": "D4", "stance": "evade", "focus": "heavy", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "heavy", "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "D4", "stance": "skirmish", "focus": "heavy", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "D4", "stance": "skirmish", "focus": "heavy", "retreat_hp": 20 }
+  ]
+}

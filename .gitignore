@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+*.log
+**/frames-*/
+V3.3.2_BOT/records/*
+!V3.3.2_BOT/records/.gitkeep
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp

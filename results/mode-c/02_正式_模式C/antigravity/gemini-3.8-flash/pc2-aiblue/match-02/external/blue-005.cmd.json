@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有且解除爭奪，即將發射軌道打擊；RL2(K7)敵方持有。2.敵R4已被擊殺，R5無人機僅剩61血在F2，R2殘狗229血在D3。己方B1近滿血(958血)，B3(288血)，B2(46血)退回營地。3.己方主營2040，focus_fire直接轟殺近身D3之敵狗。4.主要目標：B2退守B2回血保命；B3與B1配合主營砲火切換focus low_hp，瞬間撲殺61血R5無人機與229血R2狗。",
+  "hq": { "mode": "focus_fire", "radar_grid": "D3" },
+  "units": [
+    { "id": "B1", "target_grid": "E3", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B3", "target_grid": "E3", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

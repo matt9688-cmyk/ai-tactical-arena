@@ -1,0 +1,545 @@
+diff --git a/new/v33/CHANGELOG-V3.3.2.md b/new/v33/CHANGELOG-V3.3.2.md
+new file mode 100644
+index 0000000..03d95ab
+--- /dev/null
++++ b/new/v33/CHANGELOG-V3.3.2.md
+@@ -0,0 +1,63 @@
++# AI 視覺戰術沙盤競技場 — V3.3.2 修改紀錄
++
++| 項目 | 內容 |
++|---|---|
++| 版本 | V3.3.2（基底：V3.3.1） |
++| 日期 | 2026-11-30（台北時間） |
++| 修改者 | Claude（Opus 5.5），依 Matt 指示 |
++| 目標 | 第二部分（Gemini 4 Hydrogen vs Gemini 4 Neon）前置：正確記錄思考 token、可設定思考強度、每場估算費用 |
++| 伺服器 / 引擎 | **未改動** |
++| 完整差異 | `V3.3.1-to-V3.3.2.patch` |
++
++---
++
++## 1. 起因
++
++V3.3.1 的 24 場實測中，Gemini 回傳的 `candidatesTokenCount` **不含思考 token**（Gemini 另外以 `thoughtsTokenCount` 回報），所以紀錄中的輸出 token 偏低；而思考 token 按輸出計費，是成本和延遲的主要來源之一。Gemini 4 Neon 預設的思考量可能很高，若不記錄，費用會被嚴重低估。
++
++---
++
++## 2. 修改清單
++
++| 編號 | 檔案 | 內容 |
++|---|---|---|
++| V332-01 | `agents/vision_agent.mjs` | 記錄 `thoughtTokens`（Gemini：`thoughtsTokenCount`；OpenAI：`reasoning_tokens`，已含在 completion 內，不重複計費）與 `cachedTokens`（Gemini：`cachedContentTokenCount`；OpenAI：`cached_tokens`；Anthropic：`cache_read_input_tokens`） |
++| V332-02 | `agents/vision_agent.mjs` | 新增 `AI_THINKING_LEVEL`：有設定時送出 `generationConfig.thinkingConfig.thinkingLevel`，沒設定就用模型預設；`start` 紀錄中記下這個值 |
++| V332-03 | `agents/vision_agent.mjs` | 費用估算：內建 `gemini-4-hydrogen`（1.50 / 7.50 / 快取 0.075）與 `gemini-4-neon`（3.00 / 15.00 / 快取 0.15）的公開牌價（USD / 1M，2026-11 查詢），可用 `AI_PRICE_INPUT`、`AI_PRICE_OUTPUT`、`AI_PRICE_CACHED` 覆寫；每次呼叫記錄 `costUsd`；未知模型不計費（顯示 `-`） |
++| V332-04 | `tools/run_series.mjs` | `match.md` 的 AI 統計表新增「思考強度」「輸入 / 快取 / 輸出 / 思考 token」「估算費用」；`series-summary.md` 新增每場費用與合計 |
++| V332-05 | `tools/run_matrix.mjs` | 穩定度表新增「場均思考 token」「估算費用（合計）」，總表新增費用合計 |
++| V332-06 | `PART2_RUNBOOK.md` | 新增：第二部分執行手冊（試跑 → 挑戰 PC2 → AI 對 AI、回報格式、費用估算） |
++
++---
++
++## 3. 測試
++
++| 測試 | 內容 | 結果 |
++|---|---|---|
++| V31-1 ~ V331-5 | 既有 25 項 | 25/25 |
++| V332-1 | 牌價預設、環境變數覆寫、未知模型不計費；費用公式（快取打折、思考按輸出計、OpenAI 不重複計） | ✅ |
++| V332-2 | 模擬 Gemini API：有設定時送出 `thinkingLevel`、沒設定時不送；正確讀取思考與快取 token；金鑰放在標頭而不是網址；單次 Neon 呼叫費用約 US$0.035 | ✅ |
++| V332-3 | AI 對 AI（兩個 mock，雙方各自的環境變數）：兩方都有紀錄、名稱正確、0 違規、傷害分析可重現 | ✅ |
++| **合計** | | **28/28**（約 152 秒） |
++
++反向驗證：讓費用計算漏掉思考 token → V332-1、V332-2 失敗（符合預期），已還原。本輪沒有修改任何既有測試。
++
++---
++
++## 4. 限制
++
++| 項目 | 說明 |
++|---|---|
++| 沒有真實模型 | 雲端環境連不到 Gemini API；`thinkingLevel` 的可用值與兩個新模型的實際思考量，要由 Neon 試跑確認 |
++| 牌價會變 | 內建牌價為 2026-11 的公開價格；費用估算僅供參考，實際以 Google 帳單為準 |
++| 隱性快取 | 是否命中由 Google 決定，無法事先保證 |
++
++---
++
++## 5. 檔案清單
++
++| 檔案 | 狀態 |
++|---|---|
++| `agents/vision_agent.mjs`、`tools/run_series.mjs`、`tools/run_matrix.mjs`、`tests/v33.test.mjs` | 修改 |
++| `PART2_RUNBOOK.md`、`CHANGELOG-V3.3.2.md`、`V3.3.1-to-V3.3.2.patch` | 新增 |
++| 其他 | 與 V3.3.1 相同 |
+diff --git a/new/v33/PART2_RUNBOOK.md b/new/v33/PART2_RUNBOOK.md
+new file mode 100644
+index 0000000..0f98c59
+--- /dev/null
++++ b/new/v33/PART2_RUNBOOK.md
+@@ -0,0 +1,136 @@
++# 第二部分執行手冊：Gemini 4 Hydrogen vs Gemini 4 Neon
++
++| 項目 | 內容 |
++|---|---|
++| 版本 | V3.3.2（2026-11-30） |
++| 執行者 | Gemini 4 Neon（Antigravity，本機） |
++| 對戰模型 | `gemini-4-hydrogen`、`gemini-4-neon`（Gemini API 模型 ID） |
++| 模式 | 純視覺（只看圖）＋ 戰術提示詞 `AI_STRATEGY_PROMPT.md`，地圖 `taiji`（100 對 100、對稱） |
++| 場次 | ① 各模型挑戰 PC2：每個模型 6 場（藍紅各 3）② AI 對 AI：6 場（藍紅對調各 3） |
++| 預估時間 | 約 1 小時 45 分鐘（依序執行，不要平行） |
++| 預估費用 | US$15–45（見第 5 節），上限建議 US$50 |
++
++---
++
++## 0. 前置
++
++| 步驟 | 指令 / 動作 | 通過條件 |
++|---|---|---|
++| 0-1 | 把 Drive `V3.3.2/` 的檔案覆蓋到 `v33/`（不需要重新 `npm install`） | — |
++| 0-2 | `node --test v33/tests/v33.test.mjs` | **28/28** |
++| 0-3 | 在 Google AI Studio / Cloud Billing 設定預算提醒（建議 US$50） | 已設定 |
++| 0-4 | 設定環境變數（PowerShell）：<br>`$env:AI_PROVIDER="gemini"`<br>`$env:GEMINI_API_KEY="<金鑰>"`<br>`$env:AI_TIMEOUT_MS="45000"`<br>`$env:AI_THINKING_LEVEL="low"` | — |
++
++**關於 `AI_THINKING_LEVEL`**：雙方必須用同一個設定，比較才公平。建議 `low`，原因是即時戰鬥中思考越久，指令就越晚生效，而且思考 token 按輸出計費。若 API 回 HTTP 400 不接受這個值，請改用文件上的正確值；如果模型不支援，就移除這個變數（雙方都要移除），並在報告中註明。
++
++---
++
++## 1. 試跑（每個模型 1 場，確認設定）
++
++```powershell
++$A = "node v33/agents/vision_agent.mjs"
++node v33/tools/run_series.mjs --matches 1 --map taiji --blue $A --red pc2 `
++  --blue-env "AI_MODEL=gemini-4-hydrogen,AGENT_NAME=gemini-4-hydrogen" --out v33/records/part2-smoke-hydrogen
++node v33/tools/run_series.mjs --matches 1 --map taiji --blue $A --red pc2 `
++  --blue-env "AI_MODEL=gemini-4-neon,AGENT_NAME=gemini-4-neon" --out v33/records/part2-smoke-neon
++```
++
++在 `match-01/match.md` 的「AI 統計」表檢查：
++
++| 檢查項目 | 通過條件 | 不通過時 |
++|---|---|---|
++| 錯誤 | 0 | 看 `agent-blue.jsonl` 的 `error` 欄位（模型 ID、金鑰、思考強度的參數值） |
++| 違規收到 JSON | 0 | 停止，回報 |
++| 思考強度 | 顯示 `low` | 確認環境變數 |
++| 思考 token | 有數字（不是 0） | 若一直是 0，可能代表模型沒回報；照常進行，報告中註明 |
++| 平均延遲 | 建議 < 15 秒 | 超過就回報，先不要進行第 2 步 |
++| 估算費用 | 有金額 | 若顯示 `-`，請檢查模型 ID 是否完全等於 `gemini-4-hydrogen` / `gemini-4-neon` |
++
++---
++
++## 2. 挑戰 PC2（每個模型 6 場）
++
++```powershell
++node v33/tools/run_matrix.mjs --map taiji --opponents pc2 --sides blue,red --matches 3 `
++  --env "AI_MODEL=gemini-4-hydrogen,AGENT_NAME=gemini-4-hydrogen" --out v33/records/part2-bot-hydrogen
++node v33/tools/run_matrix.mjs --map taiji --opponents pc2 --sides blue,red --matches 3 `
++  --env "AI_MODEL=gemini-4-neon,AGENT_NAME=gemini-4-neon" --out v33/records/part2-bot-neon
++```
++
++選 PC2 的原因：上一輪 PC1 和 PC2 強度差不多，而且 V3.3.1 有 `gemini-3.5-flash` 對 PC2 的紀錄（有提示詞：6 場 3 勝），可以直接比較。
++
++---
++
++## 3. AI 對 AI（6 場，藍紅對調）
++
++```powershell
++$A = "node v33/agents/vision_agent.mjs"
++# Hydrogen 藍、Neon 紅
++node v33/tools/run_series.mjs --matches 3 --map taiji --blue $A --red $A `
++  --blue-env "AI_MODEL=gemini-4-hydrogen,AGENT_NAME=gemini-4-hydrogen" `
++  --red-env  "AI_MODEL=gemini-4-neon,AGENT_NAME=gemini-4-neon" --out v33/records/part2-aivai-hydrogen-blue
++# Neon 藍、Hydrogen 紅
++node v33/tools/run_series.mjs --matches 3 --map taiji --blue $A --red $A `
++  --blue-env "AI_MODEL=gemini-4-neon,AGENT_NAME=gemini-4-neon" `
++  --red-env  "AI_MODEL=gemini-4-hydrogen,AGENT_NAME=gemini-4-hydrogen" --out v33/records/part2-aivai-neon-blue
++```
++
++兩方共用同一把 `GEMINI_API_KEY` 即可（模型用 `--blue-env` / `--red-env` 分開指定）。
++
++---
++
++## 4. 回報格式
++
++請把以下 6 份總表與這份彙整一起放到 Drive `V3.3.2/records/`：
++
++| 來源 | 檔案 |
++|---|---|
++| 試跑 | `part2-smoke-*/series-summary.md` |
++| 挑戰 PC2 | `part2-bot-*/matrix-summary.md` |
++| AI 對 AI | `part2-aivai-*/series-summary.md` |
++
++彙整表：
++
++| 指標 | Hydrogen | Neon |
++|---|---:|---:|
++| 對 PC2：勝-負-和（6 場） | | |
++| 對 PC2：平均評分 | | |
++| 對 PC2：持有中繼點（場均秒數） | | |
++| AI 對 AI：勝場（6 場，含藍／紅分開） | | |
++| AI 對 AI：平均評分 | | |
++| 平均延遲 | | |
++| 場均思考 token | | |
++| 估算費用合計（13 場） | | |
++| Google 帳單實際費用（隔天查） | | |
++
++---
++
++## 5. 費用估算（依 V3.3.1 實測資料推估）
++
++**實測基準**（`gemini-3.5-flash`，24 場）：每次呼叫約 5,760 個輸入 token（規則書＋圖片），加上戰術提示詞約 6,900；可見輸出約 400；240 秒一場約 18 次決策＋1 次開局。**這批紀錄沒有記錄思考 token**（V3.3.2 才補上），所以思考量只能用假設的範圍。
++
++**牌價**（USD / 1M tokens，Standard，2026-11；思考 token 按輸出計費）：
++
++| 模型 | 輸入 | 輸出（含思考） | 快取輸入 |
++|---|---:|---:|---:|
++| gemini-4-hydrogen | 1.50 | 7.50 | 0.075 |
++| gemini-4-neon | 3.00 | 15.00 | 0.15 |
++
++**每場（一方 AI、240 秒）估算：**
++
++| 每次呼叫的思考 token | Hydrogen / 場 | Neon / 場 |
++|---|---:|---:|
++| 約 500（low） | US$0.32–0.43 | US$0.65–0.85 |
++| 約 2,000（medium） | US$0.54–0.71 | US$1.08–1.42 |
++| 約 6,000（high） | US$1.11–1.46 | US$2.22–2.92 |
++
++（範圍＝每場 19–25 次呼叫；思考越少、回應越快，決策次數會越多）
++
++**整個第二部分**（每個模型 1 場試跑＋6 場挑戰 PC2＋6 場 AI 對 AI＝13 場）：
++
++| 情境 | Hydrogen | Neon | 合計 |
++|---|---:|---:|---:|
++| low 思考 | 約 US$5 | 約 US$10 | **約 US$15** |
++| high 思考 | 約 US$14 | 約 US$29 | **約 US$43** |
++
++可能更便宜的因素：規則書是每次都相同的前綴，若命中隱性快取（implicit caching），這部分輸入只收約 5%。可能更貴的因素：模型預設的思考量比假設的高、或重跑失敗的場次。**實際費用以 Google 帳單為準**；V3.3.2 起每場紀錄都有估算值，可以和帳單對照。
+diff --git a/old/v33/agents/vision_agent.mjs b/new/v33/agents/vision_agent.mjs
+index 3f37dc2..acfb586 100644
+--- a/old/v33/agents/vision_agent.mjs
++++ b/new/v33/agents/vision_agent.mjs
+@@ -19,6 +19,8 @@
+  *   AGENT_FRAMES_DIR  每次決策當下看到的圖片存放資料夾（選填）
+  *   RULES_PATH    規則書路徑（預設 v33/AI_COMMANDER_RULES.md）
+  *   STRATEGY_PATH 戰術提示詞路徑，接在規則書之後（選填；設為 none 表示不用）
++ *   AI_THINKING_LEVEL  Gemini 思考強度（選填，例 low / medium / high；不設則用模型預設）
++ *   AI_PRICE_INPUT / AI_PRICE_OUTPUT / AI_PRICE_CACHED  USD / 1M tokens，覆寫內建牌價（用於紀錄中的費用估算）
+  */
+ import crypto from 'node:crypto';
+ import fs from 'node:fs';
+@@ -150,6 +152,44 @@ async function postJson(url, headers, body, timeoutMs) {
+   }
+ }
+ 
++/**
++ * V3.3.2: Gemini generationConfig。AI_THINKING_LEVEL 有設定時才送 thinkingConfig.thinkingLevel
++ * （例：low / medium / high；可用值以 Google 該模型的 API 文件為準，不接受時伺服器會回錯誤並記錄在 JSONL）。
++ */
++export function buildGeminiGenerationConfig(thinkingLevel) {
++  const gc = { responseMimeType: 'application/json', temperature: 0.4 };
++  if (thinkingLevel) gc.thinkingConfig = { thinkingLevel: String(thinkingLevel) };
++  return gc;
++}
++
++/**
++ * V3.3.2: 公開牌價預設值（USD / 1M tokens，2026-11 查詢；價格可能變動，請以 AI_PRICE_* 環境變數覆寫）。
++ * 來源：Google Gemini API 定價頁（第三方整理：apidog、layer3labs 等）。
++ */
++export const PRICE_PRESETS = {
++  'gemini-4-hydrogen': { input: 1.5, output: 7.5, cached: 0.075 },
++  'gemini-4-neon': { input: 3.0, output: 15.0, cached: 0.15 },
++};
++
++export function resolvePrice(model, env = process.env) {
++  const preset = PRICE_PRESETS[model] || null;
++  const num = (v) => (v === undefined || v === '' ? null : Number(v));
++  const input = num(env.AI_PRICE_INPUT) ?? preset?.input ?? null;
++  const output = num(env.AI_PRICE_OUTPUT) ?? preset?.output ?? null;
++  const cached = num(env.AI_PRICE_CACHED) ?? preset?.cached ?? input;
++  if (input === null || output === null) return null;
++  return { input, output, cached, source: env.AI_PRICE_INPUT || env.AI_PRICE_OUTPUT ? 'env' : 'preset' };
++}
++
++/** 單次呼叫估算費用（USD）。思考 token 按輸出計費；已含在 completion 內的供應商不重複計算。 */
++export function estimateCostUsd(usage, price) {
++  if (!price || !usage) return null;
++  const prompt = Number(usage.promptTokens) || 0;
++  const cached = Math.min(prompt, Number(usage.cachedTokens) || 0);
++  const out = (Number(usage.completionTokens) || 0) + (usage.thoughtsIncludedInCompletion ? 0 : Number(usage.thoughtTokens) || 0);
++  return ((prompt - cached) * price.input + cached * price.cached + out * price.output) / 1e6;
++}
++
+ export function createModelClient(cfg) {
+   const provider = cfg.provider || 'mock';
+   const model = cfg.model || '';
+@@ -165,7 +205,7 @@ export function createModelClient(cfg) {
+         {
+           systemInstruction: { parts: [{ text: system }] },
+           contents: [{ role: 'user', parts: [{ text }, { inlineData: { mimeType: 'image/jpeg', data: imageB64 } }] }],
+-          generationConfig: { responseMimeType: 'application/json', temperature: 0.4 },
++          generationConfig: buildGeminiGenerationConfig(cfg.thinkingLevel),
+         },
+         timeoutMs
+       );
+@@ -173,6 +213,9 @@ export function createModelClient(cfg) {
+         text: (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join(''),
+         promptTokens: data.usageMetadata?.promptTokenCount ?? null,
+         completionTokens: data.usageMetadata?.candidatesTokenCount ?? null,
++        // V3.3.2: Gemini 的思考 token 另外回報（thoughtsTokenCount），按輸出計費
++        thoughtTokens: data.usageMetadata?.thoughtsTokenCount ?? 0,
++        cachedTokens: data.usageMetadata?.cachedContentTokenCount ?? 0,
+       };
+     };
+   }
+@@ -202,7 +245,11 @@ export function createModelClient(cfg) {
+       return {
+         text: data.choices?.[0]?.message?.content || '',
+         promptTokens: data.usage?.prompt_tokens ?? null,
++        // OpenAI 的 completion_tokens 已包含推理 token，這裡另外記錄只供參考、不重複計費
+         completionTokens: data.usage?.completion_tokens ?? null,
++        thoughtTokens: data.usage?.completion_tokens_details?.reasoning_tokens ?? 0,
++        thoughtsIncludedInCompletion: true,
++        cachedTokens: data.usage?.prompt_tokens_details?.cached_tokens ?? 0,
+       };
+     };
+   }
+@@ -230,8 +277,9 @@ export function createModelClient(cfg) {
+       );
+       return {
+         text: (data.content || []).filter((c) => c.type === 'text').map((c) => c.text).join(''),
+-        promptTokens: data.usage?.input_tokens ?? null,
++        promptTokens: (data.usage?.input_tokens ?? 0) + (data.usage?.cache_read_input_tokens ?? 0),
+         completionTokens: data.usage?.output_tokens ?? null,
++        cachedTokens: data.usage?.cache_read_input_tokens ?? 0,
+       };
+     };
+   }
+@@ -364,7 +412,9 @@ async function main() {
+     apiKey,
+     baseUrl: process.env.AI_BASE_URL,
+     timeoutMs: Number(process.env.AI_TIMEOUT_MS) || 25000,
++    thinkingLevel: process.env.AI_THINKING_LEVEL || '',
+   });
++  const price = provider === 'mock' ? null : resolvePrice(model);
+   const agentName = process.env.AGENT_NAME || `${provider}:${model}`;
+   const rulesPath = process.env.RULES_PATH || path.join(__dirname, '..', 'AI_COMMANDER_RULES.md');
+   // V3.3.1: 規則書之後可接一份戰術提示詞（STRATEGY_PATH；設為 none 則不使用）
+@@ -395,6 +445,8 @@ async function main() {
+     rulesSha,
+     strategyFile: strategyPath ? path.basename(strategyPath) : null,
+     strategySha,
++    thinkingLevel: process.env.AI_THINKING_LEVEL || null,
++    price, // USD / 1M tokens（null＝未知，紀錄中不計費用）
+   });
+ 
+   const ws = new WebSocket(`${baseWs}/ws`);
+@@ -439,6 +491,9 @@ async function main() {
+       entry.latencyMs = Date.now() - t0;
+       entry.promptTokens = res.promptTokens;
+       entry.completionTokens = res.completionTokens;
++      entry.thoughtTokens = res.thoughtTokens ?? 0;
++      entry.cachedTokens = res.cachedTokens ?? 0;
++      entry.costUsd = estimateCostUsd(res, price);
+       entry.rawText = String(res.text || '').slice(0, 2000);
+       const parsed = extractJson(res.text);
+       if (kind === 'prematch') {
+diff --git a/old/v33/tests/v33.test.mjs b/new/v33/tests/v33.test.mjs
+index a5d9b99..b0f90cd 100644
+--- a/old/v33/tests/v33.test.mjs
++++ b/new/v33/tests/v33.test.mjs
+@@ -14,7 +14,17 @@ import { clipSegmentToRevealed, serializeStateForRole } from '../roomManager.js'
+ import { spawn } from 'node:child_process';
+ import { getDefaultPreMatch } from '../../v3/src/pcCommander.js';
+ import { createHeadlessRenderer, buildTeamViewEngine } from '../vision/headlessRenderer.mjs';
+-import { sanitizePreMatch, sanitizeCommand, extractJson, findVisionViolation, buildSystemPrompt } from '../agents/vision_agent.mjs';
++import {
++  sanitizePreMatch,
++  sanitizeCommand,
++  extractJson,
++  findVisionViolation,
++  buildSystemPrompt,
++  createModelClient,
++  estimateCostUsd,
++  resolvePrice,
++  buildGeminiGenerationConfig,
++} from '../agents/vision_agent.mjs';
+ import { analyzeHqDamage, damageReportMd } from '../tools/analyze_damage.mjs';
+ import { decidePcCommand } from '../../v3/src/pcCommander.js';
+ import { loadImage } from '@napi-rs/canvas';
+@@ -1404,3 +1414,86 @@ test('V331-5: run_matrix (PC1 × AI blue/red, 1 match each, --no-strategy) write
+   assert.equal(rec.strategy, null, '--no-strategy is honoured');
+   await fs.rm(out, { recursive: true, force: true });
+ });
++
++// ============================================================================
++// V3.3.2 測試：思考 token、思考強度、費用估算（2026-11-30）
++// ============================================================================
++
++test('V332-1: price presets, env override and cost formula (thinking billed as output, cache discounted)', () => {
++  const h = resolvePrice('gemini-4-hydrogen', {});
++  assert.deepEqual({ i: h.input, o: h.output, c: h.cached, src: h.source }, { i: 1.5, o: 7.5, c: 0.075, src: 'preset' });
++  const n = resolvePrice('gemini-4-neon', {});
++  assert.equal(n.input, 3);
++  assert.equal(n.output, 15);
++  assert.equal(resolvePrice('unknown-model', {}), null, 'unknown model without env price → no cost');
++  const o = resolvePrice('gemini-4-neon', { AI_PRICE_INPUT: '2', AI_PRICE_OUTPUT: '10' });
++  assert.deepEqual({ i: o.input, o: o.output, c: o.cached, src: o.source }, { i: 2, o: 10, c: 0.15, src: 'env' });
++
++  // 6,000 input (1,000 cached) + 400 visible + 2,000 thinking on Neon
++  const gem = estimateCostUsd({ promptTokens: 6000, cachedTokens: 1000, completionTokens: 400, thoughtTokens: 2000 }, n);
++  assert.ok(Math.abs(gem - (5000 * 3 + 1000 * 0.15 + 2400 * 15) / 1e6) < 1e-12);
++  // OpenAI-style: reasoning already inside completion → not double counted
++  const oai = estimateCostUsd({ promptTokens: 6000, completionTokens: 2400, thoughtTokens: 2000, thoughtsIncludedInCompletion: true }, n);
++  assert.ok(Math.abs(oai - (6000 * 3 + 2400 * 15) / 1e6) < 1e-12);
++  assert.equal(estimateCostUsd({ promptTokens: 1 }, null), null);
++});
++
++test('V332-2: Gemini client sends thinkingLevel only when set, and parses thought/cached tokens', async (t) => {
++  const realFetch = globalThis.fetch;
++  t.after(() => (globalThis.fetch = realFetch));
++  const bodies = [];
++  globalThis.fetch = async (url, init) => {
++    bodies.push({ url: String(url), headers: init.headers, body: JSON.parse(init.body) });
++    return new Response(
++      JSON.stringify({
++        candidates: [{ content: { parts: [{ text: '{"units":[]}' }] } }],
++        usageMetadata: { promptTokenCount: 6100, candidatesTokenCount: 380, thoughtsTokenCount: 1500, cachedContentTokenCount: 4096 },
++      }),
++      { status: 200, headers: { 'Content-Type': 'application/json' } }
++    );
++  };
++  const low = createModelClient({ provider: 'gemini', model: 'gemini-4-neon', apiKey: 'k', thinkingLevel: 'low' });
++  const res = await low({ system: 'S', text: 'T', imageB64: 'AAA' });
++  assert.equal(res.thoughtTokens, 1500);
++  assert.equal(res.cachedTokens, 4096);
++  assert.equal(res.completionTokens, 380);
++  assert.ok(bodies[0].url.endsWith('/models/gemini-4-neon:generateContent'));
++  assert.equal(bodies[0].headers['x-goog-api-key'], 'k', 'key sent in header, not in URL');
++  assert.ok(!bodies[0].url.includes('key='));
++  assert.deepEqual(bodies[0].body.generationConfig.thinkingConfig, { thinkingLevel: 'low' });
++  assert.equal(bodies[0].body.contents[0].parts[1].inlineData.mimeType, 'image/jpeg');
++
++  const def = createModelClient({ provider: 'gemini', model: 'gemini-4-hydrogen', apiKey: 'k' });
++  await def({ system: 'S', text: 'T', imageB64: 'AAA' });
++  assert.equal(bodies[1].body.generationConfig.thinkingConfig, undefined, 'no thinkingConfig → model default');
++  assert.deepEqual(buildGeminiGenerationConfig(''), { responseMimeType: 'application/json', temperature: 0.4 });
++
++  const cost = estimateCostUsd(res, resolvePrice('gemini-4-neon', {}));
++  assert.ok(cost > 0.03 && cost < 0.04, `one Neon call with 1.5k thinking ≈ US$0.035, got ${cost}`);
++});
++
++test('V332-3: AI vs AI (two mock agents with per-side env) — both sides recorded, names distinct, 0 violations', async () => {
++  const out = await fs.mkdtemp(path.join(os.tmpdir(), 'v332-aivai-'));
++  const agent = `node ${path.resolve('v33/agents/vision_agent.mjs')}`;
++  const res = await runNode(
++    [
++      path.resolve('v33/tools/run_series.mjs'),
++      '--matches', '1', '--map', 'taiji', '--tick', '8', '--out', out,
++      '--blue', agent, '--red', agent,
++      '--blue-env', 'AI_PROVIDER=mock,AGENT_NAME=mock-hydrogen',
++      '--red-env', 'AI_PROVIDER=mock,AGENT_NAME=mock-neon',
++    ],
++    {}
++  );
++  assert.equal(res.code, 0, res.out.slice(-2000));
++  const rec = JSON.parse(await fs.readFile(path.join(out, 'match-01', 'match.json'), 'utf8'));
++  assert.deepEqual(rec.aiTeams, ['blue', 'red']);
++  assert.equal(rec.agentStats.blue.agent, 'mock-hydrogen');
++  assert.equal(rec.agentStats.red.agent, 'mock-neon');
++  assert.equal(rec.agentStats.blue.violations + rec.agentStats.red.violations, 0);
++  assert.ok(rec.agentStats.blue.decisions >= 3 && rec.agentStats.red.decisions >= 3);
++  assert.equal(rec.damage.reproduced, true);
++  const md = await fs.readFile(path.join(out, 'match-01', 'match.md'), 'utf8');
++  assert.ok(md.includes('| 藍方 | mock-hydrogen |') && md.includes('| 紅方 | mock-neon |'));
++  await fs.rm(out, { recursive: true, force: true });
++});
+diff --git a/old/v33/tools/run_matrix.mjs b/new/v33/tools/run_matrix.mjs
+index 35e509b..70a7e0b 100644
+--- a/old/v33/tools/run_matrix.mjs
++++ b/new/v33/tools/run_matrix.mjs
+@@ -136,6 +136,8 @@ function aggregate(c) {
+     invalid: ms.reduce((s, m) => s + (st(m).invalid || 0), 0),
+     errors: ms.reduce((s, m) => s + (st(m).errors || 0), 0),
+     violations: ms.reduce((s, m) => s + (st(m).violations || 0), 0),
++    thoughtTokens: avg(ms.map((m) => st(m).thoughtTokens).filter(Number.isFinite)),
++    cost: ms.some((m) => Number.isFinite(st(m).costUsd)) ? ms.reduce((s, m) => s + (Number(st(m).costUsd) || 0), 0) : null,
+     agent: ms.find((m) => st(m).agent) ? st(ms.find((m) => st(m).agent)).agent : '',
+   };
+ }
+@@ -156,6 +158,7 @@ const md = [
+   `| 組合 | 對手 ${opt.opponents.map((p) => p.toUpperCase()).join('、')} × AI 在 ${opt.sides.map((s) => (s === 'blue' ? '藍方' : '紅方')).join('、')}，每組 ${opt.matches} 場 |`,
+   `| 總計 | ${all.length} 場完成（AI 勝 ${allWins}），${rows.reduce((s, r) => s + r.agg.failed, 0)} 場失敗 |`,
+   `| tick | ${opt.tick}ms${opt.tick < 50 ? '（加速，僅供流程測試，結果不代表實力）' : '（正常速度）'} |`,
++  `| 估算費用合計 | ${rows.some((r) => r.agg.cost !== null) ? `US$${rows.reduce((s, r) => s + (r.agg.cost || 0), 0).toFixed(3)}（依 token 與牌價估算，實際以 Google 帳單為準）` : '-'} |`,
+   '',
+   '## 勝負與評分',
+   '',
+@@ -177,9 +180,9 @@ const md = [
+   '',
+   '## AI 執行穩定度（場均／合計）',
+   '',
+-  '| 組合 | 場均決策次數 | 平均延遲 | 格式不合法（合計） | 錯誤（合計） | 違規收到 JSON（合計） |',
+-  '|---|---:|---:|---:|---:|---:|',
+-  ...rows.map((r) => `| ${r.id} | ${fmt(r.agg.decisions, 1)} | ${fmt(r.agg.latency)}ms | ${r.agg.invalid} | ${r.agg.errors} | ${r.agg.violations} |`),
++  '| 組合 | 場均決策次數 | 平均延遲 | 場均思考 token | 格式不合法（合計） | 錯誤（合計） | 違規收到 JSON（合計） | 估算費用（合計） |',
++  '|---|---:|---:|---:|---:|---:|---:|---:|',
++  ...rows.map((r) => `| ${r.id} | ${fmt(r.agg.decisions, 1)} | ${fmt(r.agg.latency)}ms | ${fmt(r.agg.thoughtTokens)} | ${r.agg.invalid} | ${r.agg.errors} | ${r.agg.violations} | ${r.agg.cost === null ? '-' : `US$${r.agg.cost.toFixed(3)}`} |`),
+   '',
+   '「AI 持有中繼點」為場均持有秒數；太極地圖有兩個中繼點，兩個都持有時秒數會重複計算。',
+   '',
+diff --git a/old/v33/tools/run_series.mjs b/new/v33/tools/run_series.mjs
+index 9dd8c6e..d4f709a 100644
+--- a/old/v33/tools/run_series.mjs
++++ b/new/v33/tools/run_series.mjs
+@@ -145,6 +145,11 @@ function summarizeAgent(entries) {
+     maxLatencyMs: lat.length ? Math.max(...lat) : null,
+     promptTokens: sum('promptTokens'),
+     completionTokens: sum('completionTokens'),
++    thoughtTokens: sum('thoughtTokens'),
++    cachedTokens: sum('cachedTokens'),
++    // 費用：只有在已知牌價時才有值（mock 或未知模型為 null）
++    costUsd: entries.some((e) => Number.isFinite(e.costUsd)) ? Number(entries.reduce((s, e) => s + (Number(e.costUsd) || 0), 0).toFixed(4)) : null,
++    thinkingLevel: entries.find((e) => e.kind === 'start')?.thinkingLevel ?? null,
+   };
+ }
+ 
+@@ -268,9 +273,9 @@ async function playOne(idx) {
+     damage && !damage.error ? damageReportMd(damage) : `## 主營傷害來源\n\n分析失敗：${damage?.error || '找不到回放'}\n`,
+     '## AI 統計',
+     '',
+-    '| 方 | 決策次數 | 已送出 | 被接受 | 鎖定拒收 | 格式不合法 | 錯誤 | 違規收到 JSON | 開局用預設 | 平均延遲 | 最長延遲 | 輸入/輸出 token |',
+-    '|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---|',
+-    ...Object.entries(agentStats).map(([t, s]) => `| ${t} | ${s.decisions} | ${s.sent} | ${s.accepted} | ${s.lockedRejected} | ${s.invalid} | ${s.errors} | ${s.violations} | ${s.prematchFallback ? '是' : '否'} | ${s.avgLatencyMs ?? '-'}ms | ${s.maxLatencyMs ?? '-'}ms | ${s.promptTokens}/${s.completionTokens} |`),
++    '| 方 | 決策次數 | 已送出 | 被接受 | 鎖定拒收 | 格式不合法 | 錯誤 | 違規收到 JSON | 開局用預設 | 平均延遲 | 最長延遲 | 思考強度 | 輸入 / 快取 / 輸出 / 思考 token | 估算費用 |',
++    '|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---|---|---:|',
++    ...Object.entries(agentStats).map(([t, s]) => `| ${t} | ${s.decisions} | ${s.sent} | ${s.accepted} | ${s.lockedRejected} | ${s.invalid} | ${s.errors} | ${s.violations} | ${s.prematchFallback ? '是' : '否'} | ${s.avgLatencyMs ?? '-'}ms | ${s.maxLatencyMs ?? '-'}ms | ${s.thinkingLevel || '預設'} | ${s.promptTokens} / ${s.cachedTokens} / ${s.completionTokens} / ${s.thoughtTokens} | ${s.costUsd === null ? '-' : `US$${s.costUsd.toFixed(3)}`} |`),
+     '',
+     ...Object.entries(agentDecisions).flatMap(([t, list]) => [
+       `## ${t === 'blue' ? '藍' : '紅'}方 AI 決策紀錄（看到的圖 → 下的參數）`,
+@@ -318,6 +323,12 @@ const aiCell = (x, f) => {
+   return s ? f(s) : '-';
+ };
+ const dmg = (x, t) => x.damage?.teams?.[t];
++const costOf = (x) => {
++  const vals = Object.values(x.agentStats || {}).map((s) => s.costUsd).filter((v) => Number.isFinite(v));
++  return vals.length ? vals.reduce((a, b) => a + b, 0) : null;
++};
++const matchCost = (x) => (costOf(x) === null ? '-' : `US$${costOf(x).toFixed(3)}`);
++const totalCost = results.map(costOf).filter((v) => v !== null);
+ const summary = [
+   `# 連戰總結（${stamp}）`,
+   '',
+@@ -330,13 +341,14 @@ const summary = [
+   `| 戰術提示詞 | ${strategyLabel} |`,
+   `| 場數 | ${opt.matches}（藍勝 ${blueWins}／紅勝 ${redWins}／其他 ${opt.matches - blueWins - redWins}） |`,
+   `| tick | ${opt.tick}ms${opt.tick < 50 ? '（加速，僅供流程測試）' : '（正常速度）'} |`,
++  `| 估算費用合計 | ${totalCost.length ? `US$${totalCost.reduce((a, b) => a + b, 0).toFixed(3)}（依紀錄中的 token 與牌價估算，實際以 Google 帳單為準）` : '-'} |`,
+   '',
+-  '| 場次 | 勝方 | 原因 | 秒數 | 藍評分 | 紅評分 | 藍主營 | 紅主營 | 藍被中繼打擊 | 紅被中繼打擊 | AI 決策 | AI 平均延遲 | 違規 | 紀錄 |',
+-  '|---:|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|',
++  '| 場次 | 勝方 | 原因 | 秒數 | 藍評分 | 紅評分 | 藍主營 | 紅主營 | 藍被中繼打擊 | 紅被中繼打擊 | AI 決策 | AI 平均延遲 | 違規 | 費用（全部 AI） | 紀錄 |',
++  '|---:|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|',
+   ...results.map((x) =>
+     x.error
+-      ? `| ${x.match} | 失敗 | ${x.error} | | | | | | | | | | | |`
+-      : `| ${x.match} | ${x.winner} | ${x.winReason} | ${x.gameSeconds} | ${x.scores?.blue?.total} [${x.scores?.blue?.grade}] | ${x.scores?.red?.total} [${x.scores?.red?.grade}] | ${dmg(x, 'blue')?.endHp ?? '-'} | ${dmg(x, 'red')?.endHp ?? '-'} | ${dmg(x, 'blue')?.relayDamage ?? '-'} | ${dmg(x, 'red')?.relayDamage ?? '-'} | ${aiCell(x, (s) => s.decisions)} | ${aiCell(x, (s) => `${s.avgLatencyMs ?? '-'}ms`)} | ${(x.agentStats.blue?.violations || 0) + (x.agentStats.red?.violations || 0)} | [match-${String(x.match).padStart(2, '0')}/match.md](match-${String(x.match).padStart(2, '0')}/match.md) |`
++      ? `| ${x.match} | 失敗 | ${x.error} | | | | | | | | | | | | |`
++      : `| ${x.match} | ${x.winner} | ${x.winReason} | ${x.gameSeconds} | ${x.scores?.blue?.total} [${x.scores?.blue?.grade}] | ${x.scores?.red?.total} [${x.scores?.red?.grade}] | ${dmg(x, 'blue')?.endHp ?? '-'} | ${dmg(x, 'red')?.endHp ?? '-'} | ${dmg(x, 'blue')?.relayDamage ?? '-'} | ${dmg(x, 'red')?.relayDamage ?? '-'} | ${aiCell(x, (s) => s.decisions)} | ${aiCell(x, (s) => `${s.avgLatencyMs ?? '-'}ms`)} | ${(x.agentStats.blue?.violations || 0) + (x.agentStats.red?.violations || 0)} | ${matchCost(x)} | [match-${String(x.match).padStart(2, '0')}/match.md](match-${String(x.match).padStart(2, '0')}/match.md) |`
+   ),
+   '',
+ ].join('\n');

@@ -1,0 +1,10 @@
+{
+  "thought": "太極雙環開局配置：預算100點使用90點。1重裝+2機器狗+1維修工蜂。機器狗快速搶佔陰眼中繼點F4(P3)，重裝跟進鎖定F4要衝，工蜂隨行治療，主營雷達掃描陽眼中繼點K7掌握敵情。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "type": "heavy", "target_grid": "P3", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "type": "dog", "target_grid": "P3", "stance": "advance", "focus": "support", "retreat_hp": 25 },
+    { "type": "dog", "target_grid": "P3", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "type": "repair", "target_grid": "P3", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

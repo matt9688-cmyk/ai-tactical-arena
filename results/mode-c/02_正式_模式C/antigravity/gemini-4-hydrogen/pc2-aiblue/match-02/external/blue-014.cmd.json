@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持、RL2(K7)紅持 2. 靜電風暴B5-H9涵蓋F5-H6但未涵蓋F4！R2狗剩19血@F5、R4無人機剩15血@D5 3. 主營1140(-120) 4. 目標：B1改回hold守在F4保留45%護甲並收掉R2與R4，B2/B5集火低血量，雙工蜂維持治療",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "D4", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "version": "V3.3.2_BOT-r1",
+  "mode": "C-lockstep",
+  "reportVersion": "bot-report-1",
+  "index": 1,
+  "map": "taiji",
+  "seed": 20261201,
+  "budgets": {
+    "blue": 100,
+    "red": 100
+  },
+  "intervalSec": 10,
+  "players": {
+    "blue": {
+      "spec": "external",
+      "kind": "external",
+      "name": "claude-haiku-5.5-desktop"
+    },
+    "red": {
+      "spec": "pc2",
+      "kind": "pc",
+      "name": "PC2"
+    }
+  },
+  "aiTeams": [
+    "blue"
+  ],
+  "rules": {
+    "file": "BOT_RULES.md",
+    "sha": "3e72272dfb8c"
+  },
+  "strategy": {
+    "file": "BOT_STRATEGY_PROMPT.md",
+    "sha": "d7cea35ba983"
+  },
+  "winner": "blue",
+  "winReason": "藍方摧毀紅方主營",
+  "ticks": 3555,
+  "seconds": 177.8,
+  "hqEnd": {
+    "blue": 2138,
+    "red": 0
+  },
+  "rounds": 17,
+  "wallSec": 375.7,
+  "preMatch": {
+    "red": {
+      "hq": {
+        "mode": "focus_fire",
+        "radar_grid": "K7"
+      },
+      "units": [
+        {
+          "type": "heavy",
+          "target_grid": "J9",
+          "stance": "advance",
+          "focus": "heavy",
+          "retreat_hp": 20
+        },
+        {
+          "type": "dog",
+          "target_grid": "K7",
+          "stance": "advance",
+          "focus": "support",
+          "retreat_hp": 25
+        },
+        {
+          "type": "repair",
+          "target_grid": "J9",
+          "stance": "evade",
+          "focus": "heavy",
+          "retreat_hp": 35
+        },
+        {
+          "type": "drone",
+          "target_grid": "F4",
+          "stance": "skirmish",
+          "focus": "support",
+          "retreat_hp": 20
+        },
+        {
+          "type": "drone",
+          "target_grid": "F4",
+          "stance": "skirmish",
+          "focus": "support",
+          "retreat_hp": 20
+        }
+      ],
+      "thought": "PC 指揮官 Lv.2 戰前部陣完成（預算 100 點）"
+    },
+    "blue": {
+      "thought": "taiji地圖。軌道打擊來源是中繼點，故先搶陰眼中繼點F4（P3）：狗負責佔領，重裝守在P3壓制、以heavy集火；兩隻維修工蜂跟進佔領並回補；無人機開圖偵察陽眼K7與南橋，不交戰。預算：35+20+15+15+15=100。",
+      "hq": {
+        "mode": "radar_pulse",
+        "radar_grid": "K7"
+      },
+      "units": [
+        {
+          "type": "heavy",
+          "target_grid": "P3",
+          "stance": "hold",
+          "focus": "heavy",
+          "retreat_hp": 30
+        },
+        {
+          "type": "dog",
+          "target_grid": "P3",
+          "stance": "advance",
+          "focus": "low_hp",
+          "retreat_hp": 25
+        },
+        {
+          "type": "repair",
+          "target_grid": "P3",
+          "stance": "evade",
+          "focus": "support",
+          "retreat_hp": 35
+        },
+        {
+          "type": "repair",
+          "target_grid": "P6",
+          "stance": "evade",
+          "focus": "support",
+          "retreat_hp": 35
+        },
+        {
+          "type": "drone",
+          "target_grid": "H4",
+          "stance": "evade",
+          "focus": "support",
+          "retreat_hp": 20
+        }
+      ]
+    }
+  },
+  "damage": {
+    "reproduced": true,
+    "recomputed": {
+      "winner": "blue",
+      "winReason": "藍方摧毀紅方主營",
+      "ticks": 3555
+    },
+    "recorded": {
+      "winner": "blue",
+      "winReason": "藍方摧毀紅方主營",
+      "ticks": 3555
+    },
+    "teams": {
+      "blue": {
+        "startHp": 2400,
+        "endHp": 2138,
+        "netLoss": 262,
+        "relayStrikes": 5,
+        "relayDamage": 300,
+        "relayShareOfDamage": 0.967,
+        "otherDamageApprox": 10,
+        "healedApprox": 48,
+        "relayHoldSec": 228.9,
+        "unitsLost": 0
+      },
+      "red": {
+        "startHp": 2400,
+        "endHp": 0,
+        "netLoss": 2400,
+        "relayStrikes": 39,
+        "relayDamage": 2326,
+        "relayShareOfDamage": 0.969,
+        "otherDamageApprox": 74,
+        "healedApprox": 0,
+        "relayHoldSec": 29.8,
+        "unitsLost": 4
+      }
+    },
+    "relays": [
+      {
+        "id": "RL1",
+        "grid": "F4",
+        "name": "陰眼中繼點",
+        "flips": 1,
+        "firstCapture": {
+          "team": "blue",
+          "sec": 13.9
+        },
+        "finalOwner": "blue"
+      },
+      {
+        "id": "RL2",
+        "grid": "K7",
+        "name": "陽眼中繼點",
+        "flips": 2,
+        "firstCapture": {
+          "team": "red",
+          "sec": 83
+        },
+        "finalOwner": "blue"
+      }
+    ],
+    "timeline": [
+      {
+        "sec": 0,
+        "blue": 2400,
+        "red": 2400
+      },
+      {
+        "sec": 30,
+        "blue": 2400,
+        "red": 2220
+      },
+      {
+        "sec": 60,
+        "blue": 2400,
+        "red": 1920
+      },
+      {
+        "sec": 90,
+        "blue": 2324,
+        "red": 1620
+      },
+      {
+        "sec": 120,
+        "blue": 2138,
+        "red": 1200
+      },
+      {
+        "sec": 150,
+        "blue": 2138,
+        "red": 600
+      },
+      {
+        "sec": 178,
+        "blue": 2138,
+        "red": 0
+      }
+    ]
+  },
+  "agentStats": {
+    "blue": {
+      "kind": "external",
+      "agent": "claude-haiku-5.5-desktop",
+      "thinkingLevel": null,
+      "decisions": 17,
+      "valid": 17,
+      "invalid": 0,
+      "errors": 0,
+      "accepted": 17,
+      "deferred": 0,
+      "superseded": 0,
+      "truncated": 0,
+      "prematchFallback": false,
+      "avgLatencyMs": 18302,
+      "maxLatencyMs": 20444,
+      "promptTokens": 0,
+      "cachedTokens": 0,
+      "completionTokens": 0,
+      "thoughtTokens": 0,
+      "costUsd": null
+    },
+    "red": {
+      "kind": "pc",
+      "agent": "PC2"
+    }
+  }
+}

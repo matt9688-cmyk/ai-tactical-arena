@@ -1,0 +1,10 @@
+{
+  "thought": "1.中繼點RL1(F4)己方進度6/10秒，RL2(K7)敵方5.7/10秒。2.敵方R1-R5全現，B2在I6遭3敵圍攻，B4滿血300。3.己方主營2400。4.主要目標：B2規避拉回F4主力身邊，B4後撤至安全格E4提供後方治療避免被集火，B1與B3在F4固守完成中繼點佔領。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B2", "target_grid": "F4", "stance": "evade", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B4", "target_grid": "E4", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

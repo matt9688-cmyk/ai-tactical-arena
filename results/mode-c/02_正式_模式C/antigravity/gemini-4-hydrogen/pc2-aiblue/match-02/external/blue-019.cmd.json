@@ -1,0 +1,11 @@
+{
+  "thought": "1. 雙方各持1中繼點，藍主營679 vs 紅<=600，剩50秒極接近 2. R4殘血61@E6、R3工蜂130@F6、R5(142)@E6、R1重裝@F5；B5滿血@E5、B2(28%)撤往B2 3. 主營679(-60) 4. 目標：B5滿血推進E6追擊殘血R4(61)與R3(130)，B1前壓F5壓制R1，B3/B4守F4治療，B2在repair_aura下回血",
+  "hq": { "mode": "repair_aura", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F5", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade",    "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "E6", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 25 }
+  ]
+}

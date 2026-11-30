@@ -1,0 +1,196 @@
+{
+  "version": "V3.3.2_BOT-r1",
+  "options": {
+    "matches": 3,
+    "map": "taiji",
+    "blue": "external",
+    "red": "pc2",
+    "blueEnv": {
+      "AGENT_NAME": "gemini-3.8-flash-antigravity"
+    },
+    "redEnv": {},
+    "interval": 10,
+    "seed": 20261201,
+    "rules": "<local>",
+    "strategy": "<local>",
+    "externalTimeout": 900,
+    "out": "records\\ext-gemini38\\pc2-aiblue",
+    "quiet": false
+  },
+  "matches": [
+    {
+      "index": 1,
+      "seed": 20261201,
+      "winner": "blue",
+      "winReason": "藍方摧毀紅方主營",
+      "seconds": 192.6,
+      "hqEnd": {
+        "blue": 1130,
+        "red": 0
+      },
+      "reproduced": true,
+      "relayHoldSec": {
+        "blue": 233.7,
+        "red": 123.3
+      },
+      "players": {
+        "blue": {
+          "spec": "external",
+          "kind": "external",
+          "name": "gemini-3.8-flash-antigravity"
+        },
+        "red": {
+          "spec": "pc2",
+          "kind": "pc",
+          "name": "PC2"
+        }
+      },
+      "aiTeams": [
+        "blue"
+      ],
+      "agentStats": {
+        "blue": {
+          "kind": "external",
+          "agent": "gemini-3.8-flash-antigravity",
+          "thinkingLevel": null,
+          "decisions": 19,
+          "valid": 19,
+          "invalid": 0,
+          "errors": 0,
+          "accepted": 19,
+          "deferred": 0,
+          "superseded": 0,
+          "truncated": 0,
+          "prematchFallback": false,
+          "avgLatencyMs": 13594,
+          "maxLatencyMs": 21608,
+          "promptTokens": 0,
+          "cachedTokens": 0,
+          "completionTokens": 0,
+          "thoughtTokens": 0,
+          "costUsd": null
+        },
+        "red": {
+          "kind": "pc",
+          "agent": "PC2"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "seed": 20261202,
+      "winner": "red",
+      "winReason": "紅方摧毀藍方主營",
+      "seconds": 220.5,
+      "hqEnd": {
+        "blue": 0,
+        "red": 600
+      },
+      "reproduced": true,
+      "relayHoldSec": {
+        "blue": 176.9,
+        "red": 235.9
+      },
+      "players": {
+        "blue": {
+          "spec": "external",
+          "kind": "external",
+          "name": "gemini-3.8-flash-antigravity"
+        },
+        "red": {
+          "spec": "pc2",
+          "kind": "pc",
+          "name": "PC2"
+        }
+      },
+      "aiTeams": [
+        "blue"
+      ],
+      "agentStats": {
+        "blue": {
+          "kind": "external",
+          "agent": "gemini-3.8-flash-antigravity",
+          "thinkingLevel": null,
+          "decisions": 22,
+          "valid": 22,
+          "invalid": 0,
+          "errors": 0,
+          "accepted": 22,
+          "deferred": 0,
+          "superseded": 0,
+          "truncated": 0,
+          "prematchFallback": false,
+          "avgLatencyMs": 12617,
+          "maxLatencyMs": 20077,
+          "promptTokens": 0,
+          "cachedTokens": 0,
+          "completionTokens": 0,
+          "thoughtTokens": 0,
+          "costUsd": null
+        },
+        "red": {
+          "kind": "pc",
+          "agent": "PC2"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "seed": 20261203,
+      "winner": "blue",
+      "winReason": "藍方摧毀紅方主營",
+      "seconds": 208.1,
+      "hqEnd": {
+        "blue": 840,
+        "red": 0
+      },
+      "reproduced": true,
+      "relayHoldSec": {
+        "blue": 234.3,
+        "red": 153.7
+      },
+      "players": {
+        "blue": {
+          "spec": "external",
+          "kind": "external",
+          "name": "gemini-3.8-flash-antigravity"
+        },
+        "red": {
+          "spec": "pc2",
+          "kind": "pc",
+          "name": "PC2"
+        }
+      },
+      "aiTeams": [
+        "blue"
+      ],
+      "agentStats": {
+        "blue": {
+          "kind": "external",
+          "agent": "gemini-3.8-flash-antigravity",
+          "thinkingLevel": null,
+          "decisions": 20,
+          "valid": 20,
+          "invalid": 0,
+          "errors": 0,
+          "accepted": 20,
+          "deferred": 0,
+          "superseded": 0,
+          "truncated": 0,
+          "prematchFallback": false,
+          "avgLatencyMs": 11242,
+          "maxLatencyMs": 15443,
+          "promptTokens": 0,
+          "cachedTokens": 0,
+          "completionTokens": 0,
+          "thoughtTokens": 0,
+          "costUsd": null
+        },
+        "red": {
+          "kind": "pc",
+          "agent": "PC2"
+        }
+      }
+    }
+  ]
+}

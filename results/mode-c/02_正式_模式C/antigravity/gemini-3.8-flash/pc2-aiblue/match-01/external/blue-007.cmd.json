@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方穩固持有，RL2(K7)敵方持有。2.敵R2殘犬(47血)已潰退至M8，北橋僅剩R1重裝(763血)。B1(929血)在G4對抗R1。3.己方主營1790，B2(37血)與B3(165血)已退回主營。4.主要目標：主營切換repair_aura超速修復B2與B3機器狗；B1在G4據守hold壓制敵R1重裝，待雙狗滿血後發起反攻包夾。",
+  "hq": { "mode": "repair_aura", "radar_grid": "H4" },
+  "units": [
+    { "id": "B1", "target_grid": "G4", "stance": "hold", "focus": "heavy", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B3", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 }
+  ]
+}

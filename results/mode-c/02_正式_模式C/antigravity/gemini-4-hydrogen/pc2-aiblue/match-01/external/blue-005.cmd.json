@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持、RL2(K7)紅持 2. 靜電風暴已結束；B3工蜂@G6殘血44%與B4@I5正遭R1(@I5)、R2(@H5)、R4/R5(@J4)攻擊，B1/B2/B5在F4閒置 3. 主營-60(軌道打擊) 4. 目標：B3設retreat_hp 50撤回B2回血，B1推進至H4、B2與B5支援H5集火R2殘血狗掩護B4撤回F4",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "H4", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "H5", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "B2", "stance": "evade",    "focus": "support", "retreat_hp": 50 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "H5", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

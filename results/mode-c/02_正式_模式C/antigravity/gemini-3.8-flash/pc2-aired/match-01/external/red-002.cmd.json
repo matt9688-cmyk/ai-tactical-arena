@@ -1,0 +1,11 @@
+{
+  "thought": "1.中繼點RL2由紅方於14s佔領成功，RL1藍方佔領中8.4s。2.敵軍主力集結I5/J5/K5，B2狗殘血407，己方R3工蜂遭集火。3.己方主營無損即將發動軌道打擊。4.R1重裝與R2狗堅守K7陽眼集火殘血B2，R3/R5工蜂退入L7掩體規避傷害並維修前線，R4無人機側翼牽制殘血敵軍。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "K7", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

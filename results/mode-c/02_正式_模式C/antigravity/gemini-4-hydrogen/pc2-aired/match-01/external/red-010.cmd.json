@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL2(K7)紅持爭奪中、RL1(F4)藍持無人防守 2. R2狗已就位L4(68%)，R3工蜂(42%)被B1/B2/B5集火 3. 主營1500(-120) 4. 目標：R2直奔F4偷點！R3後撤一格至M7高地脫離集火，R1/R4/R5守K7收掉B2(65)與B5(89)",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "M7", "stance": "hold",     "focus": "support", "retreat_hp": 40 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

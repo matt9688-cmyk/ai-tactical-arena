@@ -1,0 +1,1 @@
+{"thought":"1.F4、K7皆紅持有 2.狗R2 381@D4、重裝R1@E4，工蜂B4僅8血瀕死 3.主營117(-20)，B4一死就無治療 4.沙塵暴中重裝續守C3並打最近的狗，B4繼續留在主營附近治療到最後","hq":{"mode":"repair_aura","radar_grid":"D4"},"units":[{"id":"B1","target_grid":"C3","stance":"hold","focus":"low_hp","retreat_hp":0},{"id":"B4","target_grid":"B2","stance":"evade","focus":"support","retreat_hp":0}]}

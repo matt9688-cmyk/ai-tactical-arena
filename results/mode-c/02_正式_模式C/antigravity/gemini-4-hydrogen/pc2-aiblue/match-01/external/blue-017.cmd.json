@@ -1,0 +1,10 @@
+{
+  "thought": "1. 雙中繼點F4/K7皆為藍方持有，敵主營<=600血，1.7秒後雙打擊再臨 2. R2狗20血@G5、R3工蜂150@G4、R1重裝@E3；我方全員79%-100%健康 3. 主營1921(+0) 4. 目標：維持F4防線與集火低血量，等待雙中繼點軌道打擊收下勝利",
+  "hq": { "mode": "focus_fire", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "E4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

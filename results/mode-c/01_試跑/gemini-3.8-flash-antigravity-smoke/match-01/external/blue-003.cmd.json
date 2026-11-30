@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有；2.C1-I5靜電風暴破甲，B2在I6遭4圍攻殘血，敵R5無人機逼近H5；3.主營-120受打擊；4.目標：B2改evade火速撤回F4，B1在G5固守開火斬殺H5敵無人機，雙工蜂在F4/G4接應救回B2",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "K7"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "G5",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "F4",
+      "stance": "evade",
+      "focus": "low_hp",
+      "retreat_hp": 40
+    },
+    {
+      "id": "B3",
+      "target_grid": "G4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

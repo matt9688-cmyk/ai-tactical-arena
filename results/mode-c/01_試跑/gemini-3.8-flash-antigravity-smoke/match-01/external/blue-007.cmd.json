@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有；2.敵R2狗孤軍深入D4殘血273，敵無人機在G4/H4，B2在C3回血至322具備戰力，形成夾擊D4之勢；3.主營-60受打擊；4.目標：B2由C3反撲D4圍剿落單敵狗，B1在F4同步集火，主營切換focus_fire，雙工蜂坐鎮F4搶修",
+  "hq": {
+    "mode": "focus_fire",
+    "radar_grid": "F4"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "D4",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

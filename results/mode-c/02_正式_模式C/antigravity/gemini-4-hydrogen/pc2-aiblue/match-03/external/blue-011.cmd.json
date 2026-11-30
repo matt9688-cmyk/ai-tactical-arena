@@ -1,0 +1,11 @@
+{
+  "thought": "1. 雙中繼點F4/K7皆為藍方持有，主營1807遠勝敵<=1200 2. 我方全員76%-100%健康；敵R5(72)@E5、R4(111)@E5、R2(182)@G5、R1重裝@E4 3. 主營+7 4. 目標：主營切focus_fire，B2與B4回援F4，B3往E4治療前線，B5在D4/E5收掉R5與R4",
+  "hq": { "mode": "focus_fire", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "E4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "E5", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

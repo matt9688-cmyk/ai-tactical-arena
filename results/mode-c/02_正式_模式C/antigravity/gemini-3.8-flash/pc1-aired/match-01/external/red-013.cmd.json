@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1維持中立停滯；RL2我方持續持有，敵方主營血量已降至1200以下。2. 敵軍B2機器狗血量降至198；我方承受287傷害依然被雙工蜂完美補滿。3. 己方主營2400滿血。4. 保持既有K7固守陣型，持續集火敵方殘血狗，準備迎來擊殺。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "L6", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

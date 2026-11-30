@@ -1,0 +1,11 @@
+{
+  "thought": "1. 77s藍方成功佔領K7，目前雙中繼點F4/K7皆歸藍方！ 2. B2狗(32%)守K7、R2狗(136)在G6、R1重裝@F4、R4(70)@E5、R5(149)@D5；B5(39%)@D3撤回中 3. 主營1800(-60，最後一擊) 4. 目標：主營切repair_aura讓B5快速回滿，B1/B3/B4集結守F4拖住R1並收割R4，B2固守K7防反搶",
+  "hq": { "mode": "repair_aura", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "K7", "stance": "hold",  "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",  "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",  "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "B2", "stance": "evade", "focus": "low_hp",  "retreat_hp": 40 }
+  ]
+}

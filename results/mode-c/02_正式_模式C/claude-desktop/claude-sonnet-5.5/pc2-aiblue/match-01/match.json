@@ -1,0 +1,266 @@
+{
+  "version": "V3.3.2_BOT-r1",
+  "mode": "C-lockstep",
+  "reportVersion": "bot-report-1",
+  "index": 1,
+  "map": "taiji",
+  "seed": 20261201,
+  "budgets": {
+    "blue": 100,
+    "red": 100
+  },
+  "intervalSec": 10,
+  "players": {
+    "blue": {
+      "spec": "external",
+      "kind": "external",
+      "name": "claude-sonnet-5.5-desktop"
+    },
+    "red": {
+      "spec": "pc2",
+      "kind": "pc",
+      "name": "PC2"
+    }
+  },
+  "aiTeams": [
+    "blue"
+  ],
+  "rules": {
+    "file": "BOT_RULES.md",
+    "sha": "3e72272dfb8c"
+  },
+  "strategy": {
+    "file": "BOT_STRATEGY_PROMPT.md",
+    "sha": "d7cea35ba983"
+  },
+  "winner": "red",
+  "winReason": "紅方摧毀藍方主營",
+  "ticks": 4403,
+  "seconds": 220.2,
+  "hqEnd": {
+    "blue": 0,
+    "red": 1923
+  },
+  "rounds": 22,
+  "wallSec": 573.9,
+  "preMatch": {
+    "red": {
+      "hq": {
+        "mode": "focus_fire",
+        "radar_grid": "K7"
+      },
+      "units": [
+        {
+          "type": "heavy",
+          "target_grid": "J9",
+          "stance": "advance",
+          "focus": "heavy",
+          "retreat_hp": 20
+        },
+        {
+          "type": "dog",
+          "target_grid": "K7",
+          "stance": "advance",
+          "focus": "support",
+          "retreat_hp": 25
+        },
+        {
+          "type": "repair",
+          "target_grid": "J9",
+          "stance": "evade",
+          "focus": "heavy",
+          "retreat_hp": 35
+        },
+        {
+          "type": "drone",
+          "target_grid": "F4",
+          "stance": "skirmish",
+          "focus": "support",
+          "retreat_hp": 20
+        },
+        {
+          "type": "drone",
+          "target_grid": "F4",
+          "stance": "skirmish",
+          "focus": "support",
+          "retreat_hp": 20
+        }
+      ],
+      "thought": "PC 指揮官 Lv.2 戰前部陣完成（預算 100 點）"
+    },
+    "blue": {
+      "thought": "1.中繼點皆中立 2.尚無敵情 3.主營滿血 4.目標：重裝+工蜂守陰眼F4，雙狗搶陽眼K7並早拿軌道打擊；雷達掃K7。造價35+20+20+15=90",
+      "hq": {
+        "mode": "radar_pulse",
+        "radar_grid": "K7"
+      },
+      "units": [
+        {
+          "type": "heavy",
+          "target_grid": "P3",
+          "stance": "hold",
+          "focus": "low_hp",
+          "retreat_hp": 30
+        },
+        {
+          "type": "dog",
+          "target_grid": "F4",
+          "stance": "advance",
+          "focus": "support",
+          "retreat_hp": 30
+        },
+        {
+          "type": "dog",
+          "target_grid": "K7",
+          "stance": "advance",
+          "focus": "low_hp",
+          "retreat_hp": 30
+        },
+        {
+          "type": "repair",
+          "target_grid": "P3",
+          "stance": "evade",
+          "focus": "support",
+          "retreat_hp": 35
+        }
+      ]
+    }
+  },
+  "damage": {
+    "reproduced": true,
+    "recomputed": {
+      "winner": "red",
+      "winReason": "紅方摧毀藍方主營",
+      "ticks": 4403
+    },
+    "recorded": {
+      "winner": "red",
+      "winReason": "紅方摧毀藍方主營",
+      "ticks": 4403
+    },
+    "teams": {
+      "blue": {
+        "startHp": 2400,
+        "endHp": 0,
+        "netLoss": 2400,
+        "relayStrikes": 61,
+        "relayDamage": 3619,
+        "relayShareOfDamage": 1,
+        "otherDamageApprox": 0,
+        "healedApprox": 1219,
+        "relayHoldSec": 48.4,
+        "unitsLost": 3
+      },
+      "red": {
+        "startHp": 2400,
+        "endHp": 1923,
+        "netLoss": 477,
+        "relayStrikes": 8,
+        "relayDamage": 480,
+        "relayShareOfDamage": 1,
+        "otherDamageApprox": 0,
+        "healedApprox": 3,
+        "relayHoldSec": 363.8,
+        "unitsLost": 2
+      }
+    },
+    "relays": [
+      {
+        "id": "RL1",
+        "grid": "F4",
+        "name": "陰眼中繼點",
+        "flips": 2,
+        "firstCapture": {
+          "team": "blue",
+          "sec": 13.9
+        },
+        "finalOwner": "red"
+      },
+      {
+        "id": "RL2",
+        "grid": "K7",
+        "name": "陽眼中繼點",
+        "flips": 1,
+        "firstCapture": {
+          "team": "red",
+          "sec": 14.3
+        },
+        "finalOwner": "red"
+      }
+    ],
+    "timeline": [
+      {
+        "sec": 0,
+        "blue": 2400,
+        "red": 2400
+      },
+      {
+        "sec": 30,
+        "blue": 2220,
+        "red": 2220
+      },
+      {
+        "sec": 60,
+        "blue": 1954,
+        "red": 1923
+      },
+      {
+        "sec": 90,
+        "blue": 1354,
+        "red": 1923
+      },
+      {
+        "sec": 120,
+        "blue": 754,
+        "red": 1923
+      },
+      {
+        "sec": 150,
+        "blue": 394,
+        "red": 1923
+      },
+      {
+        "sec": 180,
+        "blue": 57,
+        "red": 1923
+      },
+      {
+        "sec": 210,
+        "blue": 117,
+        "red": 1923
+      },
+      {
+        "sec": 220,
+        "blue": 0,
+        "red": 1923
+      }
+    ]
+  },
+  "agentStats": {
+    "blue": {
+      "kind": "external",
+      "agent": "claude-sonnet-5.5-desktop",
+      "thinkingLevel": null,
+      "decisions": 22,
+      "valid": 22,
+      "invalid": 0,
+      "errors": 0,
+      "accepted": 22,
+      "deferred": 0,
+      "superseded": 0,
+      "truncated": 0,
+      "prematchFallback": false,
+      "avgLatencyMs": 20769,
+      "maxLatencyMs": 28719,
+      "promptTokens": 0,
+      "cachedTokens": 0,
+      "completionTokens": 0,
+      "thoughtTokens": 0,
+      "costUsd": null
+    },
+    "red": {
+      "kind": "pc",
+      "agent": "PC2"
+    }
+  }
+}

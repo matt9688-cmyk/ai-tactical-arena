@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有爭奪中即將打擊；RL2(K7)敵方持有。2.敵R2狗在F3剩282血，孤軍深陷己方主力包圍。己方B1(691血)、B2(427血)、B3(196血)。3.己方主營1620，focus_fire直接覆蓋前線。4.主要目標：全軍在F3集中火力以focus low_hp全力圍殲282血R2狗；B2高血量頂前抗傷，B3轉skirmish游擊，B1重裝主攻輸出。",
+  "hq": { "mode": "focus_fire", "radar_grid": "F3" },
+  "units": [
+    { "id": "B1", "target_grid": "F3", "stance": "hold", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "F3", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B3", "target_grid": "F3", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 15 }
+  ]
+}

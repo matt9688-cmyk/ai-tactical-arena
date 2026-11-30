@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1藍方佔領6.1s，RL2紅方佔領6.0s，雙方即將各自佔領。2. 敵軍5單位現蹤，B2狗@I5與B4/B5無人機@H5攻擊我方R2與R5。3. 己方主營HP滿血無損。4. 穩固奪取RL2陽眼並就地固守，R2狗與R5後拉至K7與R1重裝及雙工蜂合力迎敵。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "K7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

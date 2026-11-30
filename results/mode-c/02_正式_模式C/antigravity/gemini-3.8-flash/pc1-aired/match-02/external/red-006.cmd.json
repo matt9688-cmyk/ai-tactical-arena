@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1維持中立停滯；RL2我方持續佔有，軌道打擊穩定輸出。2. 敵軍無法突破K7防線，B2機器狗血量降至355；我方全員在雙工蜂守護下血量保持100%。3. 己方主營滿血無損。4. 保持既有K7防守陣型，持續集火敵方殘血單位，不冒進不脫節。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "L6", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

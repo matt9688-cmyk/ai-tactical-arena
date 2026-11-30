@@ -1,0 +1,145 @@
+{
+  "version": "V3.3.2_BOT-r1",
+  "options": {
+    "matches": 3,
+    "map": "taiji",
+    "blue": "ai",
+    "red": "pc2",
+    "blueEnv": {},
+    "redEnv": {},
+    "interval": 10,
+    "seed": 20261201,
+    "rules": "<local>/arena/V3.3.2_BOT/BOT_RULES.md",
+    "strategy": "<local>/arena/V3.3.2_BOT/BOT_STRATEGY_PROMPT.md",
+    "externalTimeout": 600,
+    "out": "records/verify-mock-matrix",
+    "quiet": true,
+    "opponents": [
+      "pc1",
+      "pc2"
+    ],
+    "sides": [
+      "blue",
+      "red"
+    ],
+    "player": "ai",
+    "env": {
+      "AI_PROVIDER": "mock",
+      "AGENT_NAME": "mock-text"
+    }
+  },
+  "combos": [
+    {
+      "name": "pc1-aiblue",
+      "opponent": "pc1",
+      "aiSide": "blue",
+      "matches": 3,
+      "aiWins": 3,
+      "draws": 0,
+      "losses": 0,
+      "aiHqEndAvg": 914,
+      "oppHqEndAvg": 208,
+      "aiRelayHoldAvg": 226.2,
+      "oppRelayHoldAvg": 162,
+      "aiUnitsLostAvg": 0,
+      "decisions": 69,
+      "invalid": 0,
+      "errors": 0,
+      "avgLatencyMs": 1,
+      "thoughtTokens": 0,
+      "cost": null,
+      "reproducedAll": true,
+      "seeds": [
+        20261201,
+        20261202,
+        20261203
+      ],
+      "agent": "mock-text",
+      "thinkingLevel": null
+    },
+    {
+      "name": "pc1-aired",
+      "opponent": "pc1",
+      "aiSide": "red",
+      "matches": 3,
+      "aiWins": 3,
+      "draws": 0,
+      "losses": 0,
+      "aiHqEndAvg": 783,
+      "oppHqEndAvg": 215,
+      "aiRelayHoldAvg": 104.4,
+      "oppRelayHoldAvg": 202.3,
+      "aiUnitsLostAvg": 0,
+      "decisions": 69,
+      "invalid": 0,
+      "errors": 0,
+      "avgLatencyMs": 1,
+      "thoughtTokens": 0,
+      "cost": null,
+      "reproducedAll": true,
+      "seeds": [
+        20261201,
+        20261202,
+        20261203
+      ],
+      "agent": "mock-text",
+      "thinkingLevel": null
+    },
+    {
+      "name": "pc2-aiblue",
+      "opponent": "pc2",
+      "aiSide": "blue",
+      "matches": 3,
+      "aiWins": 3,
+      "draws": 0,
+      "losses": 0,
+      "aiHqEndAvg": 680,
+      "oppHqEndAvg": 0,
+      "aiRelayHoldAvg": 218.5,
+      "oppRelayHoldAvg": 170.6,
+      "aiUnitsLostAvg": 1,
+      "decisions": 61,
+      "invalid": 0,
+      "errors": 0,
+      "avgLatencyMs": 1,
+      "thoughtTokens": 0,
+      "cost": null,
+      "reproducedAll": true,
+      "seeds": [
+        20261201,
+        20261202,
+        20261203
+      ],
+      "agent": "mock-text",
+      "thinkingLevel": null
+    },
+    {
+      "name": "pc2-aired",
+      "opponent": "pc2",
+      "aiSide": "red",
+      "matches": 3,
+      "aiWins": 2,
+      "draws": 0,
+      "losses": 1,
+      "aiHqEndAvg": 1260,
+      "oppHqEndAvg": 960,
+      "aiRelayHoldAvg": 142.8,
+      "oppRelayHoldAvg": 112.6,
+      "aiUnitsLostAvg": 1,
+      "decisions": 69,
+      "invalid": 0,
+      "errors": 0,
+      "avgLatencyMs": 1,
+      "thoughtTokens": 0,
+      "cost": null,
+      "reproducedAll": true,
+      "seeds": [
+        20261201,
+        20261202,
+        20261203
+      ],
+      "agent": "mock-text",
+      "thinkingLevel": null
+    }
+  ]
+}

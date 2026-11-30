@@ -1,0 +1,10 @@
+{
+  "name": "ai-tactical-arena-bot",
+  "version": "3.3.2-bot.1.1",
+  "private": true,
+  "type": "module",
+  "description": "AI 視覺戰術沙盤競技場 V3.3.2_BOT：文字戰報＋同步回合（模式 C），零依賴",
+  "scripts": {
+    "test": "node --test tests/bot.test.mjs"
+  }
+}

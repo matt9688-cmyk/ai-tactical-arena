@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1藍軍已撤走無人佔領(停在8.6s)；RL2我方牢固持有，2.6s後發動軌道打擊。2. 敵軍衝擊K7，B2狗HP降至439；暴雨在L3-P6不影響K7；我方雙工蜂全力治療防線完整。3. 己方主營滿血無損。4. 堅守K7要塞，R1/R2守住K7集火殘血削弱敵前鋒，雙工蜂於L7持續補血，R5游擊壓制。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "L6", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

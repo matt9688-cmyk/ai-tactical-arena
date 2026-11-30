@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有已解除爭奪，持續穩定打擊；RL2(K7)敵方持有。2.敵R2狗殘血134孤軍深入E3。己方B3(442滿血狗)與B2(303血)從兩翼夾擊，B1(653重裝)固守F3阻擋敵後續。3.己方主營1800，轉回focus_fire加農砲轟E3。4.主要目標：雙狗配合主營砲火在E3徹底秒殺134血R2殘狗；隨即全軍調轉槍口圍殲F2之工蜂！",
+  "hq": { "mode": "focus_fire", "radar_grid": "E3" },
+  "units": [
+    { "id": "B1", "target_grid": "F3", "stance": "hold", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "E3", "stance": "advance", "focus": "low_hp", "retreat_hp": 15 },
+    { "id": "B3", "target_grid": "E3", "stance": "advance", "focus": "low_hp", "retreat_hp": 15 }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)紅方企圖偷佔1.2秒，必須立即中斷！2.敵R2狗僅存34瀕死血量。B2(427血)與B3(240血)健康狀態極佳，B1(103血)回撤主營。3.己方主營840，轉repair_aura修復撤回之B1重裝。4.主要目標：B2與B3雙狗0.5秒順手補刀34血R2殘狗，隨即全力猛撲F4中繼點強行踩圈打斷敵佔領，保住RL1中繼點！",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "B1", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B2", "target_grid": "F4", "stance": "advance", "focus": "low_hp", "retreat_hp": 15 },
+    { "id": "B3", "target_grid": "F4", "stance": "advance", "focus": "low_hp", "retreat_hp": 15 }
+  ]
+}

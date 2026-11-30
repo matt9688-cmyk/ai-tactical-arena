@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL2(K7)紅持、RL1(F4)紅方R2正在佔領(4.5/10秒) 2. B2狗已陣亡！B5無人機僅剩26血@L9，B1重裝@J6、B3工蜂@K9 3. 主營1466(-34) 4. 目標：R2固守F4完成雙中繼點佔領，R3回K7、R1/R4/R5在K7收掉26血B5並壓制B1",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

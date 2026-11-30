@@ -1,0 +1,10 @@
+{
+  "thought": "1.雙中繼點持續由紅方持有，打擊敵主營至1200(半血)，己方主營無損2040。2.敵B2狗殘血218@J7，敵B1重裝在L6，敵無人機騷擾F4。3.己方主營健康。4.R1重裝配合R5工蜂維修強勢集火殘血B2狗，R2狗穩守F4，R4無人機返回K7高空支援集火殘血單位。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R4", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "K7", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

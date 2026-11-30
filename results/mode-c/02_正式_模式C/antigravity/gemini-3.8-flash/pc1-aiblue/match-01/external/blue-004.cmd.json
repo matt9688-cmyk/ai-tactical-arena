@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，RL2(K7)紅方持有。2. 敵軍 R2 狗突進至 G5(397HP)，R4/R5在 H5，R1在 I5。我方 B3 工蜂在 F4 遭集火殘血(160HP)。3. 己方主營 2100。4. 本回合目標：B3 工蜂後撤至 E4 掩體避險回血；B2 重裝與 B1 狗在 F4 固守並集火突前的 R2 狗；B4、B5 雙無人機進駐 E4 游擊輸出 R2 殘血。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "G5" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "E4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

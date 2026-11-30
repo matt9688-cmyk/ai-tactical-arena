@@ -1,0 +1,1303 @@
+{
+  "version": 1,
+  "mapId": "taiji",
+  "seed": 682851480,
+  "budgets": {
+    "blue": 100,
+    "red": 100
+  },
+  "preMatch": {
+    "blue": {
+      "hq": {
+        "mode": "focus_fire",
+        "radar_grid": "F4"
+      },
+      "units": [
+        {
+          "type": "heavy",
+          "target_grid": "G2",
+          "stance": "advance",
+          "focus": "heavy",
+          "retreat_hp": 20
+        },
+        {
+          "type": "dog",
+          "target_grid": "F4",
+          "stance": "advance",
+          "focus": "support",
+          "retreat_hp": 25
+        },
+        {
+          "type": "repair",
+          "target_grid": "G2",
+          "stance": "evade",
+          "focus": "heavy",
+          "retreat_hp": 35
+        },
+        {
+          "type": "drone",
+          "target_grid": "F4",
+          "stance": "skirmish",
+          "focus": "support",
+          "retreat_hp": 20
+        },
+        {
+          "type": "drone",
+          "target_grid": "F4",
+          "stance": "skirmish",
+          "focus": "support",
+          "retreat_hp": 20
+        }
+      ],
+      "thought": "PC 指揮官 Lv.2 戰前部陣完成（預算 100 點）"
+    },
+    "red": {
+      "hq": {
+        "mode": "radar_pulse",
+        "radar_grid": "K7"
+      },
+      "units": [
+        {
+          "type": "heavy",
+          "target_grid": "J9",
+          "stance": "hold",
+          "focus": "heavy",
+          "retreat_hp": 20
+        },
+        {
+          "type": "dog",
+          "target_grid": "K7",
+          "stance": "advance",
+          "focus": "support",
+          "retreat_hp": 25
+        },
+        {
+          "type": "repair",
+          "target_grid": "J9",
+          "stance": "evade",
+          "focus": "support",
+          "retreat_hp": 35
+        },
+        {
+          "type": "drone",
+          "target_grid": "F4",
+          "stance": "skirmish",
+          "focus": "nearest",
+          "retreat_hp": 20
+        },
+        {
+          "type": "drone",
+          "target_grid": "H4",
+          "stance": "skirmish",
+          "focus": "nearest",
+          "retreat_hp": 20
+        }
+      ],
+      "thought": "太極雙環地圖預算100點：配置1重裝兵守備南砲台(P1=J9)、1機器狗搶佔陽眼中繼點(P3=K7)、1工蜂隨行維修，以及2架無人機分別前瞻陰眼中繼點(F4)與北橋(H4)開圖偵察。總造價35+20+15+15+15=100點。"
+    }
+  },
+  "totalTicks": 3229,
+  "winner": "blue",
+  "winReason": "藍方摧毀紅方主營",
+  "commands": [
+    {
+      "tick": 20,
+      "team": "blue",
+      "payload": {
+        "thought": "Lv.1: 目標鎖定 F4，動態調整陣型與集火優先級",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "F4"
+        },
+        "units": [
+          {
+            "id": "B1",
+            "target_grid": "F4",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B2",
+            "target_grid": "F4",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B3",
+            "target_grid": "F4",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B4",
+            "target_grid": "F4",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B5",
+            "target_grid": "F4",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    },
+    {
+      "tick": 147,
+      "team": "red",
+      "payload": {
+        "thought": "開局階段：調整雷達掃描至敵方關鍵中繼點 F4 獲取視野。R2 機器狗前往佔領己方陽眼中繼點 K7，R1 重裝與 R3 工蜂進駐南砲台 J9 固守防線，R4、R5 無人機分別向 F4 及 H4 進行雙路開圖探查敵情。",
+        "hq": {
+          "mode": "radar_pulse",
+          "radar_grid": "F4"
+        },
+        "units": [
+          {
+            "id": "R1",
+            "target_grid": "J9",
+            "stance": "hold",
+            "focus": "heavy",
+            "retreat_hp": 20
+          },
+          {
+            "id": "R2",
+            "target_grid": "K7",
+            "stance": "advance",
+            "focus": "low_hp",
+            "retreat_hp": 20
+          },
+          {
+            "id": "R3",
+            "target_grid": "J9",
+            "stance": "evade",
+            "focus": "support",
+            "retreat_hp": 30
+          },
+          {
+            "id": "R4",
+            "target_grid": "F4",
+            "stance": "skirmish",
+            "focus": "nearest",
+            "retreat_hp": 20
+          },
+          {
+            "id": "R5",
+            "target_grid": "H4",
+            "stance": "skirmish",
+            "focus": "nearest",
+            "retreat_hp": 20
+          }
+        ]
+      }
+    },
+    {
+      "tick": 260,
+      "team": "blue",
+      "payload": {
+        "thought": "Lv.1: 目標鎖定 F4，動態調整陣型與集火優先級",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "F4"
+        },
+        "units": [
+          {
+            "id": "B1",
+            "target_grid": "F4",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B2",
+            "target_grid": "F4",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B3",
+            "target_grid": "F4",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B4",
+            "target_grid": "F4",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B5",
+            "target_grid": "F4",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    },
+    {
+      "tick": 451,
+      "team": "red",
+      "payload": {
+        "thought": "藍方已佔領陰眼中繼點 F4 並在北橋部署主力；陽眼中繼點 K7 仍為中立。應立即調動 R1 重裝兵壓前至 I7/K7，R2 機器狗與 R3 工蜂前往 K7 搶佔中繼點並進行戰地維修，無人機群持續壓制與偵察。",
+        "hq": {
+          "mode": "radar_pulse",
+          "radar_grid": "F4"
+        },
+        "units": [
+          {
+            "id": "R1",
+            "target_grid": "I7",
+            "stance": "advance",
+            "focus": "heavy",
+            "retreat_hp": 25
+          },
+          {
+            "id": "R2",
+            "target_grid": "K7",
+            "stance": "advance",
+            "focus": "support",
+            "retreat_hp": 20
+          },
+          {
+            "id": "R3",
+            "target_grid": "K7",
+            "stance": "evade",
+            "focus": "support",
+            "retreat_hp": 30
+          },
+          {
+            "id": "R4",
+            "target_grid": "K7",
+            "stance": "skirmish",
+            "focus": "nearest",
+            "retreat_hp": 20
+          },
+          {
+            "id": "R5",
+            "target_grid": "F4",
+            "stance": "skirmish",
+            "focus": "low_hp",
+            "retreat_hp": 20
+          }
+        ]
+      }
+    },
+    {
+      "tick": 500,
+      "team": "blue",
+      "payload": {
+        "thought": "Lv.1: 目標鎖定 K7，動態調整陣型與集火優先級",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "K7"
+        },
+        "units": [
+          {
+            "id": "B1",
+            "target_grid": "K7",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B2",
+            "target_grid": "K7",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B3",
+            "target_grid": "K7",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B4",
+            "target_grid": "K7",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B5",
+            "target_grid": "K7",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    },
+    {
+      "tick": 740,
+      "team": "blue",
+      "payload": {
+        "thought": "Lv.1: 目標鎖定 K7，動態調整陣型與集火優先級",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "K7"
+        },
+        "units": [
+          {
+            "id": "B1",
+            "target_grid": "K7",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B2",
+            "target_grid": "K7",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B3",
+            "target_grid": "K7",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B4",
+            "target_grid": "K7",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B5",
+            "target_grid": "K7",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    },
+    {
+      "tick": 791,
+      "team": "red",
+      "payload": {
+        "thought": "靜電風暴涵蓋中路I7區，重裝護甲歸零需固守；R2機器狗HP76極殘血於K7佔點，工蜂R3加速前往救援補血；R5無人機殘血回撤",
+        "hq": {
+          "mode": "radar_pulse",
+          "radar_grid": "H5"
+        },
+        "units": [
+          {
+            "id": "R1",
+            "target_grid": "I7",
+            "stance": "hold",
+            "focus": "low_hp",
+            "retreat_hp": 25
+          },
+          {
+            "id": "R2",
+            "target_grid": "K7",
+            "stance": "evade",
+            "focus": "support",
+            "retreat_hp": 30
+          },
+          {
+            "id": "R3",
+            "target_grid": "K7",
+            "stance": "evade",
+            "focus": "support",
+            "retreat_hp": 30
+          },
+          {
+            "id": "R4",
+            "target_grid": "K7",
+            "stance": "skirmish",
+            "focus": "low_hp",
+            "retreat_hp": 25
+          },
+          {
+            "id": "R5",
+            "target_grid": "L9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 40
+          }
+        ]
+      }
+    },
+    {
+      "tick": 980,
+      "team": "blue",
+      "payload": {
+        "thought": "Lv.1: 目標鎖定 K7，動態調整陣型與集火優先級",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "K7"
+        },
+        "units": [
+          {
+            "id": "B1",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B2",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B3",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B4",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B5",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    },
+    {
+      "tick": 1122,
+      "team": "red",
+      "payload": {
+        "thought": "靜電風暴剩餘 2 秒，R1 重裝血量偏低且遭敵方集中集火。將 R1 稍微後撤至 K7 陽眼中繼點與 R3 會合接受維修，R3 前進至 K7 進行急救補血，R2 與 R4 於 I7/K7 交界游擊牽制敵軍殘血單位，主營切換為 focus_fire 加速清敵。",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "I6"
+        },
+        "units": [
+          {
+            "id": "R1",
+            "target_grid": "K7",
+            "stance": "hold",
+            "focus": "low_hp",
+            "retreat_hp": 30
+          },
+          {
+            "id": "R2",
+            "target_grid": "I7",
+            "stance": "skirmish",
+            "focus": "low_hp",
+            "retreat_hp": 25
+          },
+          {
+            "id": "R3",
+            "target_grid": "K7",
+            "stance": "evade",
+            "focus": "support",
+            "retreat_hp": 30
+          },
+          {
+            "id": "R4",
+            "target_grid": "I7",
+            "stance": "skirmish",
+            "focus": "low_hp",
+            "retreat_hp": 25
+          },
+          {
+            "id": "R5",
+            "target_grid": "K7",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 30
+          }
+        ]
+      }
+    },
+    {
+      "tick": 1220,
+      "team": "blue",
+      "payload": {
+        "thought": "Lv.1: 目標鎖定 K7，動態調整陣型與集火優先級",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "K7"
+        },
+        "units": [
+          {
+            "id": "B1",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B2",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B3",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B4",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B5",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    },
+    {
+      "tick": 1397,
+      "team": "red",
+      "payload": {
+        "thought": "全圖沙塵暴中敵軍視野與射程受限。己方 R1 重裝與 R2 機器狗血量偏低，指令工蜂 R3 在 K7 陽眼進行維修補血；R1 於 K7 掩體固守反擊，R2 與無人機群於 I7/K7 周邊游擊收割敵方殘血。",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "I7"
+        },
+        "units": [
+          {
+            "id": "R1",
+            "target_grid": "K7",
+            "stance": "hold",
+            "focus": "low_hp",
+            "retreat_hp": 35
+          },
+          {
+            "id": "R2",
+            "target_grid": "I7",
+            "stance": "skirmish",
+            "focus": "low_hp",
+            "retreat_hp": 25
+          },
+          {
+            "id": "R3",
+            "target_grid": "K7",
+            "stance": "evade",
+            "focus": "support",
+            "retreat_hp": 25
+          },
+          {
+            "id": "R4",
+            "target_grid": "I7",
+            "stance": "skirmish",
+            "focus": "low_hp",
+            "retreat_hp": 25
+          },
+          {
+            "id": "R5",
+            "target_grid": "K7",
+            "stance": "skirmish",
+            "focus": "support",
+            "retreat_hp": 25
+          }
+        ]
+      }
+    },
+    {
+      "tick": 1460,
+      "team": "blue",
+      "payload": {
+        "thought": "Lv.1: 目標鎖定 K7，動態調整陣型與集火優先級",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "K7"
+        },
+        "units": [
+          {
+            "id": "B1",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B2",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B3",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B4",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B5",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    },
+    {
+      "tick": 1700,
+      "team": "blue",
+      "payload": {
+        "thought": "Lv.1: 目標鎖定 F4，動態調整陣型與集火優先級",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "F4"
+        },
+        "units": [
+          {
+            "id": "B1",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B2",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B3",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B4",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B5",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    },
+    {
+      "tick": 1726,
+      "team": "red",
+      "payload": {
+        "thought": "判讀天候為沙塵暴且敵軍於K7集結壓制。我方R1、R2及雙無人機皆處於極低殘血狀態，在L8/L9交戰極易被全殲。決策全軍向後撤退至J9/K9防線與主營氣場範圍內，主營切換為repair_aura進行群體急救恢復戰力。",
+        "hq": {
+          "mode": "repair_aura",
+          "radar_grid": "K7"
+        },
+        "units": [
+          {
+            "id": "R1",
+            "target_grid": "K9",
+            "stance": "hold",
+            "focus": "low_hp",
+            "retreat_hp": 30
+          },
+          {
+            "id": "R2",
+            "target_grid": "J9",
+            "stance": "skirmish",
+            "focus": "low_hp",
+            "retreat_hp": 30
+          },
+          {
+            "id": "R3",
+            "target_grid": "K9",
+            "stance": "evade",
+            "focus": "support",
+            "retreat_hp": 20
+          },
+          {
+            "id": "R4",
+            "target_grid": "L9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 30
+          },
+          {
+            "id": "R5",
+            "target_grid": "L9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 30
+          }
+        ]
+      }
+    },
+    {
+      "tick": 1940,
+      "team": "blue",
+      "payload": {
+        "thought": "Lv.1: 目標鎖定 F4，動態調整陣型與集火優先級",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "F4"
+        },
+        "units": [
+          {
+            "id": "B1",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B2",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B3",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B4",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B5",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    },
+    {
+      "tick": 2063,
+      "team": "red",
+      "payload": {
+        "thought": "區域性暴雨涵蓋L8區且我方主力殘血，全軍立即撤回O9主營 repair_aura 氣場內快速補血，避開暴雨腐蝕與敵軍集火",
+        "hq": {
+          "mode": "repair_aura",
+          "radar_grid": "K7"
+        },
+        "units": [
+          {
+            "id": "R1",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 40
+          },
+          {
+            "id": "R2",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 40
+          },
+          {
+            "id": "R3",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "support",
+            "retreat_hp": 20
+          },
+          {
+            "id": "R4",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 40
+          },
+          {
+            "id": "R5",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 40
+          }
+        ]
+      }
+    },
+    {
+      "tick": 2180,
+      "team": "blue",
+      "payload": {
+        "thought": "Lv.1: 目標鎖定 F4，動態調整陣型與集火優先級",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "F4"
+        },
+        "units": [
+          {
+            "id": "B1",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B2",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B3",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B4",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B5",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    },
+    {
+      "tick": 2371,
+      "team": "red",
+      "payload": {
+        "thought": "敵軍主力壓境且雙中繼點持續轟炸紅方主營，己方多數單位極度殘血並處於暴雨區。主營維持 repair_aura 光環，全軍縮回主營 O9 範圍內快速補血保命，避免被敵軍團滅。",
+        "hq": {
+          "mode": "repair_aura",
+          "radar_grid": "O9"
+        },
+        "units": [
+          {
+            "id": "R1",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 30
+          },
+          {
+            "id": "R2",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 30
+          },
+          {
+            "id": "R3",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "support",
+            "retreat_hp": 15
+          },
+          {
+            "id": "R4",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 20
+          },
+          {
+            "id": "R5",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 20
+          }
+        ]
+      }
+    },
+    {
+      "tick": 2420,
+      "team": "blue",
+      "payload": {
+        "thought": "Lv.1: 目標鎖定 F4，動態調整陣型與集火優先級",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "F4"
+        },
+        "units": [
+          {
+            "id": "B1",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B2",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B3",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B4",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B5",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    },
+    {
+      "tick": 2660,
+      "team": "blue",
+      "payload": {
+        "thought": "Lv.1: 目標鎖定 F4，動態調整陣型與集火優先級",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "F4"
+        },
+        "units": [
+          {
+            "id": "B1",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B2",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B3",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B4",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B5",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    },
+    {
+      "tick": 2716,
+      "team": "red",
+      "payload": {
+        "thought": "紅方主營僅剩720HP且遭受陽眼中繼點(K7)敵軍逼近，己方R1、R2、R4、R5皆處於殘血極危狀態。天候暴雨限制移動，首要任務是全軍退守主營O9，利用主營repair_aura與滿血工蜂R3快速拉回主力血條，防止主營被破。",
+        "hq": {
+          "mode": "repair_aura",
+          "radar_grid": "K7"
+        },
+        "units": [
+          {
+            "id": "R1",
+            "target_grid": "O9",
+            "stance": "hold",
+            "focus": "nearest",
+            "retreat_hp": 20
+          },
+          {
+            "id": "R2",
+            "target_grid": "O9",
+            "stance": "hold",
+            "focus": "low_hp",
+            "retreat_hp": 20
+          },
+          {
+            "id": "R3",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "support",
+            "retreat_hp": 15
+          },
+          {
+            "id": "R4",
+            "target_grid": "O9",
+            "stance": "skirmish",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "R5",
+            "target_grid": "O9",
+            "stance": "skirmish",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    },
+    {
+      "tick": 2900,
+      "team": "blue",
+      "payload": {
+        "thought": "Lv.1: 目標鎖定 F4，動態調整陣型與集火優先級",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "F4"
+        },
+        "units": [
+          {
+            "id": "B1",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B2",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B3",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B4",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B5",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    },
+    {
+      "tick": 3031,
+      "team": "red",
+      "payload": {
+        "thought": "敵軍主力已逼近我方主營O9門口且主營血量僅剩360HP，情況極度危急。將主營模式切換為 focus_fire 以發揮防禦砲台最大輸出，全軍撤退血線設為0%進行生死決戰；R3工蜂留在O9持續為單位與主營補血，R1/R2/R4/R5全力集火殘血敵軍（low_hp）優先減員。",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "K7"
+        },
+        "units": [
+          {
+            "id": "R1",
+            "target_grid": "L8",
+            "stance": "hold",
+            "focus": "low_hp",
+            "retreat_hp": 0
+          },
+          {
+            "id": "R2",
+            "target_grid": "L8",
+            "stance": "advance",
+            "focus": "low_hp",
+            "retreat_hp": 0
+          },
+          {
+            "id": "R3",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "support",
+            "retreat_hp": 0
+          },
+          {
+            "id": "R4",
+            "target_grid": "O9",
+            "stance": "skirmish",
+            "focus": "low_hp",
+            "retreat_hp": 0
+          },
+          {
+            "id": "R5",
+            "target_grid": "L8",
+            "stance": "skirmish",
+            "focus": "low_hp",
+            "retreat_hp": 0
+          }
+        ]
+      }
+    },
+    {
+      "tick": 3140,
+      "team": "blue",
+      "payload": {
+        "thought": "Lv.1: 目標鎖定 F4，動態調整陣型與集火優先級",
+        "hq": {
+          "mode": "focus_fire",
+          "radar_grid": "F4"
+        },
+        "units": [
+          {
+            "id": "B1",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B2",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B3",
+            "target_grid": "O9",
+            "stance": "evade",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B4",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          },
+          {
+            "id": "B5",
+            "target_grid": "O9",
+            "stance": "advance",
+            "focus": "nearest",
+            "retreat_hp": 15
+          }
+        ]
+      }
+    }
+  ],
+  "players": {
+    "blue": "PC1",
+    "red": "gemini:gemini-3.5-flash"
+  },
+  "meta": {
+    "version": "3.3",
+    "replayId": "match-2026-11-29T19-09-40-LV7R76-taiji",
+    "roomCode": "LV7R76",
+    "roomName": "series-2",
+    "bluePlayer": "PC1",
+    "redPlayer": "gemini:gemini-3.5-flash",
+    "finalScores": {
+      "blue": {
+        "team": "blue",
+        "total": 72,
+        "provisional": false,
+        "efficiency": 72,
+        "grade": "A",
+        "color": "#38bdf8",
+        "breakdown": {
+          "outcome": 25,
+          "hqDamage": 25,
+          "combatElim": 5,
+          "mapControl": 12,
+          "survival": 5,
+          "tacticalBonus": 0
+        }
+      },
+      "red": {
+        "team": "red",
+        "total": 21,
+        "provisional": false,
+        "efficiency": 21,
+        "grade": "D",
+        "color": "#f87171",
+        "breakdown": {
+          "outcome": 5,
+          "hqDamage": 4,
+          "combatElim": 2,
+          "mapControl": 6,
+          "survival": 4,
+          "tacticalBonus": 0
+        }
+      }
+    },
+    "finishedAt": "2026-11-29T19:09:40.990Z"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "thought": "Enemy HQ is at 360 HP. Next orbital strike from RL2 in 0.4s will destroy enemy HQ B2 for the final victory. Living units R1, R2, R3, R4 hold and retreat safely.",
+  "hq": {
+    "mode": "repair_aura",
+    "radar_grid": "F5"
+  },
+  "units": [
+    {
+      "id": "R1",
+      "target_grid": "H6",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 10
+    },
+    {
+      "id": "R2",
+      "target_grid": "H6",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 10
+    },
+    {
+      "id": "R3",
+      "target_grid": "K7",
+      "stance": "evade",
+      "focus": "support",
+      "retreat_hp": 10
+    },
+    {
+      "id": "R4",
+      "target_grid": "K7",
+      "stance": "evade",
+      "focus": "support",
+      "retreat_hp": 10
+    }
+  ]
+}

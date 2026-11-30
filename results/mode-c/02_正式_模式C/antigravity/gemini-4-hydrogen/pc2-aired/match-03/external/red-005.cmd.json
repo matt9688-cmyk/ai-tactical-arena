@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL2(K7)紅持爭奪中、RL1(F4)藍持無人防守 2. 我方全員70%-100%健康，敵B2狗110血@K8、B5無人機83血@L9 3. 主營2040(-60) 4. 目標：R2狗(70%)立刻往北繞L4準備偷襲F4，R1/R3/R4/R5穩守K7收割殘血",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "L4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

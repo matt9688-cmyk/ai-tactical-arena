@@ -1,0 +1,11 @@
+{
+  "thought": "1.RL2陽眼爭奪中，RL1陰眼藍方持有；敵主營1440。2.己方主力(R1/R2/R4/R5)全線健康，敵B4無人機(132)與B2狗(224)在K8/L8近身交火。3.己方主營1680。4.R2狗與R4無人機就地集火撲殺殘血B4無人機與B2狗，R1重裝在K7接戰，R5工蜂前線貼身維修，R3工蜂入主營光環速刷回血。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "L8", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "O9", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K8", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "L8", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

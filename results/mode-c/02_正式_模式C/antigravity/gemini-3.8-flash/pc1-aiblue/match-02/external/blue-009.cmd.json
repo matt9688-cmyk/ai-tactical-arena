@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有爭奪中，RL2(K7)紅方持有。2. 敵 R2 狗血量跌至 144HP 瀕臨潰散。我方 B1 承傷較高(199HP)需及時後撤避險。B2 重裝 750HP 穩固如山。3. 己方主營 1633。4. 本回合目標：B1 狗後撤至 E4 脫戰保命；B2 重裝單獨在 F4 吸收砲火並維持防線；雙無人機持續集火 144HP 的 R2 狗完成收割。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "G5" },
+  "units": [
+    { "id": "B1", "target_grid": "E4", "stance": "evade", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

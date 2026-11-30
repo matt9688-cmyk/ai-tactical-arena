@@ -1,0 +1,11 @@
+{
+  "thought": "1.RL2陽眼爭奪中，RL1陰眼藍持；敵主營降至1800。2.主營光環大顯神威：R4滿血(259)、R2回血至359；敵B1重裝突入K7、雙無人機殘血119@J7。3.己方主營2040。4.滿血R4與恢復戰力的R2狗協同R1重裝在K7發起全面反擊清剿B1與殘血敵機，R5支援前線，R3在主營光環下繼續回滿。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "K7", "stance": "advance", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "O9", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "K7", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

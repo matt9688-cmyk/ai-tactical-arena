@@ -1,0 +1,10 @@
+{
+  "thought": "1.剩餘30秒全圖沙塵暴，RL2爭奪中，敵主營420，己方主營916領先近500血。2.敵B2狗僅剩48大殘血。3.己方主營安全。4.全軍乘沙塵暴近戰突襲消滅48HP的B2狗，R5工蜂前線維修，穩紮穩打保持主營與戰力雙重領先迎接終場勝利。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "L8", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R4", "target_grid": "L8", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "L8", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

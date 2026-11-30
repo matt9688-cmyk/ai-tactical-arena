@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1維持中立停頓；RL2我方持續佔有，0.8s後再次進行軌道打擊。2. 敵軍僵持於I5-K6無法推進，B2機器狗血量降至380；我方承受287傷害被雙工蜂完美補滿。3. 己方主營滿血無損。4. 保持K7防禦態勢不變，R1/R2固守點位持續集火殘血，雙工蜂待命治療，R5游擊支援。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "L6", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

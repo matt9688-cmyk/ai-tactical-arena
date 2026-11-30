@@ -1,0 +1,11 @@
+{
+  "thought": "1.RL2仍為紅方爭奪中，軌道打擊3.1s後。2.敵B2狗深入追擊至M7已深陷包圍，B1重裝在L6，B3工蜂殘血225在K6。3.己方主營無損。4.R1重裝向L7推進、R2狗突入M7圍剿落單B2狗，R3退回主營O9回血，R5在N8接應支援，R4高空集火補刀。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "L7", "stance": "advance", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "M7", "stance": "advance", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "O9", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "M7", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "N8", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

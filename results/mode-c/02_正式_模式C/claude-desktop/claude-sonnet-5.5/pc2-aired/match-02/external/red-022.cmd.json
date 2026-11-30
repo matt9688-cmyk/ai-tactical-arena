@@ -1,0 +1,1 @@
+{"thought":"220秒｜主營1620對敵≤600，剩20秒穩贏。B1只剩26血，R2繼續貼著收掉；R1死守K7，不再冒進。","hq":{"mode":"focus_fire","radar_grid":"F4"},"units":[{"id":"R1","target_grid":"K7","stance":"hold","focus":"heavy","retreat_hp":10},{"id":"R2","target_grid":"J6","stance":"skirmish","focus":"heavy","retreat_hp":10}]}

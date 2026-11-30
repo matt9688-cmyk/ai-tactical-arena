@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍佔領6.1/10秒、RL2(K7)紅佔領4.5/10秒 2. 敵R4/R5無人機@G3/F2與B5交戰，R2狗與R3工蜂@J5、R1重裝@L7 3. 主營滿血 4. 目標：全員在F4會合穩拿中繼點，B5拉回F4與B1集火殘血R5(192)並接受雙工蜂治療",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

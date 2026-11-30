@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有，敵主營降至<=600落後於我方660；2.B1成功擊殺敵R5無人機！敵R2狗僅剩53血瀕死，敵全軍受制於H5；3.主營-60受打擊；4.目標：B1在F4以low_hp擊殺53血敵狗R2，B2撤回F4雙工蜂懷抱回血防意外，全力保證血量與存活造價雙重壓制",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "H5"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "F4",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

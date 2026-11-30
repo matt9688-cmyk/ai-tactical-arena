@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有爭奪中。2. 戰報確認 B2 重裝一舉雙殺敵 R4 與 R5 無人機！敵軍僅剩孤立無援的 R1 重裝(756HP)。我方5隻單位全員存活。3. 己方主營 889。4. 本回合目標：全軍圍攻削弱最後的敵 R1 重裝；B1 狗在 D4 掩體休整保全血量；B2 與雙無人機集中輸出，鎖定勝局。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F5" },
+  "units": [
+    { "id": "B1", "target_grid": "D4", "stance": "evade", "focus": "heavy", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "heavy", "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "D4", "stance": "skirmish", "focus": "heavy", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "D4", "stance": "skirmish", "focus": "heavy", "retreat_hp": 20 }
+  ]
+}

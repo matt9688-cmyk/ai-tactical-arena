@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有；2.敵雙無人機殘血(108/109)集結於I5，敵R1重裝在H5，敵R3工蜂殘血97在J6；3.主營-120受打擊；4.目標：雷達掃描I5照亮敵群，B1壓前至G5以low_hp狙殺0護甲之殘血無人機，雙工蜂守F4兼顧G5之B1提供維修，B2守F4協防",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "I5"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "G5",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "F4",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

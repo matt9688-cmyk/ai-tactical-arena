@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持、RL2(K7)紅持 2. 紅軍主力全數壓向F4（R4/R5無人機@H4其中R5殘血115、R2狗與R3工蜂@I5、R1重裝@J6） 3. 己方主營因軌道打擊-60 4. 目標：全員在F4集結迎戰並集火殘血，B5改skirmish協助秒殺R5，B2回F4改hold避免單獨衝進R1重裝射程",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade",    "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "evade",    "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

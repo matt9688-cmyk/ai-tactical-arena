@@ -1,0 +1,1 @@
+{"thought":"200秒｜主營1860對敵≤600，剩40秒。B1剩198血在I6，R2一直閒置打不到，改派R2前壓到J6集火補掉；R1守K7。","hq":{"mode":"focus_fire","radar_grid":"F4"},"units":[{"id":"R1","target_grid":"K7","stance":"hold","focus":"heavy","retreat_hp":15},{"id":"R2","target_grid":"J6","stance":"skirmish","focus":"heavy","retreat_hp":20}]}

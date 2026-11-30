@@ -1,0 +1,11 @@
+{
+  "thought": "1.R3工蜂在F4陰眼佔領已達6.2s即將逆轉控制，RL2陽眼1s後打擊；敵主營降至2040。2.R2狗承傷降至179需維修，敵B2狗殘血162@J6。3.己方主營2220。4.R3工蜂保持F4完成佔領奪取RL1，R1滿血重裝進逼J6撲殺B2狗，R2狗退回K7接受R5工蜂維修，R4無人機後撤補血。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "J6", "stance": "advance", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "K7", "stance": "evade", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "O9", "stance": "evade", "focus": "nearest", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "K7", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

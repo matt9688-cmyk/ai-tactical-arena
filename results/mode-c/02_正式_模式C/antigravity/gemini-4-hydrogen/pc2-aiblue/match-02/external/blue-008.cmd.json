@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持、RL2(K7)紅持 2. R3工蜂@E6持續治療R2狗(180)@G5與R4(101)@D5導致僵持 3. 主營-120(軌道打擊) 4. 目標：B1與雙工蜂推進至G5壓迫並集火低血量，B2狗改focus support切入E6逼退或擊殺R3工蜂斷敵治療，B5在D5收掉101血R4無人機",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "G5", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "E6", "stance": "advance",  "focus": "support", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "G5", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "G5", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "D5", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

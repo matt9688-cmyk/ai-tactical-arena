@@ -1,0 +1,11 @@
+{
+  "thought": "1. 雙方各持1中繼點，藍主營379 vs 紅<=600，剩20秒 2. R5僅剩9血、R4僅剩38血@E6 3. 主營379(-60) 4. 目標：B5/B1集火收掉R5與R4，B3/B4守F4，B2繼續撤退保命爭取存活單位造價優勢",
+  "hq": { "mode": "repair_aura", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F5", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade",    "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "E6", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 25 }
+  ]
+}

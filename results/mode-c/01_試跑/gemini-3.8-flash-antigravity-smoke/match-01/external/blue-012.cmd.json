@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有；2.敵R2狗敗退至J6僅剩66血瀕死，敵雙無人機J4/J5殘血，B1與B2獲雙工蜂強效續航血量回升(476與195)；3.主營-120受打擊；4.目標：B2拉回F4防禦圈內避免落單，全軍在F4以low_hp優先擊殺66血敵狗，雙工蜂持續治癒",
+  "hq": {
+    "mode": "focus_fire",
+    "radar_grid": "F4"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "F4",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

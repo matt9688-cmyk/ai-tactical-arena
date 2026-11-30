@@ -1,0 +1,10 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有即將打擊；RL2(K7)敵方持有。2.敵軍主力集結於I2/I4北橋一線，B4受傷(143血)。3.己方主營2340。4.主要目標：B4全速規避evade直撤B2主營尋求保護；B1與B3自F4大膽壓至G3阻截敵軍並集火薄弱單位；B2從I1向F3靠攏夾擊。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "I4" },
+  "units": [
+    { "id": "B1", "target_grid": "G3", "stance": "advance", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B2", "target_grid": "F3", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "G3", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B4", "target_grid": "B2", "stance": "evade", "focus": "support", "retreat_hp": 30 }
+  ]
+}

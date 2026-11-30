@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持但被R3工蜂爭奪中、RL2(K7)紅持 2. R2殘血狗(214)@D3追擊B3(11%)，R3工蜂@F4，R1重裝@H5，R4/R5無人機@H4；B3/B4撤退回主營 3. 主營-120(軌道打擊) 4. 目標：主營切repair_aura加速治療撤退中的B3/B4，B1/B2在F4夾殺R3工蜂，B5無人機去D3協防B3並收掉殘血R2狗",
+  "hq": { "mode": "repair_aura", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "advance",  "focus": "support", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "B2", "stance": "evade",    "focus": "support", "retreat_hp": 50 },
+    { "id": "B4", "target_grid": "B2", "stance": "evade",    "focus": "support", "retreat_hp": 45 },
+    { "id": "B5", "target_grid": "D3", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

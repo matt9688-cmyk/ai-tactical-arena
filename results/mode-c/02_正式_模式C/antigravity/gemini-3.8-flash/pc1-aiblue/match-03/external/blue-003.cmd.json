@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，RL2(K7)紅方持有。2. 敵軍主力在 J5/I6，我方無人機後撤中。暴雨在敵方半場 L3-P6。3. 己方主營 2220 (-120 軌道打擊)。4. 本回合目標：RL1(F4)由 B1 狗與 B2 重裝堅守；受傷的 B4 與 B5 後撤至 D4 掩體避險回血；B3 工蜂在 F4 支援陣地。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "H4" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "D4", "stance": "evade", "focus": "support", "retreat_hp": 25 },
+    { "id": "B5", "target_grid": "D4", "stance": "evade", "focus": "support", "retreat_hp": 25 }
+  ]
+}

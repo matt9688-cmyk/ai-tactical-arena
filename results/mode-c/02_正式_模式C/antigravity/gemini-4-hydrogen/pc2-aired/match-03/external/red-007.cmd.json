@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL2(K7)紅持爭奪中、RL1(F4)紅方R2正在佔領(4.5/10秒) 2. R3工蜂(54%)在K7承傷249 3. 主營1800(-120) 4. 目標：R2固守F4完成雙中繼點佔領，R3退往M7高地保命，R1/R4/R5穩守K7",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "M7", "stance": "hold",     "focus": "support", "retreat_hp": 40 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

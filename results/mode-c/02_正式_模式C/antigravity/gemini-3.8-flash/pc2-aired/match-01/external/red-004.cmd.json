@@ -1,0 +1,11 @@
+{
+  "thought": "1.RL2仍由紅方持有但因B2狗在K6持續爭奪，軌道打擊延後至4.9s。2.敵B2狗降至356HP，R3工蜂在L6仍被攻擊。3.己方主營無損。4.R1與R2全力強攻消滅K6的B2狗以解除RL2爭奪，R3與R5工蜂撤至M7內環高地獲得減傷並持續後勤，R4牽制補刀。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K6", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "K6", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "M7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "M7", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

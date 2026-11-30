@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)已成功強行爭奪爭控(contested:true)！2.敵R3工蜂殘血183在G4，雙狗B2(427血)、B3(480滿血)全力追殺；敵R1重裝在E3逼近己方主營。3.己方主營540，切回focus_fire全力轟擊E3敵重裝。4.主要目標：雙狗秒殺183血工蜂，奪回F4中繼點；主營與B1重裝在C2/B2形成防線轟擊E3之敵重裝。",
+  "hq": { "mode": "focus_fire", "radar_grid": "E3" },
+  "units": [
+    { "id": "B1", "target_grid": "C2", "stance": "hold", "focus": "heavy", "retreat_hp": 10 },
+    { "id": "B2", "target_grid": "F4", "stance": "advance", "focus": "support", "retreat_hp": 15 },
+    { "id": "B3", "target_grid": "F4", "stance": "advance", "focus": "support", "retreat_hp": 15 }
+  ]
+}

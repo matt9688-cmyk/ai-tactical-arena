@@ -1,0 +1,10 @@
+{
+  "thought": "1.RL2陽眼爭奪中，RL1藍持打擊即將至；敵主營1320。2.敵工蜂B3在J7持續維修B2與B4，必須切斷其後勤！3.己方主營1668。4.R2狗與R4無人機以support優先集火消滅J7敵工蜂B3與輔助無人機，R1重裝在K7頂住敵主力，R5工蜂前線貼身維修。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "J7", "stance": "advance", "focus": "support", "retreat_hp": 25 },
+    { "id": "R4", "target_grid": "J7", "stance": "skirmish", "focus": "support", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "K7", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

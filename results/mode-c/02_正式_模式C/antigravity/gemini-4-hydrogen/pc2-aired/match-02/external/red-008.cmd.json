@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL2(K7)紅持爭奪中、RL1(F4)紅方R2正在佔領(4.5/10秒) 2. B2狗僅剩19血@K8、B5(89)@L9；R3(41%)撤往主營 3. 主營1740(-60) 4. 目標：R2固守F4完成雙中繼點佔領，主營切repair_aura加速R3回血，R1/R4/R5守K7收割B2與B5",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "O9", "stance": "evade",    "focus": "support", "retreat_hp": 45 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

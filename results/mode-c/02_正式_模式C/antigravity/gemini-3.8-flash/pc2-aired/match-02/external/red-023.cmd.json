@@ -1,0 +1,10 @@
+{
+  "thought": "1.剩餘最後10秒！RL2爭奪中，敵主營240，己方主營764領先524血。2.敵B2狗僅剩6HP隨時暴斃。3.己方主營764血量優勢鎖定勝利。4.全軍維持當前陣線最後收割，準備迎來240秒常規時間結束判勝！",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "L8", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R4", "target_grid": "L8", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "L8", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

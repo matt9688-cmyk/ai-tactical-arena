@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有爭奪中，RL2(K7)紅方持有。2. 我方 B1 狗回血至 393HP，B3 工蜂 213HP。敵 R2 殘血 321HP。3. 己方主營 1920。4. 本回合目標：反攻消除 F4 爭奪！B1 狗回衝 F4 協同 B2 重裝夾擊敵 R2 狗；B3 工蜂跟進至 E4 治療重裝；雙無人機集火 R2。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "G5" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "E4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1在迷霧中保持中立；RL2我方持續佔領，剩餘60秒主營優勢巨大。2. 敵軍B2機器狗血量降至78瀕臨陣亡；我方防禦陣地穩如泰山全員滿血。3. 己方主營2400滿血。4. 保持既有K7固守陣型，持續集火敵方殘血單位，迎接倒數勝利。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "L6", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

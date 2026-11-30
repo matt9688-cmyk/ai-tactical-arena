@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持、RL2(K7)紅持 2. 紅軍主力在D5-H6僵持且K7空虛，B2狗目前85%血量充沛 3. 主營-120(軌道打擊) 4. 目標：派B2狗(85%)繞南路D7準備直取K7打破僵局，B1/B3/B4/B5穩守F4牽制並磨低R4與R2血量",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "D7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "D5", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

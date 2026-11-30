@@ -1,0 +1,11 @@
+{
+  "thought": "1. 開局雙方尚未佔領中繼點 2. 尚未交戰 3. 主營滿血 4. 目標：派狗與重裝配雙工蜂搶佔並固守陰眼中繼點 F4，無人機赴 H4 開圖，主營雷達掃描敵方陽眼中繼點 K7",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "type": "heavy",  "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 30 },
+    { "type": "dog",    "target_grid": "F4", "stance": "advance",  "focus": "support", "retreat_hp": 25 },
+    { "type": "repair", "target_grid": "F4", "stance": "evade",    "focus": "support", "retreat_hp": 35 },
+    { "type": "repair", "target_grid": "F4", "stance": "evade",    "focus": "support", "retreat_hp": 35 },
+    { "type": "drone",  "target_grid": "H4", "stance": "skirmish", "focus": "support", "retreat_hp": 25 }
+  ]
+}

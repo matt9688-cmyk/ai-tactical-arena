@@ -1,0 +1,9 @@
+{
+  "thought": "1.雙中繼點持續重擊，敵主營僅剩300殘血！己方主營1130。2.敵R1重裝在M8無力回天，B1(330血)與B3(438血)牢牢把守K7。3.B2已安全退回C3/B2回血。4.主要目標：全軍在K7紋絲不動固守hold，等待雙軌道打擊在十數秒內完成終極絕殺爆家！",
+  "hq": { "mode": "radar_pulse", "radar_grid": "O9" },
+  "units": [
+    { "id": "B1", "target_grid": "K7", "stance": "hold", "focus": "heavy", "retreat_hp": 15 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B3", "target_grid": "K7", "stance": "hold", "focus": "heavy", "retreat_hp": 15 }
+  ]
+}

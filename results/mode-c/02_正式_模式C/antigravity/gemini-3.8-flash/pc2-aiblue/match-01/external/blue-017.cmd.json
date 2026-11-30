@@ -1,0 +1,9 @@
+{
+  "thought": "1.B3斬殺R2狗！敵軍全場僅剩孤立無援的R1重裝(381血)。雙中繼點持續轟頂，敵主營血量跌破500至480！2.己方主營1130。3.B2(42血)自發撤退回營回血。4.主要目標：B1與B3固守K7中繼點，不與R1糾纏，只需再堅守20秒，雙中繼點軌道巨砲即可在20秒內徹底夷平敵主營迎來勝利！",
+  "hq": { "mode": "radar_pulse", "radar_grid": "O9" },
+  "units": [
+    { "id": "B1", "target_grid": "K7", "stance": "hold", "focus": "heavy", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B3", "target_grid": "K7", "stance": "hold", "focus": "heavy", "retreat_hp": 15 }
+  ]
+}

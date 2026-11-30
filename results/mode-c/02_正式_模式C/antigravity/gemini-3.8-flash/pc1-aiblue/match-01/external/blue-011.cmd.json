@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，爭奪已解除！RL2(K7)紅方持有。2. 敵 R2 狗僅存 21HP 瀕死，R4/R5在 G4。我方 B1 狗承傷至 213HP(44%)需及時回撤，B2 重裝 604HP 穩健，B3 工蜂即將抵達 F4 治療。3. 己方主營 1464。4. 本回合目標：B1 狗拉回 F4 避險並由 B3 治療；雙無人機與 B2 重裝補刀收掉殘血 R2，隨後轉火 R4 無人機，持續穩守 F4。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "G4" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

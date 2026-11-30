@@ -1,0 +1,11 @@
+{
+  "thought": "1.RL2陽眼爭奪中，RL1陰眼藍方持有；敵主營1500。2.R2狗成功擊殺敵B5無人機！敵B4無人機(132)與B2狗(217)為剩餘殘血。3.己方主營1740。4.R2狗與滿血R4無人機低血專注圍剿B4與B2狗，R1重裝在K7接戰B1重裝，R5工蜂支援前線，R3工蜂撤回主營光環回血。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "L8", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "O9", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K8", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

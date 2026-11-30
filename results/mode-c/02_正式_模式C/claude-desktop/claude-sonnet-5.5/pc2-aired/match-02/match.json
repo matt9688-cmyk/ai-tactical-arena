@@ -1,0 +1,266 @@
+{
+  "version": "V3.3.2_BOT-r1",
+  "mode": "C-lockstep",
+  "reportVersion": "bot-report-1",
+  "index": 2,
+  "map": "taiji",
+  "seed": 20261202,
+  "budgets": {
+    "blue": 100,
+    "red": 100
+  },
+  "intervalSec": 10,
+  "players": {
+    "blue": {
+      "spec": "pc2",
+      "kind": "pc",
+      "name": "PC2"
+    },
+    "red": {
+      "spec": "external",
+      "kind": "external",
+      "name": "claude-sonnet-5.5-desktop"
+    }
+  },
+  "aiTeams": [
+    "red"
+  ],
+  "rules": {
+    "file": "BOT_RULES.md",
+    "sha": "3e72272dfb8c"
+  },
+  "strategy": {
+    "file": "BOT_STRATEGY_PROMPT.md",
+    "sha": "d7cea35ba983"
+  },
+  "winner": "red",
+  "winReason": "紅方摧毀藍方主營",
+  "ticks": 4721,
+  "seconds": 236.1,
+  "hqEnd": {
+    "blue": 0,
+    "red": 1500
+  },
+  "rounds": 23,
+  "wallSec": 606.4,
+  "preMatch": {
+    "blue": {
+      "hq": {
+        "mode": "focus_fire",
+        "radar_grid": "F4"
+      },
+      "units": [
+        {
+          "type": "heavy",
+          "target_grid": "G2",
+          "stance": "advance",
+          "focus": "heavy",
+          "retreat_hp": 20
+        },
+        {
+          "type": "dog",
+          "target_grid": "F4",
+          "stance": "advance",
+          "focus": "support",
+          "retreat_hp": 25
+        },
+        {
+          "type": "repair",
+          "target_grid": "G2",
+          "stance": "evade",
+          "focus": "heavy",
+          "retreat_hp": 35
+        },
+        {
+          "type": "drone",
+          "target_grid": "F4",
+          "stance": "skirmish",
+          "focus": "support",
+          "retreat_hp": 20
+        },
+        {
+          "type": "drone",
+          "target_grid": "F4",
+          "stance": "skirmish",
+          "focus": "support",
+          "retreat_hp": 20
+        }
+      ],
+      "thought": "PC 指揮官 Lv.2 戰前部陣完成（預算 100 點）"
+    },
+    "red": {
+      "thought": "開局：太極雙環，紅主營O9。上一場經驗：藍方開局重裝+狗+雙無人機+工蜂會快速圍殺落單的維修工蜂，且重裝搶F4。本場配重裝1+機器狗3=95點，無脆弱單位；重裝與三狗集中守K7陽眼中繼點(L7掩體/K7圈內)，先打贏K7團戰，再用skirmish狗隊推F4；主營focus_fire。",
+      "hq": {
+        "mode": "focus_fire",
+        "radar_grid": "F4"
+      },
+      "units": [
+        {
+          "type": "heavy",
+          "target_grid": "P3",
+          "stance": "hold",
+          "focus": "low_hp",
+          "retreat_hp": 30
+        },
+        {
+          "type": "dog",
+          "target_grid": "P3",
+          "stance": "hold",
+          "focus": "support",
+          "retreat_hp": 30
+        },
+        {
+          "type": "dog",
+          "target_grid": "P3",
+          "stance": "hold",
+          "focus": "low_hp",
+          "retreat_hp": 30
+        },
+        {
+          "type": "dog",
+          "target_grid": "P6",
+          "stance": "hold",
+          "focus": "support",
+          "retreat_hp": 30
+        }
+      ]
+    }
+  },
+  "damage": {
+    "reproduced": true,
+    "recomputed": {
+      "winner": "red",
+      "winReason": "紅方摧毀藍方主營",
+      "ticks": 4721
+    },
+    "recorded": {
+      "winner": "red",
+      "winReason": "紅方摧毀藍方主營",
+      "ticks": 4721
+    },
+    "teams": {
+      "blue": {
+        "startHp": 2400,
+        "endHp": 0,
+        "netLoss": 2400,
+        "relayStrikes": 40,
+        "relayDamage": 2400,
+        "relayShareOfDamage": 1,
+        "otherDamageApprox": 0,
+        "healedApprox": 0,
+        "relayHoldSec": 86.5,
+        "unitsLost": 5
+      },
+      "red": {
+        "startHp": 2400,
+        "endHp": 1500,
+        "netLoss": 900,
+        "relayStrikes": 15,
+        "relayDamage": 900,
+        "relayShareOfDamage": 1,
+        "otherDamageApprox": 0,
+        "healedApprox": 0,
+        "relayHoldSec": 235.1,
+        "unitsLost": 2
+      }
+    },
+    "relays": [
+      {
+        "id": "RL1",
+        "grid": "F4",
+        "name": "陰眼中繼點",
+        "flips": 3,
+        "firstCapture": {
+          "team": "blue",
+          "sec": 66.3
+        },
+        "finalOwner": "blue"
+      },
+      {
+        "id": "RL2",
+        "grid": "K7",
+        "name": "陽眼中繼點",
+        "flips": 1,
+        "firstCapture": {
+          "team": "red",
+          "sec": 84.3
+        },
+        "finalOwner": "red"
+      }
+    ],
+    "timeline": [
+      {
+        "sec": 0,
+        "blue": 2400,
+        "red": 2400
+      },
+      {
+        "sec": 30,
+        "blue": 2400,
+        "red": 2400
+      },
+      {
+        "sec": 60,
+        "blue": 2400,
+        "red": 2400
+      },
+      {
+        "sec": 90,
+        "blue": 2340,
+        "red": 2160
+      },
+      {
+        "sec": 120,
+        "blue": 1740,
+        "red": 2100
+      },
+      {
+        "sec": 150,
+        "blue": 1140,
+        "red": 2100
+      },
+      {
+        "sec": 180,
+        "blue": 600,
+        "red": 2040
+      },
+      {
+        "sec": 210,
+        "blue": 300,
+        "red": 1740
+      },
+      {
+        "sec": 236,
+        "blue": 0,
+        "red": 1500
+      }
+    ]
+  },
+  "agentStats": {
+    "blue": {
+      "kind": "pc",
+      "agent": "PC2"
+    },
+    "red": {
+      "kind": "external",
+      "agent": "claude-sonnet-5.5-desktop",
+      "thinkingLevel": null,
+      "decisions": 23,
+      "valid": 23,
+      "invalid": 0,
+      "errors": 0,
+      "accepted": 23,
+      "deferred": 0,
+      "superseded": 0,
+      "truncated": 0,
+      "prematchFallback": false,
+      "avgLatencyMs": 25002,
+      "maxLatencyMs": 59697,
+      "promptTokens": 0,
+      "cachedTokens": 0,
+      "completionTokens": 0,
+      "thoughtTokens": 0,
+      "costUsd": null
+    }
+  }
+}

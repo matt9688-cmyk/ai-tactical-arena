@@ -1,0 +1,11 @@
+{
+  "thought": "1. 雙中繼點F4/K7皆為藍方持有，敵主營<=600血即將歸零 2. R2狗僅剩54血@G5，B1(45%)固守F4 3. 主營1991(+0) 4. 目標：B1撤退線降至25%確保持續佔住F4不讓R1重裝佔點，B2/B3/B4/B5合圍收掉R2並等待軌道打擊勝利",
+  "hq": { "mode": "focus_fire", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "E4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "E5", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

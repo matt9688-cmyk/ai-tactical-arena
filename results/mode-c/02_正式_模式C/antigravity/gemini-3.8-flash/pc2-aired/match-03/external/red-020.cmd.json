@@ -1,0 +1,44 @@
+{
+  "thought": "Enemy HQ HP is down to <=600. Next orbital strike from RL2 will hit in 2.2s and likely destroy enemy HQ B0. All units hold positions and maintain pressure.",
+  "hq": {
+    "mode": "repair_aura",
+    "radar_grid": "F5"
+  },
+  "units": [
+    {
+      "id": "R1",
+      "target_grid": "I7",
+      "stance": "advance",
+      "focus": "nearest",
+      "retreat_hp": 10
+    },
+    {
+      "id": "R2",
+      "target_grid": "I7",
+      "stance": "advance",
+      "focus": "nearest",
+      "retreat_hp": 10
+    },
+    {
+      "id": "R3",
+      "target_grid": "K7",
+      "stance": "defend",
+      "focus": "support",
+      "retreat_hp": 10
+    },
+    {
+      "id": "R4",
+      "target_grid": "G6",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 10
+    },
+    {
+      "id": "R5",
+      "target_grid": "J7",
+      "stance": "evade",
+      "focus": "support",
+      "retreat_hp": 5
+    }
+  ]
+}

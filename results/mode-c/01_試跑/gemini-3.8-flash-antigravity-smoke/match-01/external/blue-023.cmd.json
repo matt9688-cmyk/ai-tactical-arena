@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有；2.最後10秒終局衝刺，敵R2狗僅存45血於G5，B1重裝在F4穩如泰山(288血)，B2狗(48血)；3.主營剩240血；4.目標：B2改evade火速後撤主營B2避戰保活確保全隊4機生還(85造價)，B1在F4收割45血敵狗，雙工蜂坐陣F4鎖定終局勝局",
+  "hq": {
+    "mode": "focus_fire",
+    "radar_grid": "F4"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "B2",
+      "stance": "evade",
+      "focus": "low_hp",
+      "retreat_hp": 70
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

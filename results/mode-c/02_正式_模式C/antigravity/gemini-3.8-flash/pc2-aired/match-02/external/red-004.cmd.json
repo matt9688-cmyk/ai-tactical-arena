@@ -1,0 +1,11 @@
+{
+  "thought": "1.RL1由藍方於37s佔領，RL2由紅方持有；敵主營降至2100。2.敵B2狗降至285HP@J6，R4無人機受損撤退。3.己方主營2340。4.R1重裝向J6推進配合R2狗合圍剿滅B2狗，R5工蜂支援前線治療，R3工蜂由G5切入F4陰眼中立化RL1，R4無人機後撤回血。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "J6", "stance": "advance", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "J6", "stance": "advance", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "O9", "stance": "evade", "focus": "nearest", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "K6", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

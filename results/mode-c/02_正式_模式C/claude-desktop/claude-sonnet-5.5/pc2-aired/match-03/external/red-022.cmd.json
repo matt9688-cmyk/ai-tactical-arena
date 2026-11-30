@@ -1,0 +1,1 @@
+{"thought":"220秒｜主營1140對敵≤600，剩20秒，勝勢穩定。R1僅76血已被B1壓著退回，繼續撤退保命；R2守K7到終局。","hq":{"mode":"focus_fire","radar_grid":"F4"},"units":[{"id":"R1","target_grid":"O10","stance":"evade","focus":"support","retreat_hp":45},{"id":"R2","target_grid":"K7","stance":"hold","focus":"heavy","retreat_hp":15}]}

@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，RL2(K7)紅方持有。因濃霧再起重蓋迷霧。2. 敵軍 R5 無人機(123HP)突前至 G5，R3 工蜂在 I5。敵方已無地面狗單位。我方5隻單位全員健在。3. 己方主營 1164。4. 本回合目標：聚焦集火敵方輔助單位(support優先：R5無人機與R3工蜂)！徹底剪除敵方視野與治療翅膀，切斷敵重裝後勤；全員圍繞 F4 進行陣地戰。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "G5" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold", "focus": "support", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "support", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "E4", "stance": "skirmish", "focus": "support", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "E4", "stance": "skirmish", "focus": "support", "retreat_hp": 20 }
+  ]
+}

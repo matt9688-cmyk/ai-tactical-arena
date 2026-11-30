@@ -1,0 +1,11 @@
+{
+  "thought": "1. 雙中繼點F4/K7皆為紅方持有，敵主營<=1200 2. 我方5人全活(80%-100%)，B1重裝降至708@K6 3. 主營1924(+110) 4. 目標：R2固守F4、R1/R3/R4/R5穩守K7並持續輸出B1，等待雙中繼點軌道打擊摧毀敵主營",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

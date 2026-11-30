@@ -1,0 +1,1 @@
+{"thought":"1.F4、K7皆紅持有 2.狗R2@D4、重裝R1@E5持續攻擊C4的工蜂B4(83血)，重裝B1滿血@C3 3.主營137(+40)靠B4治療；B4再不閃避將陣亡 4.B4退到主營後方A2(離主營約1格仍在治療範圍)躲開敵火，重裝續守C3","hq":{"mode":"repair_aura","radar_grid":"D4"},"units":[{"id":"B1","target_grid":"C3","stance":"hold","focus":"nearest","retreat_hp":0},{"id":"B4","target_grid":"A2","stance":"evade","focus":"support","retreat_hp":0}]}

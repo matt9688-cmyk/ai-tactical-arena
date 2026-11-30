@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有爭奪中即將打擊；RL2(K7)敵方持有。2.敵R2狗(202血)逃至D3，B2(427高血量)正好截擊；敵R3工蜂(300血)在F3暴露於B1重裝面前。己方B3(53血)安全退回C2/B2。3.己方主營1500，focus_fire直接轟殺D3敵狗。4.主要目標：B2前壓D3配合主營砲火速殺202血R2狗；B1在F3固守壓制工蜂與重裝；B3回營自保。",
+  "hq": { "mode": "focus_fire", "radar_grid": "D3" },
+  "units": [
+    { "id": "B1", "target_grid": "F3", "stance": "hold", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "D3", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B3", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 }
+  ]
+}

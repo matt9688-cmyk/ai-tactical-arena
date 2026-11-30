@@ -1,0 +1,127 @@
+# V3.3 第一部分：在 GitHub 上讓 AI（只看圖）連打 PC Bot，逐場留下紀錄
+#
+# 安裝：把本檔複製到 repo 根目錄的 .github/workflows/ai-vs-bot.yml
+# 金鑰：repo → Settings → Secrets and variables → Actions → New repository secret
+#       名稱 AI_API_KEY（Gemini 請用 Google AI Studio 的 API 金鑰）
+# 執行：repo → Actions → "AI vs Bot (vision-only)" → Run workflow
+#
+# repo 根目錄必須包含 v2/ v3/ v33/（v33 會讀取 v3/src、v3/public、v2/vendor）
+
+name: AI vs Bot (vision-only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      matches:
+        description: 場數（1–5）
+        default: '3'
+        required: true
+      map:
+        description: 地圖
+        type: choice
+        options: [fortress, taiji]
+        default: fortress
+      pc_level:
+        description: PC Bot 等級
+        type: choice
+        options: ['1', '2', '3']
+        default: '2'
+      provider:
+        description: AI 供應商
+        type: choice
+        options: [gemini, openai, anthropic]
+        default: gemini
+      model:
+        description: 模型 ID（請以供應商文件上的 API 模型名稱為準）
+        required: true
+        default: gemini-4-neon
+      effort:
+        description: Claude 投入程度（只對 anthropic 有效；空白＝模型預設）
+        type: choice
+        options: ['', low, medium, high]
+        default: ''
+      use_strategy:
+        description: 使用戰術提示詞 v33/AI_STRATEGY_PROMPT.md
+        type: boolean
+        default: true
+      commit_records:
+        description: 是否把紀錄提交回 repo 的 records/ 資料夾
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-vs-bot
+  cancel-in-progress: false
+
+jobs:
+  series:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # 以環境變數傳入，避免把輸入值直接拼進 shell 指令（防止指令注入）
+      MATCHES: ${{ inputs.matches }}
+      MAP_ID: ${{ inputs.map }}
+      PC_LEVEL: ${{ inputs.pc_level }}
+      AI_PROVIDER: ${{ inputs.provider }}
+      AI_MODEL: ${{ inputs.model }}
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      AI_EFFORT: ${{ inputs.effort }}
+      USE_STRATEGY: ${{ inputs.use_strategy }}
+      OUT_DIR: records/run-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 安裝中文字型（戰場圖片上的 HUD 文字需要）
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+
+      - name: 安裝相依套件（@napi-rs/canvas）
+        working-directory: v33
+        run: npm ci
+
+      - name: 檢查參數
+        run: |
+          case "$MATCHES" in 1|2|3|4|5) ;; *) echo "matches 必須是 1–5"; exit 1;; esac
+          if [ -z "$AI_API_KEY" ]; then echo "缺少 secrets.AI_API_KEY"; exit 1; fi
+
+      - name: 自動化測試（含純視覺防作弊測試）
+        run: node --test v33/tests/v33.test.mjs
+
+      - name: AI（只看圖）vs PC Bot 連戰
+        run: |
+          STRAT_FLAG=""
+          if [ "$USE_STRATEGY" != "true" ]; then STRAT_FLAG="--no-strategy"; fi
+          node v33/tools/run_series.mjs \
+            --matches "$MATCHES" \
+            --map "$MAP_ID" \
+            --red "pc$PC_LEVEL" \
+            --tick 50 \
+            --out "$OUT_DIR" $STRAT_FLAG
+
+      - name: 寫入 Job Summary
+        if: always()
+        run: |
+          if [ -f "$OUT_DIR/series-summary.md" ]; then cat "$OUT_DIR/series-summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: 上傳紀錄（圖片、決策 JSONL、回放、每場 MD）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: match-records-${{ github.run_id }}
+          path: ${{ env.OUT_DIR }}
+          retention-days: 30
+
+      - name: 提交紀錄回 repo
+        if: ${{ inputs.commit_records }}
+        run: |
+          git config user.name "ai-arena-bot"
+          git config user.email "ai-arena-bot@users.noreply.github.com"
+          git add "$OUT_DIR"
+          git commit -m "records: AI($AI_PROVIDER/$AI_MODEL) vs PC$PC_LEVEL x$MATCHES on $MAP_ID [run ${{ github.run_id }}]" || echo "沒有變更"
+          git push

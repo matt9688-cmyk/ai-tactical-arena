@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有；2.敵雙無人機殘血(111/112)前移至H5，暴露在射程內；藍方B1(341血)、B2(229血)狀態良好；3.主營-120受打擊；4.目標：B2卡位G5以1.5射程打擊H5且緊鄰工蜂維修線，與F4之B1合力以low_hp獵殺敵雙無人機，雷達鎖定H5提供校射",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "H5"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "G5",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

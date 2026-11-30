@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有；RL2(K7)己方雙狗已強行佔領至3.7/10秒！2.敵軍僅存殘血R1(87血@N8)與R2(108血@K6)。雙狗B2(255血)、B3(480滿血)勝券在握。3.雙方主營1190:1200。4.主要目標：B2與B3在K7中繼點hold並集中火力focus low_hp斬除敵最後兩隻殘兵，完成RL2佔領實現雙中繼點壓制；B1過橋前進H4支援。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "O9" },
+  "units": [
+    { "id": "B1", "target_grid": "H4", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 15 },
+    { "id": "B3", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 15 }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有爭奪中即將打擊；RL2(K7)敵方持有。2.敵R4無人機殘血73在D2逼近主營，R5亦在D2。己方雙狗近滿血(B2 398、B3 467血)在E3近在咫尺，B1(956血)扼守G4橋頭。3.己方主營2220，切換focus_fire直接砲轟D2。4.主要目標：主營砲火配合B2與B3雙狗聚焦low_hp瞬間粉碎73血R4無人機，接著重創R5；B1重裝在G4死守橋頭封鎖敵地面主力。",
+  "hq": { "mode": "focus_fire", "radar_grid": "D2" },
+  "units": [
+    { "id": "B1", "target_grid": "G4", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "D2", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B3", "target_grid": "D2", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

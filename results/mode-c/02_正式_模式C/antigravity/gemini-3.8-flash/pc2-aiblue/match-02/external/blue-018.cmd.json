@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)紅方於179秒剛佔領，最高優先奪回中繼點！2.敵方R2狗已被擊殺！敵軍僅存R1重裝(@E3)與R3工蜂(@F3)。己方雙狗近乎滿血(B2 427血、B3 420血)，B1(191血)在營回血。3.己方主營660，維持repair_aura加速B1重裝歸隊。4.主要目標：雙狗直衝F4中繼點，focus support快速擊殺300血工蜂並強佔F4中繼點，中斷敵方軌道砲並反轉戰局！",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "B1", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B2", "target_grid": "F4", "stance": "advance", "focus": "support", "retreat_hp": 15 },
+    { "id": "B3", "target_grid": "F4", "stance": "advance", "focus": "support", "retreat_hp": 15 }
+  ]
+}

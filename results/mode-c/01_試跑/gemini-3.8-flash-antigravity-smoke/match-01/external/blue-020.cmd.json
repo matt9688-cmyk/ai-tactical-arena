@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有；2.敵R2狗僅剩30血瀕死突入G5送頭，敵軍殘存H5；B1在F4(288血)火力充沛，B2在F4(103血)；3.主營-120受打擊；4.目標：B1在F4以low_hp秒殺G5敵狗R2，B2退往E3防禦圈避險受補，雙工蜂守F4穩固重裝血量",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "H5"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "E3",
+      "stance": "evade",
+      "focus": "low_hp",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "version": "V3.3.2_BOT-r1",
+  "mode": "C-lockstep",
+  "reportVersion": "bot-report-1",
+  "index": 3,
+  "map": "taiji",
+  "seed": 20261203,
+  "budgets": {
+    "blue": 100,
+    "red": 100
+  },
+  "intervalSec": 10,
+  "players": {
+    "blue": {
+      "spec": "external",
+      "kind": "external",
+      "name": "gemini-3.8-flash-antigravity"
+    },
+    "red": {
+      "spec": "pc2",
+      "kind": "pc",
+      "name": "PC2"
+    }
+  },
+  "aiTeams": [
+    "blue"
+  ],
+  "rules": {
+    "file": "BOT_RULES.md",
+    "sha": "3e72272dfb8c"
+  },
+  "strategy": {
+    "file": "BOT_STRATEGY_PROMPT.md",
+    "sha": "d7cea35ba983"
+  },
+  "winner": "blue",
+  "winReason": "藍方摧毀紅方主營",
+  "ticks": 4161,
+  "seconds": 208.1,
+  "hqEnd": {
+    "blue": 840,
+    "red": 0
+  },
+  "rounds": 20,
+  "wallSec": 250.1,
+  "preMatch": {
+    "red": {
+      "hq": {
+        "mode": "focus_fire",
+        "radar_grid": "K7"
+      },
+      "units": [
+        {
+          "type": "heavy",
+          "target_grid": "J9",
+          "stance": "advance",
+          "focus": "heavy",
+          "retreat_hp": 20
+        },
+        {
+          "type": "dog",
+          "target_grid": "K7",
+          "stance": "advance",
+          "focus": "support",
+          "retreat_hp": 25
+        },
+        {
+          "type": "repair",
+          "target_grid": "J9",
+          "stance": "evade",
+          "focus": "heavy",
+          "retreat_hp": 35
+        },
+        {
+          "type": "drone",
+          "target_grid": "F4",
+          "stance": "skirmish",
+          "focus": "support",
+          "retreat_hp": 20
+        },
+        {
+          "type": "drone",
+          "target_grid": "F4",
+          "stance": "skirmish",
+          "focus": "support",
+          "retreat_hp": 20
+        }
+      ],
+      "thought": "PC 指揮官 Lv.2 戰前部陣完成（預算 100 點）"
+    },
+    "blue": {
+      "thought": "第3場決勝局配兵戰術優化：維持1重裝(35)+2機器狗(40)+1工蜂(15)=90點高戰力組合。關鍵戰術革新：B4維修工蜂開局定格於C2主營後方安全區，杜絕前兩場前線陣亡問題，作為後方醫療基地；B1重裝與B2/B3雙狗開局全速搶佔F4(P3)陰眼中繼點，隨後堅守H4北橋隘口不讓敵踏進己方半場；主營雷達鎖定K7監視敵軍主力。",
+      "hq": {
+        "mode": "radar_pulse",
+        "radar_grid": "K7"
+      },
+      "units": [
+        {
+          "type": "heavy",
+          "target_grid": "P3",
+          "stance": "hold",
+          "focus": "low_hp",
+          "retreat_hp": 30
+        },
+        {
+          "type": "dog",
+          "target_grid": "P3",
+          "stance": "advance",
+          "focus": "support",
+          "retreat_hp": 25
+        },
+        {
+          "type": "dog",
+          "target_grid": "P3",
+          "stance": "advance",
+          "focus": "low_hp",
+          "retreat_hp": 25
+        },
+        {
+          "type": "repair",
+          "target_grid": "C2",
+          "stance": "evade",
+          "focus": "support",
+          "retreat_hp": 30
+        }
+      ]
+    }
+  },
+  "damage": {
+    "reproduced": true,
+    "recomputed": {
+      "winner": "blue",
+      "winReason": "藍方摧毀紅方主營",
+      "ticks": 4161
+    },
+    "recorded": {
+      "winner": "blue",
+      "winReason": "藍方摧毀紅方主營",
+      "ticks": 4161
+    },
+    "teams": {
+      "blue": {
+        "startHp": 2400,
+        "endHp": 840,
+        "netLoss": 1560,
+        "relayStrikes": 26,
+        "relayDamage": 1560,
+        "relayShareOfDamage": 1,
+        "otherDamageApprox": 0,
+        "healedApprox": 0,
+        "relayHoldSec": 234.3,
+        "unitsLost": 1
+      },
+      "red": {
+        "startHp": 2400,
+        "endHp": 0,
+        "netLoss": 2400,
+        "relayStrikes": 40,
+        "relayDamage": 2400,
+        "relayShareOfDamage": 1,
+        "otherDamageApprox": 0,
+        "healedApprox": 0,
+        "relayHoldSec": 153.7,
+        "unitsLost": 4
+      }
+    },
+    "relays": [
+      {
+        "id": "RL1",
+        "grid": "F4",
+        "name": "陰眼中繼點",
+        "flips": 1,
+        "firstCapture": {
+          "team": "blue",
+          "sec": 13.9
+        },
+        "finalOwner": "blue"
+      },
+      {
+        "id": "RL2",
+        "grid": "K7",
+        "name": "陽眼中繼點",
+        "flips": 2,
+        "firstCapture": {
+          "team": "red",
+          "sec": 14.3
+        },
+        "finalOwner": "blue"
+      }
+    ],
+    "timeline": [
+      {
+        "sec": 0,
+        "blue": 2400,
+        "red": 2400
+      },
+      {
+        "sec": 30,
+        "blue": 2220,
+        "red": 2220
+      },
+      {
+        "sec": 60,
+        "blue": 1920,
+        "red": 1920
+      },
+      {
+        "sec": 90,
+        "blue": 1620,
+        "red": 1620
+      },
+      {
+        "sec": 120,
+        "blue": 1320,
+        "red": 1320
+      },
+      {
+        "sec": 150,
+        "blue": 1020,
+        "red": 1020
+      },
+      {
+        "sec": 180,
+        "blue": 840,
+        "red": 600
+      },
+      {
+        "sec": 208,
+        "blue": 840,
+        "red": 0
+      }
+    ]
+  },
+  "agentStats": {
+    "blue": {
+      "kind": "external",
+      "agent": "gemini-3.8-flash-antigravity",
+      "thinkingLevel": null,
+      "decisions": 20,
+      "valid": 20,
+      "invalid": 0,
+      "errors": 0,
+      "accepted": 20,
+      "deferred": 0,
+      "superseded": 0,
+      "truncated": 0,
+      "prematchFallback": false,
+      "avgLatencyMs": 11242,
+      "maxLatencyMs": 15443,
+      "promptTokens": 0,
+      "cachedTokens": 0,
+      "completionTokens": 0,
+      "thoughtTokens": 0,
+      "costUsd": null
+    },
+    "red": {
+      "kind": "pc",
+      "agent": "PC2"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "thought": "1.剩餘20秒，RL2爭奪中，敵主營360，己方主營815穩定領先455血。2.敵B2狗僅剩27血垂死。3.己方主營815高於敵營一倍以上。4.R1、R2、R4合力收割27HP殘血B2狗，R5工蜂支援前線治療，即將鎖定第2場勝利。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "L8", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R4", "target_grid": "L8", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "L8", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

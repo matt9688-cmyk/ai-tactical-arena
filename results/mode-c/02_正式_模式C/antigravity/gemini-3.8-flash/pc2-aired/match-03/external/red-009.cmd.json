@@ -1,0 +1,11 @@
+{
+  "thought": "1.RL2陽眼紅方完全持有，3.3s後打擊；己方主營2400毫髮無傷！2.敵B4(63)、B5(88)、B2(112)集結G6/H6大殘血，己方四大主力全數100%滿血。3.己方主營完好。4.滿血R1重裝、R2狗與R4無人機低血專注合圍H6/G6全力殲滅三殘血敵軍，雙工蜂後撤至主營光環速補維修。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "H6", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "G6", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "O9", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "G6", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "O9", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "thought": "RL2 orbital strike hits now. R1 and R2 advance onto bridge I7 to choke-point enemy and shield R5. R5 evades across bridge towards J7/K7. R3 prepares repair at K7.",
+  "hq": {
+    "mode": "repair_aura",
+    "radar_grid": "F5"
+  },
+  "units": [
+    {
+      "id": "R1",
+      "target_grid": "I7",
+      "stance": "advance",
+      "focus": "nearest",
+      "retreat_hp": 15
+    },
+    {
+      "id": "R2",
+      "target_grid": "I7",
+      "stance": "advance",
+      "focus": "nearest",
+      "retreat_hp": 15
+    },
+    {
+      "id": "R3",
+      "target_grid": "K7",
+      "stance": "defend",
+      "focus": "support",
+      "retreat_hp": 20
+    },
+    {
+      "id": "R4",
+      "target_grid": "G6",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "R5",
+      "target_grid": "J7",
+      "stance": "evade",
+      "focus": "support",
+      "retreat_hp": 10
+    }
+  ]
+}

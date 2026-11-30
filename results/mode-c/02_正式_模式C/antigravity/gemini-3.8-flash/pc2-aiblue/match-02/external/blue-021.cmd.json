@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)已成功收復歸藍方！2.全圖沙塵暴降臨(利好近戰突襲)，敵軍全場僅剩孤立無援的R1重裝在E3(799血)。3.己方主營120血生死一線，絕不能讓敵重裝再碰主營一下！4.主要目標：B2與B3雙全血狗(415/480血)與B1(327血)全軍解除撤退線，以破釜沉舟之勢死戰衝鋒E3貼臉肉搏卡死R1重裝，配合主營focus_fire瘋狂輸出保家！",
+  "hq": { "mode": "focus_fire", "radar_grid": "E3" },
+  "units": [
+    { "id": "B1", "target_grid": "E3", "stance": "advance", "focus": "heavy", "retreat_hp": 0 },
+    { "id": "B2", "target_grid": "E3", "stance": "advance", "focus": "heavy", "retreat_hp": 0 },
+    { "id": "B3", "target_grid": "E3", "stance": "advance", "focus": "heavy", "retreat_hp": 0 }
+  ]
+}

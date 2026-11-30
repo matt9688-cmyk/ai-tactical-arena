@@ -1,0 +1,10 @@
+{
+  "thought": "1.中繼點RL1(F4)藍方佔領進度6/10秒即將拿下，RL2(K7)紅方佔領中5.7/10秒。2.敵軍R1-R5全現，B2在I6遭3單位圍攻受傷。3.己方主營2400滿血無損。4.主要目標：全軍向F4中繼點收縮集結完成佔領，B2規避拉回F4由B4工蜂治療，B1與B3就位固守F4陣地防禦反擊。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B2", "target_grid": "F4", "stance": "evade", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B4", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持、RL2(K7)紅持 2. R4無人機降至87@D5、R2狗降至160@G5；B2此前改support分散了集火 3. 主營-120(軌道打擊) 4. 目標：B1與B2統一focus low_hp集中火力先秒殺160血R2狗，B5在D5收掉87血R4無人機，雙工蜂在F4維持治療",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "G5", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "D5", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

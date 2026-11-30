@@ -1,0 +1,10 @@
+{
+  "thought": "1.剩餘60秒，RL2爭奪中，敵主營720，己方主營1171領先451血。2.敵B2狗降至118大殘血，我方全員戰力保持高檔。3.己方主營1171血量絕對優勢。4.全軍合圍清剿B2狗，R5工蜂支援R2狗維修，穩紮穩打守住血量優勢迎向終局勝利。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "L8", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R4", "target_grid": "L8", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "L8", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

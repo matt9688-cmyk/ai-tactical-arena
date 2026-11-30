@@ -1,0 +1,10 @@
+{
+  "thought": "1.雙中繼點持續轟炸敵主營降至780，己方主營2040血量遙遙領先。2.敵主力殘存部隊(B2/B4/B5)龜縮於自家C3/D2，B1重裝孤立於L6。3.己方主營完好。4.R4無人機脫離敵家防禦砲撤回F4，R2狗穩守F4，R1重裝在K7接戰消滅B1重裝，R5工蜂趕赴K7全力維修R1。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R4", "target_grid": "F4", "stance": "skirmish", "focus": "nearest", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "K7", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

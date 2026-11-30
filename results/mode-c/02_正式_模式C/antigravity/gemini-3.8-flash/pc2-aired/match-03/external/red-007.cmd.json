@@ -1,0 +1,11 @@
+{
+  "thought": "1.RL2陽眼紅方完全持有，5.1s後打擊敵營降至≤1800；己方主營2400滿血！2.敵B4無人機(63)、B5無人機(88)、B2狗(101)三殘血全在G6/H6包圍圈內。3.己方主營完好。4.滿血R1重裝與近滿血R2狗協同R4無人機以low_hp撲滅敵三殘血前鋒，雙工蜂後撤至主營光環速補滿血。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "H6", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "G6", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "O9", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "G6", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "O9", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

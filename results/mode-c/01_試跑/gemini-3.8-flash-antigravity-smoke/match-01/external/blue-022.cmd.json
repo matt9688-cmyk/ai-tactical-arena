@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有正降下軌道打擊、RL2紅方持有；2.決勝剩20秒，敵R2狗(68血)逼近G5，B1重裝在F4火力強勁，B2(70血)後撤保命；3.主營-60剩360；4.目標：B1在F4全力射擊G5殘血敵狗R2力求斬殺奪取造價優勢，B2保持evade撤退至E3保命，雙工蜂坐守F4迎戰",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "G5"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "E3",
+      "stance": "evade",
+      "focus": "low_hp",
+      "retreat_hp": 50
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

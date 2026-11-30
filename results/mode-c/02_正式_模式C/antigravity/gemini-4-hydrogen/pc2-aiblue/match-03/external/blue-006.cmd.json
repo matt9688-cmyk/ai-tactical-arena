@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持、RL2(K7)紅持無人防守 2. 全圖沙塵暴視野減半且遠程射程-20%；B2狗已至D7(68%)，敵R1重裝@G5、R2狗(234)@E6、R4(126)@D5 3. 主營1920(-120) 4. 目標：B2狗趁沙塵暴直奔K7偷點，B1前壓F5吸收R1火力保護B3工蜂並因應射程縮減，B5繼續在D5收割殘血R4",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F5", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "D5", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "thought": "1. 雙中繼點F4/K7皆為藍方持有，敵主營<=1200 2. R2狗殘血41@G5、R3工蜂150@G4、R1重裝960@E3；濃霧再起剩2秒 3. 主營+140(含前段回血餘韻) 4. 目標：B1守F4、B2狗與B5無人機先集火F4/G4周邊殘血R2(41)與R3(150)斷敵續航，B3工蜂往D3/E4靠攏治療B1與B2",
+  "hq": { "mode": "focus_fire", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "D3", "stance": "advance",  "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

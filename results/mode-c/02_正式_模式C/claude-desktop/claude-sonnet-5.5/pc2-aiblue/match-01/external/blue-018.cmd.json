@@ -1,0 +1,1 @@
+{"thought":"1.F4、K7皆紅持有 2.狗R2 385@D4、重裝R1@E5、工蜂R3@F4 3.主營僅57且我狗已全滅 4.全部集中守主營：重裝打D4的狗，工蜂B4貼B2治療主營","hq":{"mode":"repair_aura","radar_grid":"D4"},"units":[{"id":"B1","target_grid":"C3","stance":"hold","focus":"nearest","retreat_hp":0},{"id":"B4","target_grid":"B2","stance":"evade","focus":"support","retreat_hp":0}]}

@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有即將打擊；RL2(K7)敵方持有。2.敵方R5無人機已被擊殺！敵軍雙無人機全滅，僅剩R1重裝(@H4)、R2狗(204血@F3)、R3工蜂(@G2)。3.己方主營1800，B2狂補至247血，B3進營補至146血。4.主要目標：主營維持repair_aura再高速修復雙狗10秒；B1以863血量優勢於F3死守對轟壓制204血R2狗。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F3" },
+  "units": [
+    { "id": "B1", "target_grid": "F3", "stance": "hold", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B3", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 }
+  ]
+}

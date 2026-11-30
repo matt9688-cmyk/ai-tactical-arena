@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1藍方佔領8.6s即將完成；RL2紅方已於14s成功佔領，即將發動軌道打擊。2. 敵軍全軍壓至I5-K5，B2狗及B4/B5無人機在前，B1重裝與B3工蜂在後；我方K7全員血量健康。3. 己方主營HP滿血無損。4. 目標為穩守RL2，R1/R2固守K7迎敵，雙工蜂稍退至L7防空火並持續治療前線，R5游擊支援削弱敵前鋒。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "L6", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

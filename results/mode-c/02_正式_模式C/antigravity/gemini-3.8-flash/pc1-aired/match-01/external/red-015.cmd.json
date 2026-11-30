@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1在迷霧中；RL2我方持續佔領，3.6s後發動軌道打擊。2. 敵軍B2機器狗血量降至146，敗局已定；我方承受241傷害依然維持滿血。3. 己方主營2400滿血。4. 保持既有K7固守陣型，持續集火殘血狗，準備殲滅。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "L6", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

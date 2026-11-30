@@ -1,0 +1,10 @@
+{
+  "thought": "1. 雙中繼點F4/K7皆為藍方持有，敵主營已降至<=600血，再數輪軌道打擊即可獲勝 2. R1重裝@E3、R2狗28血@G5、R3工蜂150@G4；我方B1@F4在B3治療下血量穩定80% 3. 主營1921(+0) 4. 目標：維持F4防線與集火低血量，拖住R1並持續收割殘血，等待雙中繼點軌道打擊摧毀敵主營",
+  "hq": { "mode": "focus_fire", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "E4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

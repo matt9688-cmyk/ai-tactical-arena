@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL2(K7)紅持、RL1(F4)藍持 2. B2狗258@J6、B5(102)@L8、B4(101)@O4；R2狗40%@K7、R5(31%)@O3撤退中 3. 主營2220(-120) 4. 目標：主營切repair_aura加速R5回血，R1/R3/R4守K7集火低血量，R2撤退線調高至35%保命",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R3", "target_grid": "K7", "stance": "hold",  "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",  "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "O9", "stance": "evade", "focus": "low_hp",  "retreat_hp": 45 }
+  ]
+}

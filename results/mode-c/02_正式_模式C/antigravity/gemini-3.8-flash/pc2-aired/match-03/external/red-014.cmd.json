@@ -1,0 +1,44 @@
+{
+  "thought": "Next orbital strike ready in 1.7s. R1 and R2 push H6 to finish off low-HP B2 dog. R5 continues retreat to O9 for repair.",
+  "hq": {
+    "mode": "repair_aura",
+    "radar_grid": "F4"
+  },
+  "units": [
+    {
+      "id": "R1",
+      "target_grid": "H6",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "R2",
+      "target_grid": "H6",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "R3",
+      "target_grid": "I7",
+      "stance": "defend",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "R4",
+      "target_grid": "G6",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "R5",
+      "target_grid": "O9",
+      "stance": "evade",
+      "focus": "support",
+      "retreat_hp": 35
+    }
+  ]
+}

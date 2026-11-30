@@ -1,0 +1,44 @@
+{
+  "thought": "RL2 orbital strike in 4.3s will destroy enemy HQ B0. R1 and R2 attack H6 to eliminate low HP dog B2 and cover R5. R5 evades to J7.",
+  "hq": {
+    "mode": "repair_aura",
+    "radar_grid": "F5"
+  },
+  "units": [
+    {
+      "id": "R1",
+      "target_grid": "H6",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 10
+    },
+    {
+      "id": "R2",
+      "target_grid": "H6",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 10
+    },
+    {
+      "id": "R3",
+      "target_grid": "K7",
+      "stance": "defend",
+      "focus": "support",
+      "retreat_hp": 10
+    },
+    {
+      "id": "R4",
+      "target_grid": "G6",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 10
+    },
+    {
+      "id": "R5",
+      "target_grid": "J7",
+      "stance": "evade",
+      "focus": "support",
+      "retreat_hp": 0
+    }
+  ]
+}

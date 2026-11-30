@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，RL2(K7)紅方持有。敵方主營已降至 ≤1200。2. 敵 R4 無人機已被擊殺，R5 亦僅剩 44HP 瀕死，敵方僅存重裝與工蜂。我方 B4 承傷(117HP)需後撤脫戰。3. 己方主營 1224。4. 本回合目標：B4/B5 無人機後撤至 D4 避險並收割殘血 R5；B1 與 B2 固守 F4；B3 工蜂全力治療陣中單位。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "H5" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "D4", "stance": "evade", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B5", "target_grid": "D4", "stance": "evade", "focus": "low_hp", "retreat_hp": 30 }
+  ]
+}

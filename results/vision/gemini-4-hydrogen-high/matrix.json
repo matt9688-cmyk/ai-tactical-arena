@@ -1,0 +1,163 @@
+{
+  "stamp": "2026-11-30T01-29-43",
+  "options": {
+    "map": "taiji",
+    "opponents": [
+      "pc1",
+      "pc2"
+    ],
+    "sides": [
+      "blue",
+      "red"
+    ],
+    "matches": 3,
+    "agent": "node <local>\\.gemini\\antigravity\\scratch\\ai-tactical-arena\\v33\\agents\\vision_agent.mjs",
+    "env": "AI_MODEL=gemini-4-hydrogen,AGENT_NAME=gemini-4-hydrogen",
+    "strategy": null,
+    "noStrategy": false,
+    "tick": 50,
+    "out": "v33/records/matrix-strategy-gemini4-hydrogen-thinking"
+  },
+  "combos": [
+    {
+      "pc": "pc1",
+      "side": "blue",
+      "id": "taiji-pc1-aiblue",
+      "exitCode": 0,
+      "agg": {
+        "played": 3,
+        "failed": 0,
+        "wins": 3,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "aiScore": 63.666666666666664,
+        "oppScore": 17.666666666666668,
+        "aiHqEnd": 2200,
+        "oppHqEnd": 660,
+        "aiRelayTaken": 200,
+        "aiRelayHold": 171.33333333333334,
+        "oppRelayHold": 19.833333333333332,
+        "aiUnitsLost": 0,
+        "decisions": 10.333333333333334,
+        "latency": 18698.333333333332,
+        "invalid": 0,
+        "errors": 0,
+        "violations": 0,
+        "thoughtTokens": 30139.666666666668,
+        "cost": 1.167,
+        "agent": "gemini-4-hydrogen"
+      },
+      "matchIds": [
+        "match-2026-11-30T01-35-01-9RJNKS-taiji",
+        "match-2026-11-30T01-40-14-F9WE33-taiji",
+        "match-2026-11-30T01-45-32-G2XX9F-taiji"
+      ]
+    },
+    {
+      "pc": "pc1",
+      "side": "red",
+      "id": "taiji-pc1-aired",
+      "exitCode": 0,
+      "agg": {
+        "played": 3,
+        "failed": 0,
+        "wins": 3,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "aiScore": 68,
+        "oppScore": 29.666666666666668,
+        "aiHqEnd": 1488.3333333333333,
+        "oppHqEnd": 240,
+        "aiRelayTaken": 1520,
+        "aiRelayHold": 225.73333333333335,
+        "oppRelayHold": 150.79999999999998,
+        "aiUnitsLost": 0,
+        "decisions": 10.333333333333334,
+        "latency": 19555,
+        "invalid": 0,
+        "errors": 0,
+        "violations": 0,
+        "thoughtTokens": 32523.333333333332,
+        "cost": 1.2172,
+        "agent": "gemini-4-hydrogen"
+      },
+      "matchIds": [
+        "match-2026-11-30T01-50-47-W38U76-taiji",
+        "match-2026-11-30T01-56-01-UM585R-taiji",
+        "match-2026-11-30T02-01-16-WKFSUA-taiji"
+      ]
+    },
+    {
+      "pc": "pc2",
+      "side": "blue",
+      "id": "taiji-pc2-aiblue",
+      "exitCode": 0,
+      "agg": {
+        "played": 3,
+        "failed": 0,
+        "wins": 2,
+        "losses": 1,
+        "draws": 0,
+        "winRate": 0.6666666666666666,
+        "aiScore": 54,
+        "oppScore": 43,
+        "aiHqEnd": 1217.3333333333333,
+        "oppHqEnd": 980,
+        "aiRelayTaken": 1300,
+        "aiRelayHold": 141.83333333333334,
+        "oppRelayHold": 127.8,
+        "aiUnitsLost": 1,
+        "decisions": 9.666666666666666,
+        "latency": 20098.666666666668,
+        "invalid": 0,
+        "errors": 0,
+        "violations": 0,
+        "thoughtTokens": 31300.666666666668,
+        "cost": 1.1564,
+        "agent": "gemini-4-hydrogen"
+      },
+      "matchIds": [
+        "match-2026-11-30T02-06-30-UHCAXU-taiji",
+        "match-2026-11-30T02-11-44-Y6ZGFW-taiji",
+        "match-2026-11-30T02-16-57-46CAUM-taiji"
+      ]
+    },
+    {
+      "pc": "pc2",
+      "side": "red",
+      "id": "taiji-pc2-aired",
+      "exitCode": 0,
+      "agg": {
+        "played": 3,
+        "failed": 0,
+        "wins": 3,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 1,
+        "aiScore": 60,
+        "oppScore": 13.666666666666666,
+        "aiHqEnd": 2400,
+        "oppHqEnd": 1160,
+        "aiRelayTaken": 0,
+        "aiRelayHold": 123.43333333333334,
+        "oppRelayHold": 0,
+        "aiUnitsLost": 0,
+        "decisions": 10.666666666666666,
+        "latency": 18790,
+        "invalid": 0,
+        "errors": 0,
+        "violations": 0,
+        "thoughtTokens": 30730.666666666668,
+        "cost": 1.1966999999999999,
+        "agent": "gemini-4-hydrogen"
+      },
+      "matchIds": [
+        "match-2026-11-30T02-22-15-Q8PUJD-taiji",
+        "match-2026-11-30T02-27-32-2UUFNU-taiji",
+        "match-2026-11-30T02-32-51-HQZX2L-taiji"
+      ]
+    }
+  ]
+}

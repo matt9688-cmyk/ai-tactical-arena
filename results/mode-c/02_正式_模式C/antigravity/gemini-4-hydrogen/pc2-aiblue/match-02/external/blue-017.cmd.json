@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持爭奪中、RL2(K7)紅持無人防守 2. B2狗已繞至D7(30%)且打傷R3(215)，B3(49%)與B5(42%)撤退回B2主營 3. 主營859(-101) 4. 目標：B2狗立刻直奔K7偷點(retreat_hp 20)，主營切repair_aura讓B3/B5快速回血，B1與B4守F4拖住紅軍主力",
+  "hq": { "mode": "repair_aura", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 20 },
+    { "id": "B3", "target_grid": "B2", "stance": "evade",    "focus": "support", "retreat_hp": 45 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "B2", "stance": "evade",    "focus": "support", "retreat_hp": 45 }
+  ]
+}

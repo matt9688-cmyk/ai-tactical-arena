@@ -1,0 +1,1 @@
+{"thought":"160秒｜我方主營2100對敵≤1200，剩80秒；K7穩守持續軌道打擊即可保住領先。藍方約5秒後拿下F4，但差距足夠。R1原地守K7，R2繼續回血。","hq":{"mode":"focus_fire","radar_grid":"F4"},"units":[{"id":"R1","target_grid":"K7","stance":"hold","focus":"heavy","retreat_hp":20},{"id":"R2","target_grid":"O10","stance":"evade","focus":"support","retreat_hp":45}]}

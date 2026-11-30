@@ -1,0 +1,30 @@
+{
+  "thought": "Final 10 seconds of the match. Enemy HQ is at 240 HP, our HQ is at 2280 HP. RL2 orbital strike in 2.5s delivers final blow. Alive units R1, R2, R3 hold line and retreat as needed.",
+  "hq": {
+    "mode": "repair_aura",
+    "radar_grid": "F5"
+  },
+  "units": [
+    {
+      "id": "R1",
+      "target_grid": "H5",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 0
+    },
+    {
+      "id": "R2",
+      "target_grid": "H4",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 0
+    },
+    {
+      "id": "R3",
+      "target_grid": "O9",
+      "stance": "evade",
+      "focus": "support",
+      "retreat_hp": 0
+    }
+  ]
+}

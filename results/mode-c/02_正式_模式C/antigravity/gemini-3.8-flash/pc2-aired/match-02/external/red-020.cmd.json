@@ -1,0 +1,10 @@
+{
+  "thought": "1.剩餘40秒，RL2爭奪中，敵主營降至540，己方主營1019領先近500血。2.敵B2狗降至71大殘血，即將遭到擊殺。3.己方主營破千安全。4.全軍持續集火71HP殘血B2狗，R5工蜂支援R2，勝券在握穩健鎖定勝局。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "L8", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R4", "target_grid": "L8", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "L8", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "thought": "1.雙中繼點持續重擊，敵主營血量驟降至600！己方主營840完全零承傷，優勢擴大至240血！2.敵R1殘存重裝在M8不敢向前。3.己方B1(448血)與B3(442滿血狗)牢牢鎖定K7中繼點，B2退營回血。4.主要目標：全軍在K7紋絲不動固守hold，等待雙軌道打擊在最後數十秒內將敵主營徹底抹去！",
+  "hq": { "mode": "radar_pulse", "radar_grid": "O9" },
+  "units": [
+    { "id": "B1", "target_grid": "K7", "stance": "hold", "focus": "heavy", "retreat_hp": 10 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B3", "target_grid": "K7", "stance": "hold", "focus": "heavy", "retreat_hp": 10 }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "thought": "1. RL1(F4)藍持爭奪中、RL2(K7)紅持 2. B4陣亡，B3(31%)與B5(18%)在B2主營旁撤退回血，敵R2狗(290)@D3、R3工蜂(58)@G5、R1重裝@G4、R4/R5無人機@E3 3. 主營-88 4. 目標：B1重裝固守F4改focus low_hp秒殺58血R3工蜂，B2狗從E4支援D3夾殺R2狗保護B3與主營，B3/B5在repair_aura下繼續回血",
+  "hq": { "mode": "repair_aura", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",    "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "D3", "stance": "advance", "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "B2", "stance": "evade",   "focus": "support", "retreat_hp": 50 },
+    { "id": "B5", "target_grid": "B2", "stance": "evade",   "focus": "support", "retreat_hp": 40 }
+  ]
+}

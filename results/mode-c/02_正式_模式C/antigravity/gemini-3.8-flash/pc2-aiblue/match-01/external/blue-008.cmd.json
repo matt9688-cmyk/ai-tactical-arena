@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持續持有穩定打擊，RL2(K7)敵方持有。2.敵方僅剩R1重裝(694血)在H4北橋孤立對峙。3.己方主營1730，雙狗在主營修復光環下狂補180血(B2到217、B3到345)。4.主要目標：主營維持repair_aura再補10秒讓雙狗直逼滿血；B1在G4持續hold鎖定對轟消耗R1；下回合全軍以近滿血之姿渡橋反攻滅敵！",
+  "hq": { "mode": "repair_aura", "radar_grid": "H4" },
+  "units": [
+    { "id": "B1", "target_grid": "G4", "stance": "hold", "focus": "heavy", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B3", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 }
+  ]
+}

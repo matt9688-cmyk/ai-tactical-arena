@@ -1,0 +1,11 @@
+{
+  "thought": "太極雙環第二場。維持首戰致勝戰術架構：1機器狗(20)+1重裝(35)+1工蜂(15)+2無人機(30)=100點。機器狗全速搶佔 F4 陰眼中繼點，重裝兵與維修工蜂隨後固守 F4 防線，雙無人機分頭偵察開圖，監控北橋 H4 與南路敵動向。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "type": "dog", "target_grid": "F4", "stance": "advance", "focus": "nearest", "retreat_hp": 25 },
+    { "type": "heavy", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "type": "repair", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "type": "drone", "target_grid": "H4", "stance": "skirmish", "focus": "nearest", "retreat_hp": 20 },
+    { "type": "drone", "target_grid": "I7", "stance": "skirmish", "focus": "nearest", "retreat_hp": 20 }
+  ]
+}

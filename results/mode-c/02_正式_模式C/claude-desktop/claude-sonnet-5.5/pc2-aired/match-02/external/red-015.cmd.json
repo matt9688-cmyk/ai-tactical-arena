@@ -1,0 +1,1 @@
+{"thought":"150秒｜我方主營2100對敵≤1200，領先；K7穩守持續打擊。B1剩195在H6，R1持續集火收掉；R2僅78血退回後方保命，F4暫被藍方佔領中但差距足夠。","hq":{"mode":"focus_fire","radar_grid":"F4"},"units":[{"id":"R1","target_grid":"K7","stance":"hold","focus":"heavy","retreat_hp":20},{"id":"R2","target_grid":"O10","stance":"evade","focus":"support","retreat_hp":45}]}

@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，RL2(K7)紅方持有。2. 敵 R5 無人機殘血至 67HP，敵工蜂在 I6。我方雙無人機血量降至約93HP需退回 D4 掩體避險回血。3. 己方主營 866。4. 本回合目標：B1 狗出擊突進 G5 終結 67HP 的 R5 無人機；雙無人機後撤至 D4 脫戰；B2 穩固 F4；B3 工蜂在 F4 維持陣線。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "G5" },
+  "units": [
+    { "id": "B1", "target_grid": "G5", "stance": "advance", "focus": "support", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "support", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "D4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "D4", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

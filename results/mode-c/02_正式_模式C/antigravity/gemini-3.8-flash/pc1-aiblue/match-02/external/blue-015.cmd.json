@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，RL2(K7)紅方持有。2. 敵 R5(58HP)與 R4(79HP)無人機皆極度殘血。我方雙無人機後撤中。3. 己方主營 1052。4. 本回合目標：B1 狗與 B2 重裝在 F4 集中火力收割敵方殘血無人機；B4/B5 在後方掩體規避傷害；B3 工蜂持續提供前線治療。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "H5" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "D4", "stance": "evade", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B5", "target_grid": "B2", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

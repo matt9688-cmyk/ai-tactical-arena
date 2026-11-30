@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL2(K7)紅佔領6/10秒、RL1(F4)藍佔領6.1/10秒 2. 敵B4/B5無人機@J9/J8圍攻R5，B2狗@G6、B3工蜂@G5、B1重裝@E4 3. 主營滿血 4. 目標：R1/R2/R3/R4穩拿K7，R5改evade拉回K7避開1打2並誘敵進入R1射程同時接受雙工蜂治療",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold",  "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "R3", "target_grid": "K7", "stance": "hold",  "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",  "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "K7", "stance": "evade", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

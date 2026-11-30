@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有；2.敵軍集結H5/H6，敵R4、R5無人機殘血(130/128)，B2已回血至396重返戰線，靜電風暴剩9秒；3.主營-60受打擊；4.目標：B1在G5固守斬殺殘血無人機，B2切入協防收割，雙工蜂在F4提供44HP/s強效治療",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "K7"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "G5",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "G5",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

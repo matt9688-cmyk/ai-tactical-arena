@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持續持有穩定打擊，RL2(K7)敵方持有。2.敵R1孤重裝在D3血量暴跌至564。己方B1(405血)頂在正面，雙狗B2(303血)、B3(442血)已抵達身側合圍。3.己方主營1320。4.主要目標：全軍在D3合力圍毆敵R1孤兵，主營focus_fire持續輸出，預計本輪將其打殘至瀕死，徹底滅絕敵全軍機動部隊！",
+  "hq": { "mode": "focus_fire", "radar_grid": "D3" },
+  "units": [
+    { "id": "B1", "target_grid": "D3", "stance": "hold", "focus": "heavy", "retreat_hp": 10 },
+    { "id": "B2", "target_grid": "D3", "stance": "advance", "focus": "heavy", "retreat_hp": 15 },
+    { "id": "B3", "target_grid": "D3", "stance": "advance", "focus": "heavy", "retreat_hp": 15 }
+  ]
+}

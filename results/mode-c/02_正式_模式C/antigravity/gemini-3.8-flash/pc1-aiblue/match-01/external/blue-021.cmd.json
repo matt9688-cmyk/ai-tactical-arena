@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有爭奪中。全圖沙塵暴降臨(利好機器狗近戰)。2. 敵 R1 重裝血量崩跌至 343HP。我方 B1 171HP、B2 599HP、全軍健在。3. 己方主營 886。4. 本回合目標：藉由沙塵暴遠程減射程特性，全軍近身強攻 R1 重裝，加速收割敵方最後殘兵。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F5" },
+  "units": [
+    { "id": "B1", "target_grid": "F5", "stance": "advance", "focus": "heavy", "retreat_hp": 15 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "heavy", "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "B2", "stance": "evade", "focus": "heavy", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "D4", "stance": "skirmish", "focus": "heavy", "retreat_hp": 25 }
+  ]
+}

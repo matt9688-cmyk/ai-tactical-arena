@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有；2.敵軍退守I5/J4，敵R5殘血89，B2突進後殘血145返航，B1重裝在G5堅守；3.主營-120受打擊；4.目標：B2改evade全速撤回F4接受雙工蜂治療，B1在G5穩守扼住通路，雙工蜂守F4專職治療",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "K7"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "G5",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "F4",
+      "stance": "evade",
+      "focus": "low_hp",
+      "retreat_hp": 40
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

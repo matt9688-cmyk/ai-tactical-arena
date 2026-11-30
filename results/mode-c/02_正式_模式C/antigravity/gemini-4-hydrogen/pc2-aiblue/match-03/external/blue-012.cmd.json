@@ -1,0 +1,11 @@
+{
+  "thought": "1. 雙中繼點F4/K7皆為藍方持有，主營1950遠勝敵<=1200 2. 我方五單位皆81%-100%健康，敵R5僅剩53血@E5 3. 主營1950(+143) 4. 目標：維持F4/E4合圍集火低血量，收掉R5並穩住雙中繼點軌道打擊優勢",
+  "hq": { "mode": "focus_fire", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "E4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "E5", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

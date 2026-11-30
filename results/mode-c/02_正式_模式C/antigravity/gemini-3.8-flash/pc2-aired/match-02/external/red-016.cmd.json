@@ -1,0 +1,10 @@
+{
+  "thought": "1.RL2陽眼爭奪中，RL1陰眼藍持；敵主營降至900，己方主營1320領先420血。2.敵B2狗降至167血，敵僅存重裝與工蜂護航。3.己方主營1320。4.R1、R2、R4合力強攻消滅L8殘血B2狗，R5工蜂直接跟進L8為R2狗灌注治療，保持戰線血量健康。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "L8", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R4", "target_grid": "L8", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "L8", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

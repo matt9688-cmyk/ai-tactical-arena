@@ -1,0 +1,11 @@
+{
+  "thought": "1. 雙中繼點F4/K7皆為紅方持有 2. B5已陣亡，敵方僅剩B2狗(91)@L8、B1重裝(908)@L6、B3工蜂@K9；我方5人全活 3. 主營1752(+0) 4. 目標：R5轉回K7與R1收掉91血B2狗，R2固守F4、R4守K7、R3在O9回血",
+  "hq": { "mode": "focus_fire", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "O9", "stance": "evade",    "focus": "support", "retreat_hp": 45 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

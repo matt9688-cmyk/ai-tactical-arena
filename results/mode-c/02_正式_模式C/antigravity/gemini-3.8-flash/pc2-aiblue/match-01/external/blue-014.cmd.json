@@ -1,0 +1,9 @@
+{
+  "thought": "1.雙中繼點全歸己方！RL1(F4)與RL2(K7)均為藍方持有，每6秒雙軌道砲轟敵主營(共120傷)。2.敵軍R1(160血)與R2(132血)龜縮於N8/N9主營防禦圈。3.己方主營1130優於敵方1080。4.主要目標：全軍在K7/K6堅壁清野切換hold固守雙中繼點，無需冒險越塔衝擊敵主營，以絕對中繼點優勢藉由軌道雙砲自然擊潰敵主營取勝！",
+  "hq": { "mode": "radar_pulse", "radar_grid": "O9" },
+  "units": [
+    { "id": "B1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 15 },
+    { "id": "B3", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 15 }
+  ]
+}

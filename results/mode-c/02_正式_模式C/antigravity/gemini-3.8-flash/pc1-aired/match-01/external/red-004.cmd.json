@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1仍為中立無人佔領；RL2我方持續持有，軌道打擊穩定輸出敵方主營。2. 敵軍聚集I5-K6但無法突破我方陣地；B2狗HP續降至405；我方R2雖承受292傷害但在雙工蜂雙重治療下維持滿血狀態。3. 己方主營滿血無損。4. 維持K7防守鐵壁陣型，R1/R2固守、雙工蜂L7治療、R5游擊壓制，持續集火敵方前線殘血單位。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "L6", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "thought": "1. 開局中立未開戰 2. 尚未接敵 3. 主營滿血 4. 目標：重裝、狗與雙工蜂搶佔F4(工蜂改hold避免evade亂跑)，無人機赴H4開圖，主營雷達掃描K7",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "type": "heavy",  "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "type": "dog",    "target_grid": "F4", "stance": "advance",  "focus": "support", "retreat_hp": 30 },
+    { "type": "repair", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "type": "repair", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "type": "drone",  "target_grid": "H4", "stance": "skirmish", "focus": "support", "retreat_hp": 30 }
+  ]
+}

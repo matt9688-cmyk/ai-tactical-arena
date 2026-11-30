@@ -1,0 +1,11 @@
+{
+  "thought": "太極雙環開局：狗迅速搶佔近端陽眼中繼點K7，重裝推進至K7固守，雙維修工蜂隨行治療重裝與狗形成堅固防線，無人機飛越北太極橋H4偵察敵方動向與陰眼中繼點F4。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "type": "heavy", "target_grid": "P3", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "type": "dog", "target_grid": "P3", "stance": "advance", "focus": "support", "retreat_hp": 25 },
+    { "type": "repair", "target_grid": "P3", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "type": "repair", "target_grid": "P3", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "type": "drone", "target_grid": "H4", "stance": "skirmish", "focus": "nearest", "retreat_hp": 20 }
+  ]
+}

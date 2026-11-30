@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL2(K7)紅持爭奪中、RL1(F4)藍持 2. B4已陣亡！B2狗僅剩105血@K8、B5無人機僅剩89血@L8；我方全員69%-100%健康 3. 主營2040(-60) 4. 目標：全員在K7集火低血量秒殺B5(89)與B2(105)，徹底建立人數優勢",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R3", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

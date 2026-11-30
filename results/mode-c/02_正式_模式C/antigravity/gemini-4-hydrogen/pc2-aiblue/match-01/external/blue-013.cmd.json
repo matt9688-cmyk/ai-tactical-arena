@@ -1,0 +1,10 @@
+{
+  "thought": "1. 雙中繼點F4/K7皆為藍方持有，敵方主營已降至<=1200 2. R1重裝(881)@E3深入我方半場，R2狗(105)@G5、R3工蜂(150)@G4；B2狗已回血至77%、B3滿血、B5 96% 3. 主營+34 4. 目標：主營切focus_fire配合B2狗進攻E3包夾R1，B1守F4與B5無人機集火低血量R2/R3，B3工蜂前往E4前線掩體支援B1",
+  "hq": { "mode": "focus_fire", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "E3", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "E4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有；2.F4-K8濃霧再起，僅見敵R1在H5，B2成功逃脫並回血至229，藍方4機全聚F4中繼點；3.主營-120受打擊；4.目標：全軍在F4原地固守抱團，讓雙工蜂將B1與B2血量補滿，主營雷達掃描H5破除迷霧預警敵襲",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "H5"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "thought": "1.雙中繼點持續猛烈轟擊，敵主營血量驟降至660(近10秒再扣240)；己方主營1130完好。2.敵軍垂死掙扎反撲M7/M8，R2狗僅124血。3.主要目標：全軍聚焦low_hp迅速斬殺124血之R2狗；B3主力狗(469血)頂上前線抗線輸出，B2游擊拉打防暴斃，B1穩坐K7壓陣。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "O9" },
+  "units": [
+    { "id": "B1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 15 },
+    { "id": "B3", "target_grid": "M7", "stance": "advance", "focus": "low_hp", "retreat_hp": 15 }
+  ]
+}

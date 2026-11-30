@@ -1,0 +1,44 @@
+{
+  "thought": "1.中繼點皆中立無人佔領；2.尚未偵察到敵軍；3.主營滿血；4.目標：狗速佔F4中繼點，重裝推進掩護，雙工蜂支援續戰，無人機偵察北橋",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "F4"
+  },
+  "units": [
+    {
+      "type": "heavy",
+      "target_grid": "F4",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "type": "dog",
+      "target_grid": "F4",
+      "stance": "advance",
+      "focus": "support",
+      "retreat_hp": 20
+    },
+    {
+      "type": "repair",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "type": "repair",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "type": "drone",
+      "target_grid": "H4",
+      "stance": "skirmish",
+      "focus": "nearest",
+      "retreat_hp": 20
+    }
+  ]
+}

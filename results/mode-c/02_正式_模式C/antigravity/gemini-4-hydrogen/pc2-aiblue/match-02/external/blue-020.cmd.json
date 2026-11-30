@@ -1,0 +1,11 @@
+{
+  "thought": "1. 雙方各持1中繼點，藍主營559 vs 紅<=600，剩40秒 2. R4僅剩42血@E6，B5滿血@E5輸出中，B1滿血@F4，B2(23%)在E5吸收大量火力 3. 主營559(-120) 4. 目標：維持集火低血量收掉R4(42)與R3(130)，並確保F4不失守",
+  "hq": { "mode": "repair_aura", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F5", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade",    "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "E6", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 25 }
+  ]
+}

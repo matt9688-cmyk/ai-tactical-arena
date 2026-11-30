@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有爭奪中軌道砲即將開火，RL2(K7)敵方持有。2.敵方R4無人機殘血68在F2，R5在E2、R2在F3，敵軍深入我方北部。3.己方主營2220，轉focus_fire強化砲火。4.主要目標：全軍focus low_hp秒殺68血R4無人機，隨即回轉包剿F3之R2狗與維修工蜂，B1從F4提供全額100%重裝火力壓制。",
+  "hq": { "mode": "focus_fire", "radar_grid": "F2" },
+  "units": [
+    { "id": "B1", "target_grid": "F3", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F2", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B3", "target_grid": "F2", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "thought": "1. 86s成功佔領F4，雙中繼點F4/K7皆為紅方持有！ 2. B2狗與B5無人機雙雙陣亡，敵方僅剩B1重裝(906)@J6與B3工蜂@K9；我方5人全活且R3已回血至91% 3. 主營1685(-55) 4. 目標：主營切回radar_pulse監控F4，R3回K7，R2固守F4、R1/R4/R5穩守K7等待雙中繼點軌道打擊摧毀敵主營",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

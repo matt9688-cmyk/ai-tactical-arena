@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，未受爭奪。2. 敵軍集結於 G5，R4/R5 無人機約 104HP。我方 B1 狗(168HP)需退至 D4 避開集火。3. 己方主營 853。4. 本回合目標：B1 狗撤至 D4 掩體；B2 重裝固守 F4 並由滿血 B3 工蜂提供貼身治療；雙無人機在 D4 游擊集火敵殘血無人機。",
+  "hq": { "mode": "repair_aura", "radar_grid": "G5" },
+  "units": [
+    { "id": "B1", "target_grid": "D4", "stance": "evade", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "D4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "D4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

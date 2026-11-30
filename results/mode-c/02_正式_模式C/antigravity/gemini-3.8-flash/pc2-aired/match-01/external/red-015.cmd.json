@@ -1,0 +1,10 @@
+{
+  "thought": "1.雙中繼點持續轟炸敵主營降至600，己方主營2040健康。2.敵主力(B2/B4/B5)集結於D3試圖反撲F4，B1重裝在L6纏鬥。3.己方主營無損。4.R2狗穩守F4陰眼，R5工蜂就地在F4支援治療R2與R4無人機，R4拉打殘血單位，R1重裝在K7穩壓B1重裝。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R4", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

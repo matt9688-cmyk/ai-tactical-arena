@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有即將打擊；RL2(K7)敵方持有。2.敵方R2殘血僅121點位於E3，敵方僅存R1重裝在H4。3.己方主營1910，B2(75血)與B3(86血)均瀕危。4.主要目標：B2與B3轉evade全面回撤B2主營範圍享受被動回血保命；滿血B1前推E4配合主營砲火收割R2殘狗，隨後固守中繼點對峙R1重裝。",
+  "hq": { "mode": "focus_fire", "radar_grid": "E3" },
+  "units": [
+    { "id": "B1", "target_grid": "E4", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B3", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 }
+  ]
+}

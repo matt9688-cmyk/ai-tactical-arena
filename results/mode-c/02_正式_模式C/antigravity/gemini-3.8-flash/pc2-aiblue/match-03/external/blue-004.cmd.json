@@ -1,0 +1,9 @@
+{
+  "thought": "1.B2斬獲雙殺！敵R4與R5雙無人機全部陣亡！2.敵軍僅存R2狗(351血@F3)、R3工蜂(300血@F2)與過河的R1重裝(@I4)。己方B1(887血)、B3(449血)、B2(289血)佔據絕對戰力優勢。3.己方主營2100。4.主要目標：全軍在F3圍殺300血R3工蜂與R2狗，清除敵有生力量並解除F4中繼點爭奪狀態！",
+  "hq": { "mode": "focus_fire", "radar_grid": "F3" },
+  "units": [
+    { "id": "B1", "target_grid": "F3", "stance": "hold", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "F3", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B3", "target_grid": "F3", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

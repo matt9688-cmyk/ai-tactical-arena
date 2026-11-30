@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D WebGL 1080P 娛樂復盤工作室 V3.3 | 連線戰報直連</title>
+  <link rel="stylesheet" href="/v3/studio3d/styles.css" />
+</head>
+<body>
+  <header class="studio-topbar">
+    <div class="brand">
+      <span class="badge">V3.3 連線 3D 工作室</span>
+      <h1>3D 1080P 娛樂復盤工作室 V3.3</h1>
+    </div>
+    <div class="top-actions">
+      <a class="btn" href="/">← 返回連線大廳</a>
+      <select id="serverReplaySelect" class="input-sm" title="伺服器自動存檔戰報">
+        <option value="">伺服器戰報（載入中...）</option>
+      </select>
+      <button id="btnRefreshReplays" class="btn" title="重新整理伺服器戰報">🔄</button>
+      <label class="btn btn-primary file-label">
+        📂 匯入 .replay.json
+        <input id="inputReplayFile" type="file" accept=".json" hidden />
+      </label>
+      <select id="demoMapSelect" class="input-sm">
+        <option value="fortress">示範圖：要塞破襲</option>
+        <option value="taiji">示範圖：太極雙環</option>
+      </select>
+      <button id="btnGenDemo" class="btn">⚡ 生成示範回放</button>
+      <span id="studioStatus" class="status-pill">載入中...</span>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <div class="canvas-stage" id="dropZone">
+      <canvas id="studioCanvas" width="1920" height="1080"></canvas>
+    </div>
+
+    <section class="deck">
+      <div class="timeline-wrap">
+        <div id="highlightTrack" class="highlight-track" title="橘色區段為自動高光時刻（連殺／最後機動單位擊殺／斷橋）"></div>
+        <input id="timelineSlider" type="range" min="0" max="4800" value="0" disabled />
+      </div>
+
+      <div class="deck-row">
+        <div class="deck-group">
+          <button id="btnPlayPause" class="btn btn-primary" disabled>▶ 播放</button>
+          <span id="timeLabel" class="mono">00:00 / 00:00</span>
+
+          <label class="toggle-label">
+            <input id="chkAutoHighlight" type="checkbox" checked />
+            自動高光快剪 (和平4x / 高光慢放)
+          </label>
+          <label class="toggle-label">
+            <input id="chkHighlightSlowZoom" type="checkbox" checked />
+            高光慢速+局部放大 (0.5x + 特寫窗)
+          </label>
+
+          <select id="camModeSelect" class="input-sm" title="3D 運鏡模式">
+            <option value="auto">運鏡：自動高光特寫</option>
+            <option value="tactical">運鏡：45° 戰術俯視</option>
+            <option value="orbit">運鏡：低空電影環繞</option>
+            <option value="free">運鏡：自由滑鼠控制</option>
+          </select>
+          <button id="btnResetCam" class="btn btn-sm">重置鏡頭</button>
+
+          <select id="speedSelect" class="input-sm" title="手動倍速（關閉自動高光時生效）">
+            <option value="1">1x</option>
+            <option value="2">2x</option>
+            <option value="4">4x</option>
+          </select>
+
+          <select id="viewSelect" class="input-sm">
+            <option value="god">上帝全開視角</option>
+            <option value="blue">藍方迷霧視角</option>
+            <option value="red">紅方迷霧視角</option>
+          </select>
+        </div>
+
+        <div class="deck-group">
+          <label class="toggle-label">
+            <input id="chkAudio" type="checkbox" checked />
+            BGM+天候音效
+          </label>
+          <select id="bgmStyleSelect" class="input-sm" title="背景音樂風格">
+            <option value="assetlib">配樂：AssetLib 科幻史詩</option>
+            <option value="chiptune">配樂：復古熱血 Chiptune</option>
+          </select>
+          <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.45" title="音量" />
+          <label class="btn btn-sm file-label">
+            🎵 自訂MP3
+            <input id="inputCustomBgm" type="file" accept="audio/*" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="deck-row export-row">
+        <div class="deck-group">
+          <span class="export-title">媒體輸出：</span>
+          <button id="btnPngStill" class="btn btn-sm" disabled>📸 1080P 劇照 PNG</button>
+          <button id="btnPngPoster" class="btn btn-sm" disabled>🏆 戰報總結海報 PNG</button>
+          <button id="btnExportGif" class="btn btn-sm" disabled>🎞️ 匯出高光 GIF (6s)</button>
+          <button id="btnRecHighlight" class="btn btn-sm btn-accent" disabled>🎬 錄製 1080P 自動高光影片</button>
+          <button id="btnRecNormal" class="btn btn-sm" disabled>🎬 錄製 1080P 目前倍速影片</button>
+        </div>
+        <div id="exportStatus" class="mono muted">3D 視窗支援滑鼠左鍵旋轉、滾輪縮放、右鍵平移（支援 ?replay=ID 直開伺服器戰報）</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/v2/vendor/three.min.js"></script>
+  <script type="module" src="/v33/studio3d/studio3dApp.js"></script>
+</body>
+</html>

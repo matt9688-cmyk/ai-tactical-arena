@@ -1,0 +1,304 @@
+--- a/v33/agents/vision_agent.mjs
++++ b/v33/agents/vision_agent.mjs
+@@ -20,6 +20,11 @@
+  *   RULES_PATH    規則書路徑（預設 v33/AI_COMMANDER_RULES.md）
+  *   STRATEGY_PATH 戰術提示詞路徑，接在規則書之後（選填；設為 none 表示不用）
+  *   AI_THINKING_LEVEL  Gemini 思考強度（選填，例 low / medium / high；不設則用模型預設）
++ *   AI_EFFORT          Claude 投入程度 output_config.effort（選填：low / medium / high / xhigh / max；
++ *                      不設則用模型預設，Claude Haiku 5.5 預設 medium）
++ *   AI_MAX_TOKENS      Claude max_tokens（預設 8000；思考 token 也算在內，太小會被截斷）
++ *   AI_PROMPT_CACHE    Claude 系統提示快取（預設 on；設 off 關閉）
++ *   AI_ANTHROPIC_VERSION  anthropic-version 標頭（預設 2026-10-21；遇到 400 可改 2023-06-01）
+  *   AI_PRICE_INPUT / AI_PRICE_OUTPUT / AI_PRICE_CACHED  USD / 1M tokens，覆寫內建牌價（用於紀錄中的費用估算）
+  */
+ import crypto from 'node:crypto';
+@@ -169,6 +174,10 @@
+ export const PRICE_PRESETS = {
+   'gemini-4-hydrogen': { input: 1.5, output: 7.5, cached: 0.075 },
+   'gemini-4-neon': { input: 3.0, output: 15.0, cached: 0.15 },
++  // V3.3.3: Claude 官方定價頁（platform.claude.com/docs/en/about-claude/pricing，2026-11-30 查詢）
++  // Haiku 5.5 為「提示 ≤100K tokens」級距；本遊戲每次呼叫遠低於 100K。cacheWrite＝5 分鐘快取寫入價。
++  'claude-haiku-5-5': { input: 0.1, output: 0.5, cached: 0.01, cacheWrite: 0.125 },
++  'claude-sonnet-5-5': { input: 2.0, output: 10.0, cached: 0.1, cacheWrite: 2.5 },
+ };
+ 
+ export function resolvePrice(model, env = process.env) {
+@@ -178,7 +187,8 @@
+   const output = num(env.AI_PRICE_OUTPUT) ?? preset?.output ?? null;
+   const cached = num(env.AI_PRICE_CACHED) ?? preset?.cached ?? input;
+   if (input === null || output === null) return null;
+-  return { input, output, cached, source: env.AI_PRICE_INPUT || env.AI_PRICE_OUTPUT ? 'env' : 'preset' };
++  const cacheWrite = num(env.AI_PRICE_CACHE_WRITE) ?? preset?.cacheWrite ?? input;
++  return { input, output, cached, cacheWrite, source: env.AI_PRICE_INPUT || env.AI_PRICE_OUTPUT ? 'env' : 'preset' };
+ }
+ 
+ /** 單次呼叫估算費用（USD）。思考 token 按輸出計費；已含在 completion 內的供應商不重複計算。 */
+@@ -187,7 +197,49 @@
+   const prompt = Number(usage.promptTokens) || 0;
+   const cached = Math.min(prompt, Number(usage.cachedTokens) || 0);
+   const out = (Number(usage.completionTokens) || 0) + (usage.thoughtsIncludedInCompletion ? 0 : Number(usage.thoughtTokens) || 0);
+-  return ((prompt - cached) * price.input + cached * price.cached + out * price.output) / 1e6;
++  // V3.3.3: 快取寫入 token（Claude cache_creation_input_tokens）包含在 prompt 內，按寫入價計
++  const written = Math.min(prompt - cached, Number(usage.cacheWriteTokens) || 0);
++  const writePrice = price.cacheWrite ?? price.input;
++  return ((prompt - cached - written) * price.input + written * writePrice + cached * price.cached + out * price.output) / 1e6;
++}
++
++/**
++ * V3.3.3: Claude Messages API 請求內容。
++ * - effort 有設定才送 output_config.effort（文件：platform.claude.com/docs/en/build-with-claude/effort）
++ * - promptCache 開啟時 system 改為陣列並在規則書區塊加 cache_control（每次只換圖，系統提示可命中快取）
++ * - max_tokens 預設 8000：Haiku 5.5 思考預設開啟且算在 max_tokens 內
++ */
++export function buildAnthropicBody({ model, system, text, imageB64, effort, promptCache = true, maxTokens = 8000 }) {
++  const body = {
++    model,
++    max_tokens: maxTokens,
++    system: promptCache ? [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }] : system,
++    messages: [
++      {
++        role: 'user',
++        content: [
++          { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: imageB64 } },
++          { type: 'text', text },
++        ],
++      },
++    ],
++  };
++  if (effort) body.output_config = { effort: String(effort) };
++  return body;
++}
++
++/** V3.3.3: Claude usage → 統一欄位。input_tokens 不含快取讀/寫，三者相加才是總輸入；output_tokens 已含思考。 */
++export function parseAnthropicUsage(u = {}) {
++  const read = u.cache_read_input_tokens ?? 0;
++  const write = u.cache_creation_input_tokens ?? 0;
++  return {
++    promptTokens: (u.input_tokens ?? 0) + read + write,
++    completionTokens: u.output_tokens ?? null,
++    cachedTokens: read,
++    cacheWriteTokens: write,
++    thoughtTokens: 0,
++    thoughtsIncludedInCompletion: true,
++  };
+ }
+ 
+ export function createModelClient(cfg) {
+@@ -258,28 +310,22 @@
+     return async ({ system, text, imageB64 }) => {
+       const data = await postJson(
+         `${base}/v1/messages`,
+-        { 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+-        {
++        { 'x-api-key': key, 'anthropic-version': cfg.anthropicVersion || '2026-10-21' },
++        buildAnthropicBody({
+           model,
+-          max_tokens: 1024,
+           system,
+-          messages: [
+-            {
+-              role: 'user',
+-              content: [
+-                { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: imageB64 } },
+-                { type: 'text', text },
+-              ],
+-            },
+-          ],
+-        },
++          text,
++          imageB64,
++          effort: cfg.effort,
++          promptCache: cfg.promptCache !== false,
++          maxTokens: cfg.maxTokens || 8000,
++        }),
+         timeoutMs
+       );
+       return {
+         text: (data.content || []).filter((c) => c.type === 'text').map((c) => c.text).join(''),
+-        promptTokens: (data.usage?.input_tokens ?? 0) + (data.usage?.cache_read_input_tokens ?? 0),
+-        completionTokens: data.usage?.output_tokens ?? null,
+-        cachedTokens: data.usage?.cache_read_input_tokens ?? 0,
++        stopReason: data.stop_reason || null,
++        ...parseAnthropicUsage(data.usage),
+       };
+     };
+   }
+@@ -413,6 +459,10 @@
+     baseUrl: process.env.AI_BASE_URL,
+     timeoutMs: Number(process.env.AI_TIMEOUT_MS) || 25000,
+     thinkingLevel: process.env.AI_THINKING_LEVEL || '',
++    effort: process.env.AI_EFFORT || '',
++    maxTokens: Number(process.env.AI_MAX_TOKENS) || 8000,
++    promptCache: process.env.AI_PROMPT_CACHE !== 'off',
++    anthropicVersion: process.env.AI_ANTHROPIC_VERSION || '',
+   });
+   const price = provider === 'mock' ? null : resolvePrice(model);
+   const agentName = process.env.AGENT_NAME || `${provider}:${model}`;
+@@ -445,7 +495,10 @@
+     rulesSha,
+     strategyFile: strategyPath ? path.basename(strategyPath) : null,
+     strategySha,
+-    thinkingLevel: process.env.AI_THINKING_LEVEL || null,
++    // V3.3.3: Claude 用 AI_EFFORT，紀錄欄位統一為 thinkingLevel（報表「思考強度」欄）
++    thinkingLevel: process.env.AI_THINKING_LEVEL || (provider === 'anthropic' && process.env.AI_EFFORT ? `effort:${process.env.AI_EFFORT}` : null),
++    effort: provider === 'anthropic' ? process.env.AI_EFFORT || null : null,
++    promptCache: provider === 'anthropic' ? process.env.AI_PROMPT_CACHE !== 'off' : null,
+     price, // USD / 1M tokens（null＝未知，紀錄中不計費用）
+   });
+ 
+@@ -493,6 +546,8 @@
+       entry.completionTokens = res.completionTokens;
+       entry.thoughtTokens = res.thoughtTokens ?? 0;
+       entry.cachedTokens = res.cachedTokens ?? 0;
++      if (res.cacheWriteTokens) entry.cacheWriteTokens = res.cacheWriteTokens;
++      if (res.stopReason) entry.stopReason = res.stopReason; // max_tokens＝被截斷，需調高 AI_MAX_TOKENS
+       entry.costUsd = estimateCostUsd(res, price);
+       entry.rawText = String(res.text || '').slice(0, 2000);
+       const parsed = extractJson(res.text);
+--- a/v33/tests/v33.test.mjs
++++ b/v33/tests/v33.test.mjs
+@@ -24,6 +24,8 @@
+   estimateCostUsd,
+   resolvePrice,
+   buildGeminiGenerationConfig,
++  buildAnthropicBody,
++  parseAnthropicUsage,
+ } from '../agents/vision_agent.mjs';
+ import { analyzeHqDamage, damageReportMd } from '../tools/analyze_damage.mjs';
+ import { decidePcCommand } from '../../v3/src/pcCommander.js';
+@@ -1497,3 +1499,103 @@
+   assert.ok(md.includes('| 藍方 | mock-hydrogen |') && md.includes('| 紅方 | mock-neon |'));
+   await fs.rm(out, { recursive: true, force: true });
+ });
++
++test('V333-1: Claude client sends output_config.effort + cache_control on system, key only in header', async (t) => {
++  const realFetch = globalThis.fetch;
++  t.after(() => (globalThis.fetch = realFetch));
++  const bodies = [];
++  globalThis.fetch = async (url, init) => {
++    bodies.push({ url: String(url), headers: init.headers, body: JSON.parse(init.body) });
++    return new Response(
++      JSON.stringify({
++        content: [{ type: 'thinking', thinking: '...' }, { type: 'text', text: '{"units":[]}' }],
++        stop_reason: 'end_turn',
++        usage: { input_tokens: 1200, cache_read_input_tokens: 4000, cache_creation_input_tokens: 0, output_tokens: 900 },
++      }),
++      { status: 200, headers: { 'Content-Type': 'application/json' } }
++    );
++  };
++  const med = createModelClient({ provider: 'anthropic', model: 'claude-haiku-5-5', apiKey: 'k', effort: 'medium' });
++  const res = await med({ system: 'RULES', text: 'T', imageB64: 'AAA' });
++  const b = bodies[0];
++  assert.ok(b.url.endsWith('/v1/messages') && !b.url.includes('k='));
++  assert.equal(b.headers['x-api-key'], 'k');
++  assert.equal(b.headers['anthropic-version'], '2026-10-21');
++  assert.deepEqual(b.body.output_config, { effort: 'medium' });
++  assert.equal(b.body.max_tokens, 8000, 'room for adaptive thinking');
++  assert.deepEqual(b.body.system, [{ type: 'text', text: 'RULES', cache_control: { type: 'ephemeral' } }]);
++  assert.equal(b.body.messages[0].content[0].type, 'image');
++  assert.equal(res.text, '{"units":[]}', 'thinking blocks ignored');
++  assert.equal(res.stopReason, 'end_turn');
++
++  const def = createModelClient({ provider: 'anthropic', model: 'claude-haiku-5-5', apiKey: 'k', promptCache: false });
++  await def({ system: 'RULES', text: 'T', imageB64: 'AAA' });
++  assert.equal(bodies[1].body.output_config, undefined, 'no effort → model default');
++  assert.equal(bodies[1].body.system, 'RULES');
++  assert.equal(buildAnthropicBody({ model: 'm', system: 's', text: 't', imageB64: 'x', effort: 'low' }).output_config.effort, 'low');
++});
++
++test('V333-2: Claude usage parsing and Haiku 5.5 cost (cache read/write priced separately)', () => {
++  const u = parseAnthropicUsage({ input_tokens: 1200, cache_read_input_tokens: 4000, cache_creation_input_tokens: 0, output_tokens: 900 });
++  assert.deepEqual(
++    { p: u.promptTokens, c: u.cachedTokens, w: u.cacheWriteTokens, o: u.completionTokens, inc: u.thoughtsIncludedInCompletion },
++    { p: 5200, c: 4000, w: 0, o: 900, inc: true }
++  );
++  const price = resolvePrice('claude-haiku-5-5', {});
++  assert.deepEqual([price.input, price.output, price.cached, price.cacheWrite], [0.1, 0.5, 0.01, 0.125]);
++  // 1200×0.10 + 4000×0.01 + 900×0.50 = 120 + 40 + 450 = 610 / 1e6
++  assert.ok(Math.abs(estimateCostUsd(u, price) - 0.00061) < 1e-9);
++  // 第一次呼叫：4000 寫入快取
++  const first = parseAnthropicUsage({ input_tokens: 1200, cache_read_input_tokens: 0, cache_creation_input_tokens: 4000, output_tokens: 900 });
++  // 1200×0.10 + 4000×0.125 + 900×0.50 = 120 + 500 + 450 = 1070 / 1e6
++  assert.ok(Math.abs(estimateCostUsd(first, price) - 0.00107) < 1e-9);
++  // Gemini 計費不受影響（沒有 cacheWriteTokens）
++  const g = resolvePrice('gemini-4-neon', {});
++  assert.equal(estimateCostUsd({ promptTokens: 1e6, completionTokens: 0 }, g), 3);
++});
++
++test('V333-3: vision agent with AI_PROVIDER=anthropic vs PC2 through a fake Claude endpoint — effort logged, cost recorded', async (t) => {
++  const http = await import('node:http');
++  const seen = [];
++  const fake = http.createServer((req, res) => {
++    let raw = '';
++    req.on('data', (c) => (raw += c));
++    req.on('end', () => {
++      const body = JSON.parse(raw);
++      seen.push({ headers: req.headers, body });
++      res.writeHead(200, { 'Content-Type': 'application/json' });
++      res.end(
++        JSON.stringify({
++          content: [{ type: 'text', text: '{"units":[]}' }],
++          stop_reason: 'end_turn',
++          usage: { input_tokens: 1500, cache_read_input_tokens: seen.length > 1 ? 3000 : 0, cache_creation_input_tokens: seen.length > 1 ? 0 : 3000, output_tokens: 600 },
++        })
++      );
++    });
++  });
++  await new Promise((r) => fake.listen(0, '127.0.0.1', r));
++  t.after(() => fake.close());
++  const out = await fs.mkdtemp(path.join(os.tmpdir(), 'v333-claude-'));
++  const agent = `node ${path.resolve('v33/agents/vision_agent.mjs')}`;
++  const res = await runNode(
++    [
++      path.resolve('v33/tools/run_series.mjs'),
++      '--matches', '1', '--map', 'taiji', '--tick', '8', '--out', out,
++      '--blue', agent, '--red', 'pc2',
++      '--blue-env', `AI_PROVIDER=anthropic,AI_MODEL=claude-haiku-5-5,AI_EFFORT=medium,AGENT_NAME=claude-haiku-5-5,AI_BASE_URL=http://127.0.0.1:${fake.address().port}`,
++    ],
++    { ANTHROPIC_API_KEY: 'test-key' }
++  );
++  assert.equal(res.code, 0, res.out.slice(-2000));
++  assert.ok(seen.length >= 3);
++  assert.ok(seen.every((s) => s.headers['x-api-key'] === 'test-key' && s.body.output_config?.effort === 'medium'));
++  const rec = JSON.parse(await fs.readFile(path.join(out, 'match-01', 'match.json'), 'utf8'));
++  const st = rec.agentStats.blue;
++  assert.equal(st.agent, 'claude-haiku-5-5');
++  assert.equal(st.thinkingLevel, 'effort:medium');
++  assert.equal(st.violations, 0);
++  assert.ok(st.costUsd > 0 && st.costUsd < 0.05, `cost ${st.costUsd}`);
++  const md = await fs.readFile(path.join(out, 'match-01', 'match.md'), 'utf8');
++  assert.ok(md.includes('effort:medium'));
++  await fs.rm(out, { recursive: true, force: true });
++});
+--- a/v33/ci/ai-vs-bot.yml
++++ b/v33/ci/ai-vs-bot.yml
+@@ -35,6 +35,11 @@
+         description: 模型 ID（請以供應商文件上的 API 模型名稱為準）
+         required: true
+         default: gemini-4-neon
++      effort:
++        description: Claude 投入程度（只對 anthropic 有效；空白＝模型預設）
++        type: choice
++        options: ['', low, medium, high]
++        default: ''
+       use_strategy:
+         description: 使用戰術提示詞 v33/AI_STRATEGY_PROMPT.md
+         type: boolean
+@@ -63,6 +68,7 @@
+       AI_PROVIDER: ${{ inputs.provider }}
+       AI_MODEL: ${{ inputs.model }}
+       AI_API_KEY: ${{ secrets.AI_API_KEY }}
++      AI_EFFORT: ${{ inputs.effort }}
+       USE_STRATEGY: ${{ inputs.use_strategy }}
+       OUT_DIR: records/run-${{ github.run_id }}
+     steps:
+--- a/v33/package.json
++++ b/v33/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "ai-tactical-arena-v33",
+-  "version": "3.3.0",
++  "version": "3.3.3",
+   "private": true,
+   "type": "module",
+   "description": "AI Tactical Arena V3.3 online server (vision-only mode needs @napi-rs/canvas)",

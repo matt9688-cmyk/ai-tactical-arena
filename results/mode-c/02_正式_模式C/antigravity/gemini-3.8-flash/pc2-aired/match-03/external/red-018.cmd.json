@@ -1,0 +1,44 @@
+{
+  "thought": "R5 retreating towards K7 where R3 awaits to repair it. R1 and R2 advance into I6 to engage B1 and B2. R4 skirmishes low-hp units.",
+  "hq": {
+    "mode": "repair_aura",
+    "radar_grid": "F5"
+  },
+  "units": [
+    {
+      "id": "R1",
+      "target_grid": "I6",
+      "stance": "advance",
+      "focus": "nearest",
+      "retreat_hp": 15
+    },
+    {
+      "id": "R2",
+      "target_grid": "I6",
+      "stance": "advance",
+      "focus": "nearest",
+      "retreat_hp": 15
+    },
+    {
+      "id": "R3",
+      "target_grid": "K7",
+      "stance": "defend",
+      "focus": "support",
+      "retreat_hp": 20
+    },
+    {
+      "id": "R4",
+      "target_grid": "G6",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "R5",
+      "target_grid": "K7",
+      "stance": "evade",
+      "focus": "support",
+      "retreat_hp": 10
+    }
+  ]
+}

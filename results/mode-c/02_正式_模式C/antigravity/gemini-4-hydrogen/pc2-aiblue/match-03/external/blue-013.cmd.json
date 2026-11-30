@@ -1,0 +1,11 @@
+{
+  "thought": "1. 雙中繼點F4/K7皆為藍方持有，主營1991遠勝敵<=1200 2. R5已陣亡，R4僅剩27血@E5、R2狗176@G5；我方全員72%-100%健康 3. 主營1991(+42) 4. 目標：維持集火低血量收掉R4與R2，雙工蜂支援治療，穩穩收下雙中繼點勝利",
+  "hq": { "mode": "focus_fire", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "E4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "E5", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有；2.敵R5無人機僅剩14血瀕死，敵R3工蜂97血，敵軍全壓H5受我猛烈砲火；B1在F4(306血)、B2在G4(170血)；3.主營-120受打擊；4.目標：以low_hp瞬間斬殺14血敵無人機R5並轉火殘血工蜂R3，瓦解敵造價優勢，B2在G4持續拉扯獲工蜂治療",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "H5"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "G4",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

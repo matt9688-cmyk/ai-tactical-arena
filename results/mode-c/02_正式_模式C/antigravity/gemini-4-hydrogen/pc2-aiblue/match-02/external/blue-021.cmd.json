@@ -1,0 +1,11 @@
+{
+  "thought": "1. 雙方各持1中繼點，藍主營439 vs 紅<=600，剩30秒 2. 全圖沙塵暴射程-20%，R4僅剩26血@E6、R5(134)@E6、R3(130)@F6 3. 主營439(-120) 4. 目標：B1推進F5因應沙塵暴射程縮減，B5在E6收掉R4與R5，B3/B4守F4，B2繼續撤退保命",
+  "hq": { "mode": "repair_aura", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F5", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade",    "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "E6", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 25 }
+  ]
+}

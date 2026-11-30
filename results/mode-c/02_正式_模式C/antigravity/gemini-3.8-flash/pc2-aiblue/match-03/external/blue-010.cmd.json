@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方穩固持有，RL2(K7)敵方持有且無人防守！2.B3擊殺R3工蜂！敵軍4隻機動部隊全部陣亡，全圖僅存R1重裝孤兵在H4。己方雙狗(442/303血)完好。3.己方主營1500。4.主要目標：絕佳戰略轉折點！雙狗全速過北橋直插K7(陽眼中繼點)進行佔領奪權，利用雨區減速讓敵重裝無法回防；B1重裝回撤B2主營，在repair_aura下修復回血，鎖定勝局！",
+  "hq": { "mode": "repair_aura", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "B2", "stance": "evade", "focus": "heavy", "retreat_hp": 10 },
+    { "id": "B2", "target_grid": "K7", "stance": "advance", "focus": "low_hp", "retreat_hp": 15 },
+    { "id": "B3", "target_grid": "K7", "stance": "advance", "focus": "low_hp", "retreat_hp": 15 }
+  ]
+}

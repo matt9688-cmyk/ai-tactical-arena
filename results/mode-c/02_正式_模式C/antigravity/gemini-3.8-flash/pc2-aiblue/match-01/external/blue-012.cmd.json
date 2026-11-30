@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有穩固打擊，RL2(K7)敵方持有但已被雙狗兵臨城下。2.敵R1殘存149血退守K6中繼點門口，雙狗(361/480血)已殺至J6；R2狗(191血)在G5與B1單挑。3.己方主營1310。4.主要目標：B2與B3直撲K7(陽眼中繼點)並聚焦low_hp斬殺149血之R1重裝，進而強佔RL2中繼點斷敵軌道打擊；B1固守G4單殺R2狗。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "G4", "stance": "hold", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "K7", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B3", "target_grid": "K7", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

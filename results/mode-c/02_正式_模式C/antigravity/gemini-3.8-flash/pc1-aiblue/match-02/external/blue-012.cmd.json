@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，爭奪已解除！RL2(K7)紅方持有。2. 敵 R2 狗僅存 26HP，一擊即倒。我方 B1 262HP、B2 565HP。3. 己方主營 1338。4. 本回合目標：收割最後 26HP 的 R2 狗；B1 狗撤回 F4 會合重裝與工蜂防線；雙無人機在 E4 游擊輸出 R2 並轉火敵無人機。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "G5" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

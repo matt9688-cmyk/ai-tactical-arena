@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有爭奪中。遊戲剩餘 40 秒。2. 敵 R1 重裝血量降至 626HP。我方全員存活，前線火力充沛。3. 己方主營 910。4. 本回合目標：保持陣型，B2 重裝與雙無人機持續輸出敵重裝，B1 在 D4 規避，確保零陣亡鎖定優勢。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F5" },
+  "units": [
+    { "id": "B1", "target_grid": "D4", "stance": "evade", "focus": "heavy", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "heavy", "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "D4", "stance": "skirmish", "focus": "heavy", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "D4", "stance": "skirmish", "focus": "heavy", "retreat_hp": 20 }
+  ]
+}

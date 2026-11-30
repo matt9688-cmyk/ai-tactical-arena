@@ -1,0 +1,11 @@
+{
+  "thought": "1.14s紅方成功佔領K7陽眼，下次軌道打擊0.7s後；RL1藍佔8.4s。2.己方全員維持100%滿血，敵B4/B5無人機在K6突前受損。3.己方主營無損。4.R1重裝與R2狗堅守K7/K6陣線以nearest迎擊貼臉敵無人機與B2狗，雙工蜂在L7/M7提供維修支援，R4高空輸出。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "K6", "stance": "advance", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "skirmish", "focus": "nearest", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "M7", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

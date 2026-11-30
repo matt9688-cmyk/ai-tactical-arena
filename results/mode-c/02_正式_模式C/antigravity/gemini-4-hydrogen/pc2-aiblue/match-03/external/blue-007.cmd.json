@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持、RL2(K7)藍方B2正佔領中(3.5/10秒) 2. B2(46%)@K7與追來的R2殘狗(201)@I7單挑，B3(47%)被R1@G5打，B5(47%)@E4 3. 主營1860(-60) 4. 目標：B2固守K7拚佔領與擊殺R2，B3/B5後撤一格至D4脫離R1射程並互保回血，B1與B4守F4",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "K7", "stance": "hold",  "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "D4", "stance": "hold",  "focus": "support", "retreat_hp": 40 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",  "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "D4", "stance": "evade", "focus": "low_hp",  "retreat_hp": 40 }
+  ]
+}

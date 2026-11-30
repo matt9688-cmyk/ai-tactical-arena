@@ -1,0 +1,11 @@
+{
+  "thought": "1.中繼點RL1藍佔6.1s，RL2紅佔5.8s皆未交鋒爭奪。2.敵方B2狗與B4/B5雙無人機逼近J6/J5，R4無人機受圍攻承傷57。3.己方主營無損。4.首要目標守成RL2完成佔領，R4拉回K7配合R1重裝與R2狗集火殘血敵軍，雙工蜂持續保修。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "K7", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "K7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "K7", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

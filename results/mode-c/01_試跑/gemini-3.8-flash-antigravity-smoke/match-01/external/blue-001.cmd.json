@@ -1,0 +1,44 @@
+{
+  "thought": "1.RL1藍方佔領中6.1/10秒無爭奪，RL2迷霧中；2.敵R4、R5無人機在G3、F2騷擾，敵R2狗與R3工蜂在J5；3.主營滿血；4.目標：確保拿下RL1，B1與B2集火殘血無人機，B5拉回掩護，雷達掃描H4北橋",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "H4"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "F4",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B5",
+      "target_grid": "F4",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    }
+  ]
+}

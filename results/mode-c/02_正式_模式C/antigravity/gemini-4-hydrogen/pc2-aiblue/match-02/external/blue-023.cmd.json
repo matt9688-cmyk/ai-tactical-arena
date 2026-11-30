@@ -1,0 +1,11 @@
+{
+  "thought": "1. 最後10秒，雙方各持1中繼點 2. B1雙殺R4/R5，我方5人全活對敵2人(R1重裝@F5、R3工蜂123@G6) 3. 主營259(-120) 4. 目標：穩守F4並保住全員存活，爭取時間到或軌道打擊獲勝",
+  "hq": { "mode": "repair_aura", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F5", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade",    "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "G6", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 25 }
+  ]
+}

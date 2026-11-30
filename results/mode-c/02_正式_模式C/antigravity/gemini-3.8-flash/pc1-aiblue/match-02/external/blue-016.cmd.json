@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，RL2(K7)紅方持有。2. 敵雙無人機退至 I6(約104HP)。我方 B1 狗在 F4 承傷(197HP)需微調後撤至 E4。3. 己方主營 932。4. 本回合目標：HQ 切換 repair_aura 支援後方單位；B1 狗撤至 E4 掩體避險；B2 重裝單獨堅守 F4；雙無人機休整回血。",
+  "hq": { "mode": "repair_aura", "radar_grid": "H5" },
+  "units": [
+    { "id": "B1", "target_grid": "E4", "stance": "evade", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "D4", "stance": "evade", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B5", "target_grid": "B2", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

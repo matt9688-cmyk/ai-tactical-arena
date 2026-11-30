@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有爭奪中即將打擊；RL2(K7)敵方持有。2.己方B3已回升至186血，具備參戰能力；B2保持427高血量。敵R2狗在D3(197血)。3.己方主營1140，切回focus_fire全力轟擊D3。4.主要目標：B2與B3雙狗夾擊D3，配合主營防禦重砲一舉全殲敵R2狗；B1在F3牽制敵重裝與工蜂。",
+  "hq": { "mode": "focus_fire", "radar_grid": "D3" },
+  "units": [
+    { "id": "B1", "target_grid": "F3", "stance": "hold", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "D3", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B3", "target_grid": "D3", "stance": "advance", "focus": "low_hp", "retreat_hp": 15 }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有但敵R3工蜂(殘血180)爭奪中，RL2紅方持有；2.敵R3在F4即將被擊破，敵R2在D4，B2在C3(219血)；3.主營-120受打擊；4.目標：B2退回F4與B1會師，全力集火轟殺敵R3工蜂解除RL1爭奪，並伏擊追入之敵狗，雙工蜂就地維修",
+  "hq": {
+    "mode": "focus_fire",
+    "radar_grid": "F4"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "F4",
+      "stance": "advance",
+      "focus": "support",
+      "retreat_hp": 20
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

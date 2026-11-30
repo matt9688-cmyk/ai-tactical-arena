@@ -1,0 +1,1 @@
+{"thought":"180秒｜主營2040對敵≤600，剩60秒，領先1400以上。F4被藍方拿下但K7仍在我方；B2只剩3血、B5 99血，R1/R2原地集火收掉，死守K7到終局。","hq":{"mode":"focus_fire","radar_grid":"F4"},"units":[{"id":"R1","target_grid":"K7","stance":"hold","focus":"nearest","retreat_hp":20},{"id":"R2","target_grid":"K7","stance":"hold","focus":"low_hp","retreat_hp":20}]}

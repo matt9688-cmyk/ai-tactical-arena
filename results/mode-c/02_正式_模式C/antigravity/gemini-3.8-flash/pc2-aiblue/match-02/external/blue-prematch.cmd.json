@@ -1,0 +1,10 @@
+{
+  "thought": "第2場太極雙環開局：延續第1場全勝配置(1重裝35+2機器狗40+1工蜂15=90點)。雙狗全速搶佔陰眼中繼點F4(P3)，重裝跟進固守F4要衝，工蜂置於掩護位E4提供持久修復，主營雷達掃描陽眼中繼點K7監視敵軍動向。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "type": "heavy", "target_grid": "P3", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "type": "dog", "target_grid": "P3", "stance": "advance", "focus": "support", "retreat_hp": 25 },
+    { "type": "dog", "target_grid": "P3", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "type": "repair", "target_grid": "E4", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，RL2(K7)紅方持有。2. 敵軍主力在 J5/I6，我方 B4(158HP)與 B5(169HP)後撤時受傷。靜電風暴涵蓋 C1-I5 (含F4)，重裝護甲歸零且無人機減速。3. 己方主營 2220 (-120 軌道打擊)。4. 本回合目標：RL1(F4)由 B1 與 B2 固守；受傷的 B4 與 B5 後撤至 D4 掩體脫戰由 B3 治療，防守反擊。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "H4" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "D4", "stance": "evade", "focus": "support", "retreat_hp": 25 },
+    { "id": "B5", "target_grid": "D4", "stance": "evade", "focus": "support", "retreat_hp": 25 }
+  ]
+}

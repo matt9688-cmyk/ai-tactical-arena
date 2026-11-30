@@ -1,0 +1,10 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有即將打擊；RL2(K7)敵方持有。2.紅軍全軍5體集結於I2/I4/J4北橋一線，B4在H3受集中火力承傷164，B2在I1。3.己方主營受到一次軌道打擊剩2340。4.主要目標：B4後撤至安全格E3脫離射程自我修復；B1與B3從F4前出至G3迎擊截殺敵軍突前的R2與R4/R5無人機；B2向F3撤退與主力會合形成夾擊。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "I4" },
+  "units": [
+    { "id": "B1", "target_grid": "G3", "stance": "advance", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B2", "target_grid": "F3", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "G3", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B4", "target_grid": "E3", "stance": "evade", "focus": "support", "retreat_hp": 30 }
+  ]
+}

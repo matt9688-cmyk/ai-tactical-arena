@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有且解除爭奪，RL2紅方持有；2.敵R3工蜂殘血61逃至G5瀕死，敵R2在D4，B1在F4堅守(402血)，B2退入F4會師；3.主營-60受打擊；4.目標：B1以low_hp徹底擊殺61血敵R3工蜂斬斷敵補給，B2入F4協同防守，雙工蜂於F4全力維修重裝",
+  "hq": {
+    "mode": "focus_fire",
+    "radar_grid": "F4"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "F4",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

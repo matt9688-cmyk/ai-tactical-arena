@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，RL2(K7)紅方持有，雙方皆有軌道打擊。2. 敵軍全軍5隻集結在 I6/J5/J6，R4無人機(232HP)殘血。我方 B1/B4/B5 承傷撤回中。3. 己方主營 2340 (-60 來自紅方 K7 軌道打擊)。4. 本回合目標：穩固 F4 陣線，全員收縮在 F4/E4 防守範圍，由 B2 重裝與 B3 工蜂提供堅固防護，集火殘血 R4 與進入射程的 R2 狗。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "I6" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

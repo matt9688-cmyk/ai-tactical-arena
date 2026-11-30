@@ -1,0 +1,10 @@
+{
+  "thought": "1.109s紅方成功佔領F4陰眼，雙中繼點全歸紅方！敵主營降至1380。2.R3工蜂陣亡，敵B2狗(349HP)與B1重裝壓迫K7陽眼造成爭奪。3.己方主營2040。4.R1重裝死守K7殲滅來犯B2/B1解除陽眼爭奪，R2狗穩守F4陰眼確保持有，R5工蜂奔赴K7為R1治療，R4無人機後撤回血。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R4", "target_grid": "O9", "stance": "evade", "focus": "nearest", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "K7", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

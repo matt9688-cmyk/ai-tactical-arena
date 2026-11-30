@@ -1,0 +1,41 @@
+--- a/v33/roomManager.js
++++ b/v33/roomManager.js
+@@ -28,7 +28,10 @@
+ 
+ const ROOM_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+ const CONTROLLERS = new Set(['human', 'pc1', 'pc2', 'pc3', 'ws_agent']);
+-const MAX_RETAINED_REPLAYS = 100;
++// V3.3.4：預設不再自動刪除舊回放（原本超過 100 場會刪檔）。需要上限時設環境變數 MAX_RETAINED_REPLAYS。
++const MAX_RETAINED_REPLAYS = Math.max(0, Number(process.env.MAX_RETAINED_REPLAYS) || 0);
++// V3.3.4：回放清單上限（原本 30 筆，超過的看不到）
++const MAX_LISTED_REPLAYS = Math.max(1, Number(process.env.MAX_LISTED_REPLAYS) || 500);
+ const WEATHER_NAMES = Object.values(WEATHER_META || {})
+   .map((w) => w.nameZh)
+   .filter(Boolean);
+@@ -1601,7 +1604,7 @@
+       }
+ 
+       list = [summaryEntry, ...list.filter((x) => x.id !== summaryEntry.id)];
+-      if (list.length > MAX_RETAINED_REPLAYS) {
++      if (MAX_RETAINED_REPLAYS > 0 && list.length > MAX_RETAINED_REPLAYS) {
+         const evicted = list.splice(MAX_RETAINED_REPLAYS);
+         for (const old of evicted) {
+           if (old?.id && /^[A-Za-z0-9._-]+$/.test(old.id)) {
+@@ -1813,7 +1816,7 @@
+     try {
+       const raw = await fs.readFile(indexPath, 'utf8');
+       const parsed = JSON.parse(raw);
+-      if (Array.isArray(parsed)) return parsed.slice(0, 30);
++      if (Array.isArray(parsed)) return parsed.slice(0, MAX_LISTED_REPLAYS);
+     } catch {
+       // Fallback one-time scan to build index.json
+     }
+@@ -1824,7 +1827,7 @@
+         .filter((f) => f.endsWith('.replay.json'))
+         .sort()
+         .reverse()
+-        .slice(0, 30);
++        .slice(0, MAX_LISTED_REPLAYS);
+ 
+       const out = [];
+       for (const f of replayFiles) {

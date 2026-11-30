@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)中立，藍方佔領中 6.2/10秒；RL2(K7)在迷霧中。2. 敵軍4隻集結於 I6/J6，我方前鋒微損。3. 己方主營滿血。4. 本回合目標：全力確保 F4 在4秒內完成佔領。B1 狗撤回 F4 會合；B2 重裝固守 F4；B3 工蜂跟進；雙無人機後撤至 E4 游擊集火殘血。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "H4" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

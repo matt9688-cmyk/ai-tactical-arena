@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有未受爭奪，RL2紅方持有；2.敵R3工蜂已遭擊殺陣亡！敵R2狗殘血182、雙無人機176血，B1與B2獲雙工蜂有效治癒穩住血線；3.主營-120受打擊；4.目標：在F4陣地以low_hp持續收割敵殘血狗R2與無人機，雙工蜂在F4全力補血擴大戰損優勢",
+  "hq": {
+    "mode": "focus_fire",
+    "radar_grid": "F4"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "F4",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

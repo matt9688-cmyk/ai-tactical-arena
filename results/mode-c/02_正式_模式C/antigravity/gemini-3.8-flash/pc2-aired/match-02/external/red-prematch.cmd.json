@@ -1,0 +1,11 @@
+{
+  "thought": "紅方太極地圖第2場開局：1重裝1狗2工蜂1無人機（總造價100滿額）。無人機前出北橋偵察，重裝與狗速控陽眼中繼點K7，雙工蜂分別支援前線與高地，主營雷達監控F4陰眼。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "type": "heavy", "target_grid": "P3", "stance": "hold", "focus": "heavy", "retreat_hp": 25 },
+    { "type": "dog", "target_grid": "P3", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "type": "repair", "target_grid": "P3", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "type": "drone", "target_grid": "H4", "stance": "skirmish", "focus": "nearest", "retreat_hp": 20 },
+    { "type": "repair", "target_grid": "P5", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

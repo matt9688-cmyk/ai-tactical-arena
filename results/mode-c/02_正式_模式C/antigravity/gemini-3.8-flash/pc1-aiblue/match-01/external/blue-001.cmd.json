@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)中立，藍方佔領進度 6.2/10 秒，未受爭奪；RL2(K7)中立迷霧中。2. 視野內敵軍4隻(R2狗、R3工蜂、R4無人機、R5無人機)集結於 I6，我方 B1/B4/B5 在 H5/G6 受其攻擊。3. 己方主營滿血無損。4. 本回合目標：全力確保 F4 在4秒內完成佔領。B1 撤回 F4 會合重裝與工蜂；B2 固守 F4；B3 工蜂在 F4 輔助治療；B4、B5 雙無人機拉回 F4 游擊殘血，避免落單送頭。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "H4" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

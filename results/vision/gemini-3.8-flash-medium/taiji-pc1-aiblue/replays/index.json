@@ -1,0 +1,134 @@
+[
+  {
+    "id": "match-2026-11-30T00-45-02-FX2TTU-taiji",
+    "mapId": "taiji",
+    "mapNameZh": "太極雙環",
+    "winner": "blue",
+    "totalTicks": 4800,
+    "bluePlayer": "gemini-3.8-flash",
+    "redPlayer": "PC1",
+    "scores": {
+      "blue": {
+        "team": "blue",
+        "total": 71,
+        "provisional": false,
+        "efficiency": 71,
+        "grade": "A",
+        "color": "#38bdf8",
+        "breakdown": {
+          "outcome": 25,
+          "hqDamage": 22,
+          "combatElim": 7,
+          "mapControl": 12,
+          "survival": 5,
+          "tacticalBonus": 0
+        }
+      },
+      "red": {
+        "team": "red",
+        "total": 44,
+        "provisional": false,
+        "efficiency": 44,
+        "grade": "C",
+        "color": "#cbd5e1",
+        "breakdown": {
+          "outcome": 5,
+          "hqDamage": 20,
+          "combatElim": 3,
+          "mapControl": 11,
+          "survival": 5,
+          "tacticalBonus": 0
+        }
+      }
+    },
+    "finishedAt": "2026-11-30T00:45:02.956Z"
+  },
+  {
+    "id": "match-2026-11-30T00-39-43-XPWPSD-taiji",
+    "mapId": "taiji",
+    "mapNameZh": "太極雙環",
+    "winner": "red",
+    "totalTicks": 4800,
+    "bluePlayer": "gemini-3.8-flash",
+    "redPlayer": "PC1",
+    "scores": {
+      "blue": {
+        "team": "blue",
+        "total": 51,
+        "provisional": false,
+        "efficiency": 51,
+        "grade": "B",
+        "color": "#34d399",
+        "breakdown": {
+          "outcome": 5,
+          "hqDamage": 20,
+          "combatElim": 10,
+          "mapControl": 12,
+          "survival": 4,
+          "tacticalBonus": 0
+        }
+      },
+      "red": {
+        "team": "red",
+        "total": 71,
+        "provisional": false,
+        "efficiency": 71,
+        "grade": "A",
+        "color": "#38bdf8",
+        "breakdown": {
+          "outcome": 25,
+          "hqDamage": 23,
+          "combatElim": 6,
+          "mapControl": 12,
+          "survival": 5,
+          "tacticalBonus": 0
+        }
+      }
+    },
+    "finishedAt": "2026-11-30T00:39:43.499Z"
+  },
+  {
+    "id": "match-2026-11-30T00-34-27-5WAWBM-taiji",
+    "mapId": "taiji",
+    "mapNameZh": "太極雙環",
+    "winner": "red",
+    "totalTicks": 4800,
+    "bluePlayer": "gemini-3.8-flash",
+    "redPlayer": "PC1",
+    "scores": {
+      "blue": {
+        "team": "blue",
+        "total": 43,
+        "provisional": false,
+        "efficiency": 43,
+        "grade": "C",
+        "color": "#cbd5e1",
+        "breakdown": {
+          "outcome": 5,
+          "hqDamage": 18,
+          "combatElim": 4,
+          "mapControl": 11,
+          "survival": 5,
+          "tacticalBonus": 0
+        }
+      },
+      "red": {
+        "team": "red",
+        "total": 66,
+        "provisional": false,
+        "efficiency": 66,
+        "grade": "A",
+        "color": "#38bdf8",
+        "breakdown": {
+          "outcome": 25,
+          "hqDamage": 20,
+          "combatElim": 3,
+          "mapControl": 12,
+          "survival": 6,
+          "tacticalBonus": 0
+        }
+      }
+    },
+    "finishedAt": "2026-11-30T00:34:27.273Z"
+  }
+]

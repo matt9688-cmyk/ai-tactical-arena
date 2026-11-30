@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有雖遭爭奪但打擊照常進行；RL2(K7)敵方持有。2.敵方R4無人機僅剩19血，R5在D3、R2與R4在E3、R3工蜂在F3，已逼近己方半場。3.己方主營剩2220，敵軍已進入主營2.6射程內。4.主要目標：主營切換focus_fire全力砲轟近身敵軍；B2與B3聚焦low_hp瞬間斬殺19血R4並集火清剿敵輔助；B1固守F4中繼點提供重火力壓制並確保中繼點持有權。",
+  "hq": { "mode": "focus_fire", "radar_grid": "E3" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "E3", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B3", "target_grid": "E3", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

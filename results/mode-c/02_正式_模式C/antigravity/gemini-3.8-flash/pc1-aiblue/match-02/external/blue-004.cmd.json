@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，RL2(K7)紅方持有。2. 敵軍 R2 狗突進至 G5(418HP)，我方 B3 工蜂殘血(102HP)後撤回血中。3. 己方主營 2100。4. 本回合目標：HQ 切換 repair_aura 加速 B3 滿血回歸；B1 狗與 B2 重裝在 F4 固守；雙無人機在 E4 游擊集火 G5 殘血敵軍。",
+  "hq": { "mode": "repair_aura", "radar_grid": "G5" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "B2", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

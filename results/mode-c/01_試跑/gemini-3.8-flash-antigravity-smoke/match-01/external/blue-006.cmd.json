@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有；2.敵全軍推至H4/I4，敵雙無人機殘血(91/87)，B2需拉開至E3脫離火網，B1鎮守F4；3.主營-120受打擊；4.目標：B2退守後方E3安全受補，B1穩居F4中繼點集火殘血收割，雙工蜂在F4全力搶修重裝與狗",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "K7"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "E3",
+      "stance": "evade",
+      "focus": "low_hp",
+      "retreat_hp": 40
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

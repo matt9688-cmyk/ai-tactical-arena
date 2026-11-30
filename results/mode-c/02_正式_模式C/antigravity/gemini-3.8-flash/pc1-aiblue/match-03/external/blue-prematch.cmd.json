@@ -1,0 +1,11 @@
+{
+  "thought": "太極雙環第三場決戰。沿用二連勝之頂級配置：1機器狗(20)+1重裝(35)+1工蜂(15)+2無人機(30)=100點。機器狗速衝 F4 陰眼中繼點，重裝兵與工蜂隨後壓陣固守，雙無人機分頭偵察北橋 H4 與南路，監控敵動向。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "type": "dog", "target_grid": "F4", "stance": "advance", "focus": "nearest", "retreat_hp": 25 },
+    { "type": "heavy", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "type": "repair", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "type": "drone", "target_grid": "H4", "stance": "skirmish", "focus": "nearest", "retreat_hp": 20 },
+    { "type": "drone", "target_grid": "I7", "stance": "skirmish", "focus": "nearest", "retreat_hp": 20 }
+  ]
+}

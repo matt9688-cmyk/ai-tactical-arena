@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有，敵主營降至<=1200落後於我方1260；2.B2狗僅剩31血瀕死撤退中，敵軍圍聚H5/J5；3.主營-60受打擊；4.目標：B2改evade全力逃往E3安全點爭取生機，B1在F4開火掩護撤退並壓制敵軍，雙工蜂於F4接應搶救",
+  "hq": {
+    "mode": "focus_fire",
+    "radar_grid": "F4"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "E3",
+      "stance": "evade",
+      "focus": "low_hp",
+      "retreat_hp": 50
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

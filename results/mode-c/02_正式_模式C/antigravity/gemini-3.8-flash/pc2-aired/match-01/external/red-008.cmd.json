@@ -1,0 +1,11 @@
+{
+  "thought": "1.RL1被藍方佔領打擊主營一次(-60)，RL2紅方持有運作中。2.R2擊殺敵工蜂B3！敵B4無人機殘血129，B2狗孤立於N7。3.己方主營2340。4.R4無人機低血收割B4，R2狗合圍包抄N7的B2狗，R1重裝在L7壓制B1，R3工蜂回主營O9保修，R5支援後線。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "L7", "stance": "advance", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "N7", "stance": "advance", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "O9", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "L5", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "N8", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

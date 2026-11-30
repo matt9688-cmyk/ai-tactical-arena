@@ -1,0 +1,44 @@
+{
+  "thought": "Clear the bridge path so R5 can retreat safely: order R3 to K7, R5 to K7. R1 and R2 attack H6 to destroy B2 dog and protect R5. HQ repair_aura active.",
+  "hq": {
+    "mode": "repair_aura",
+    "radar_grid": "F4"
+  },
+  "units": [
+    {
+      "id": "R1",
+      "target_grid": "H6",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "R2",
+      "target_grid": "H6",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "R3",
+      "target_grid": "K7",
+      "stance": "evade",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "R4",
+      "target_grid": "G6",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "R5",
+      "target_grid": "K7",
+      "stance": "evade",
+      "focus": "support",
+      "retreat_hp": 35
+    }
+  ]
+}

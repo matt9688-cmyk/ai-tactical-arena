@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL2(K7)紅持、RL1(F4)藍持 2. 敵B4(17)與B5(84)@L8殘血、B2狗214@J6；我方R5已回血至50%、R2至49% 3. 主營2100(-120) 4. 目標：R5改skirmish回K7秒殺B4與B5，R1/R2/R3/R4穩守K7集火低血量，主營切radar_pulse掃描F4",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R3", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

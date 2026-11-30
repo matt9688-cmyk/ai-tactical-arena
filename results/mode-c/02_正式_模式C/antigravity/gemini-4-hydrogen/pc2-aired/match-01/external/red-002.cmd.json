@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL2(K7)紅持、RL1(F4)藍持 2. R5無人機48%@N8撤往K7中，敵B5無人機殘血66@L9、B4(185)@M10、B2狗(346)@J6、B1重裝@I5 3. 主營-60(軌道打擊) 4. 目標：R1/R2/R3/R4穩守K7集火低血量收割B2/B5，R5繼續evade回K7接受雙工蜂治療",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold",  "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "R3", "target_grid": "K7", "stance": "hold",  "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",  "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "K7", "stance": "evade", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

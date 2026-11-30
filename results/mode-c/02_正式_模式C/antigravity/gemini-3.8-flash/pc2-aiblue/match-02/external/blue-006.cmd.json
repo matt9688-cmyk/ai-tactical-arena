@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有即將打擊；RL2(K7)敵方持有。2.敵方R5僅剩26血、R2殘存132血在F3。己方B1重裝近滿血(955血)，雙狗B2(67血)與B3(105血)需回血。3.己方主營1920。4.主要目標：主營切換repair_aura全力修復撤回之雙狗；B1單兵據守F3/F4以955高血量重甲碾碎26血殘機R5與132血殘狗R2，守護中繼點。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F3" },
+  "units": [
+    { "id": "B1", "target_grid": "F3", "stance": "hold", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B3", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 }
+  ]
+}

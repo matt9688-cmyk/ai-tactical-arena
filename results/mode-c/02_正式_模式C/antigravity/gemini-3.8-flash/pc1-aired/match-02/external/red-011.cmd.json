@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1維持8.6s未佔領；RL2我方牢固控制，1.3s後再次發射軌道打擊。2. 敵軍B2機器狗血量降至239已低於半血；我方承受傷害持續被雙工蜂治癒，全員滿血。3. 己方主營2400滿血。4. 陣型穩固，繼續在K7集火殘血單位，消耗敵軍戰力。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "L6", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

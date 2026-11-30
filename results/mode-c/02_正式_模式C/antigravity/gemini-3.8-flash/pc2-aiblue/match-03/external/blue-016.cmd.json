@@ -1,0 +1,9 @@
+{
+  "thought": "1.雙狗已成功突入RL2(K7)中繼點佔領進度2.1/10秒！2.敵R1孤重裝僅存最後21瀕死血量！己方B3(442血)與B2(148血)已完成中繼點壓制。3.己方主營900。4.主要目標：順手補刀格殺21血R1重裝達成全殲！全軍在K7固守hold完成RL2奪取，開啟雙軌道重砲終結比賽！",
+  "hq": { "mode": "radar_pulse", "radar_grid": "O9" },
+  "units": [
+    { "id": "B1", "target_grid": "K7", "stance": "advance", "focus": "heavy", "retreat_hp": 10 },
+    { "id": "B2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B3", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 10 }
+  ]
+}

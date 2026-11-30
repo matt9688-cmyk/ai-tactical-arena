@@ -1,0 +1,11 @@
+{
+  "thought": "1. 雙中繼點F4/K7皆為藍方持有，敵主營<=600血即將歸零 2. R4已陣亡，敵方僅剩R1重裝@E4、R2狗(96)@G5、R3工蜂@G5；我方5人全活 3. 主營1991(+0) 4. 目標：維持F4防線並集火低血量收掉R2，等待雙中繼點軌道打擊摧毀敵主營",
+  "hq": { "mode": "focus_fire", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "E4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "E5", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

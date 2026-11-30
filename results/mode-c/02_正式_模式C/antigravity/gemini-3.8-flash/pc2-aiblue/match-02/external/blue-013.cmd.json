@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有爭奪中即將打擊；RL2(K7)敵方持有。2.主營repair_aura成功搶救B3從20補回至103血！敵R2狗(186血)在D3，B2(427血)在E3阻擊。3.己方主營1200，敵主營≤1200。4.主要目標：主營維持repair_aura繼續修復B3至250以上；B2全速壓制D3敵R2狗解除對主營方向的騷擾；B1在F3堅守。",
+  "hq": { "mode": "repair_aura", "radar_grid": "D3" },
+  "units": [
+    { "id": "B1", "target_grid": "F3", "stance": "hold", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "D3", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B3", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "thought": "太極雙環地圖，首要目標搶佔己方側陰眼中繼點 F4 並建立防線。配兵 100 點：1機器狗(20)+1重裝(35)+1工蜂(15)+2無人機(30)=100點。狗速搶 F4，重裝與工蜂隨後固守，雙無人機分頭開圖偵察北橋 H4 與南橋 I7 及敵動向。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "type": "dog", "target_grid": "F4", "stance": "advance", "focus": "nearest", "retreat_hp": 25 },
+    { "type": "heavy", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "type": "repair", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "type": "drone", "target_grid": "H4", "stance": "skirmish", "focus": "nearest", "retreat_hp": 20 },
+    { "type": "drone", "target_grid": "I7", "stance": "skirmish", "focus": "nearest", "retreat_hp": 20 }
+  ]
+}

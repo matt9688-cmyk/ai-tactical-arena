@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持、RL2(K7)紅持 2. 靜電風暴剩9秒，B3工蜂@G6血量51%且B4@I5因evade跑偏被集火；敵R2狗@H5、R1重裝@J5、R4/R5無人機@J4、R3工蜂@M8 3. 主營-120(軌道打擊) 4. 目標：B3/B4改hold直線撤往D4/E4掩體集中治療並停止亂跑，B1/B2固守F4，B5回F4協助輸出撐過最後9秒靜電風暴",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "D4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "E4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

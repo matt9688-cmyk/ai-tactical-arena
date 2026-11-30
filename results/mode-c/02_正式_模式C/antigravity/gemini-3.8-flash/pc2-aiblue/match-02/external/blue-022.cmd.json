@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有1.1秒後打擊敵主營！2.敵R1孤重裝在E3被己方三主力死死圍剿(掉至610血)。己方全軍B1(338血)、B2(415血)、B3(480滿血)完全吸住敵火力。3.己方主營60血，最後20秒全力拚死一搏！4.主要目標：全軍在E3死戰轟擊R1重裝，堅定守護主營每一秒，迎戰最後讀秒！",
+  "hq": { "mode": "focus_fire", "radar_grid": "E3" },
+  "units": [
+    { "id": "B1", "target_grid": "E3", "stance": "advance", "focus": "heavy", "retreat_hp": 0 },
+    { "id": "B2", "target_grid": "E3", "stance": "advance", "focus": "heavy", "retreat_hp": 0 },
+    { "id": "B3", "target_grid": "E3", "stance": "advance", "focus": "heavy", "retreat_hp": 0 }
+  ]
+}

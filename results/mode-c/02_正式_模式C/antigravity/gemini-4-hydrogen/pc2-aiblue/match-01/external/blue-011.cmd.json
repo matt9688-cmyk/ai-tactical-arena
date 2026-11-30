@@ -1,0 +1,10 @@
+{
+  "thought": "1. 雙中繼點F4/K7皆為藍方持有 2. R4已陣亡，敵方僅剩R1重裝@G4、R2狗(218)@M7、R3工蜂(109)@N8；B5殘血15%撤往主營，B3前往F4治療B1 3. 主營+0 4. 目標：B1/B3守F4壓制R1，B2在K7設retreat_hp 35防陣亡，B5回B2並在repair_aura下快速回血",
+  "hq": { "mode": "repair_aura", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "K7", "stance": "hold",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",  "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "B2", "stance": "evade", "focus": "support", "retreat_hp": 45 }
+  ]
+}

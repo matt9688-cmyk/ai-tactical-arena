@@ -1,0 +1,196 @@
+{
+  "version": "V3.3.2_BOT-r1",
+  "options": {
+    "matches": 3,
+    "map": "taiji",
+    "blue": "pc2",
+    "red": "external",
+    "blueEnv": {},
+    "redEnv": {
+      "AGENT_NAME": "claude-sonnet-5.5-desktop"
+    },
+    "interval": 10,
+    "seed": 20261201,
+    "rules": "<local>",
+    "strategy": "<local>",
+    "externalTimeout": 900,
+    "out": "records\\ext-sonnet55-desktop\\pc2-aired",
+    "quiet": true
+  },
+  "matches": [
+    {
+      "index": 1,
+      "seed": 20261201,
+      "winner": "red",
+      "winReason": "紅方摧毀藍方主營",
+      "seconds": 190.2,
+      "hqEnd": {
+        "blue": 0,
+        "red": 1620
+      },
+      "reproduced": true,
+      "relayHoldSec": {
+        "blue": 75.5,
+        "red": 231.3
+      },
+      "players": {
+        "blue": {
+          "spec": "pc2",
+          "kind": "pc",
+          "name": "PC2"
+        },
+        "red": {
+          "spec": "external",
+          "kind": "external",
+          "name": "claude-sonnet-5.5-desktop"
+        }
+      },
+      "aiTeams": [
+        "red"
+      ],
+      "agentStats": {
+        "blue": {
+          "kind": "pc",
+          "agent": "PC2"
+        },
+        "red": {
+          "kind": "external",
+          "agent": "claude-sonnet-5.5-desktop",
+          "thinkingLevel": null,
+          "decisions": 19,
+          "valid": 19,
+          "invalid": 0,
+          "errors": 0,
+          "accepted": 19,
+          "deferred": 0,
+          "superseded": 0,
+          "truncated": 0,
+          "prematchFallback": false,
+          "avgLatencyMs": 26492,
+          "maxLatencyMs": 31076,
+          "promptTokens": 0,
+          "cachedTokens": 0,
+          "completionTokens": 0,
+          "thoughtTokens": 0,
+          "costUsd": null
+        }
+      }
+    },
+    {
+      "index": 2,
+      "seed": 20261202,
+      "winner": "red",
+      "winReason": "紅方摧毀藍方主營",
+      "seconds": 236.1,
+      "hqEnd": {
+        "blue": 0,
+        "red": 1500
+      },
+      "reproduced": true,
+      "relayHoldSec": {
+        "blue": 86.5,
+        "red": 235.1
+      },
+      "players": {
+        "blue": {
+          "spec": "pc2",
+          "kind": "pc",
+          "name": "PC2"
+        },
+        "red": {
+          "spec": "external",
+          "kind": "external",
+          "name": "claude-sonnet-5.5-desktop"
+        }
+      },
+      "aiTeams": [
+        "red"
+      ],
+      "agentStats": {
+        "blue": {
+          "kind": "pc",
+          "agent": "PC2"
+        },
+        "red": {
+          "kind": "external",
+          "agent": "claude-sonnet-5.5-desktop",
+          "thinkingLevel": null,
+          "decisions": 23,
+          "valid": 23,
+          "invalid": 0,
+          "errors": 0,
+          "accepted": 23,
+          "deferred": 0,
+          "superseded": 0,
+          "truncated": 0,
+          "prematchFallback": false,
+          "avgLatencyMs": 25002,
+          "maxLatencyMs": 59697,
+          "promptTokens": 0,
+          "cachedTokens": 0,
+          "completionTokens": 0,
+          "thoughtTokens": 0,
+          "costUsd": null
+        }
+      }
+    },
+    {
+      "index": 3,
+      "seed": 20261203,
+      "winner": "red",
+      "winReason": "時間到｜依主營剩餘血量判定 (300 vs 960)",
+      "seconds": 240,
+      "hqEnd": {
+        "blue": 300,
+        "red": 960
+      },
+      "reproduced": true,
+      "relayHoldSec": {
+        "blue": 144.3,
+        "red": 208.1
+      },
+      "players": {
+        "blue": {
+          "spec": "pc2",
+          "kind": "pc",
+          "name": "PC2"
+        },
+        "red": {
+          "spec": "external",
+          "kind": "external",
+          "name": "claude-sonnet-5.5-desktop"
+        }
+      },
+      "aiTeams": [
+        "red"
+      ],
+      "agentStats": {
+        "blue": {
+          "kind": "pc",
+          "agent": "PC2"
+        },
+        "red": {
+          "kind": "external",
+          "agent": "claude-sonnet-5.5-desktop",
+          "thinkingLevel": null,
+          "decisions": 23,
+          "valid": 23,
+          "invalid": 0,
+          "errors": 0,
+          "accepted": 23,
+          "deferred": 0,
+          "superseded": 0,
+          "truncated": 0,
+          "prematchFallback": false,
+          "avgLatencyMs": 18652,
+          "maxLatencyMs": 22003,
+          "promptTokens": 0,
+          "cachedTokens": 0,
+          "completionTokens": 0,
+          "thoughtTokens": 0,
+          "costUsd": null
+        }
+      }
+    }
+  ]
+}

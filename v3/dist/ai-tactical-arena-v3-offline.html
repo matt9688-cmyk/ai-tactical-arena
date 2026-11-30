@@ -1,0 +1,5311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 視覺戰術沙盤競技場 V3.0 | 評分與效能強化版</title>
+  <style>
+:root {
+  --bg: #080d15;
+  --panel: #0f1724;
+  --panel-alt: #131e30;
+  --border: #1e2d44;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --blue: #38bdf8;
+  --red: #fb7185;
+  --amber: #f59e0b;
+  --emerald: #34d399;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 14px;
+}
+
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  background: #0c1320;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.08em;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.topbar-status {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.pill-muted {
+  background: #131c2b;
+  color: var(--muted);
+}
+
+.pill-ok {
+  background: #092c22;
+  color: var(--emerald);
+  border-color: #10b981;
+}
+
+.pill-locked {
+  background: #3b1319;
+  color: #fda4af;
+  border-color: #f43f5e;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 365px;
+  gap: 14px;
+  padding: 14px;
+  max-width: 1520px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1120px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stage-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stage-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.view-tabs,
+.stage-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn,
+.btn-tab {
+  border: 1px solid var(--border);
+  background: var(--panel-alt);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.15s ease;
+}
+
+.btn:hover:not(:disabled),
+.btn-tab:hover {
+  border-color: var(--blue);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #0369a1;
+}
+
+.btn-tab.active {
+  background: #172a45;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.btn-small {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+
+.btn-chip {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.file-btn {
+  display: inline-flex;
+  align-items: center;
+}
+
+.canvas-wrap {
+  background: #05080f;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+#arenaCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.replay-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.replay-left,
+.replay-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#replaySlider {
+  width: 180px;
+  accent-color: var(--blue);
+}
+
+.section-label {
+  font-weight: 700;
+  color: var(--blue);
+  font-size: 12px;
+}
+
+.log-panel,
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.control-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card h3,
+.log-panel h3,
+summary {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #f8fafc;
+}
+
+summary {
+  margin-bottom: 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.vlm-body {
+  margin-top: 10px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.panel-header h3 {
+  margin: 0;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.form-row label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+input,
+select {
+  background: #0a101b;
+  color: var(--text);
+  border: 1px solid #263650;
+  border-radius: 5px;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.input-sm {
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.preset-row,
+.weather-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.hq-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.hq-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.hq-row select {
+  flex: 1;
+}
+
+.inline-label {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hq-hint {
+  font-size: 11px;
+  color: var(--muted);
+  background: #0a101b;
+  border: 1px solid #1c2a40;
+  border-radius: 5px;
+  padding: 5px 8px;
+  line-height: 1.35;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.budget-status {
+  font-size: 12px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  background: #0b1826;
+  border: 1px solid #1e3a5f;
+  color: #7dd3fc;
+}
+
+.budget-status.over-budget {
+  background: #361219;
+  border-color: #f43f5e;
+  color: #fda4af;
+}
+
+.roster-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.unit-col-headers {
+  display: grid;
+  grid-template-columns: 52px 1fr 1fr 56px;
+  gap: 4px;
+  padding: 0 8px 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.unit-row-title-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-remove-unit {
+  background: transparent;
+  border: 1px solid #3f2230;
+  color: #fda4af;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.btn-remove-unit:hover {
+  background: #4c1d2b;
+}
+
+input:disabled,
+select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.grid-input {
+  width: 52px;
+  text-transform: uppercase;
+  text-align: center;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.manual-units {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.unit-row {
+  background: var(--panel-alt);
+  border: 1px solid #22324c;
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.unit-row-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.unit-row-controls {
+  display: grid;
+  grid-template-columns: 52px 1fr 1fr 56px;
+  gap: 4px;
+}
+
+.thought-feed {
+  max-height: 185px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.feed-item {
+  background: var(--panel-alt);
+  border-left: 3px solid var(--muted);
+  padding: 6px 8px;
+  border-radius: 4px;
+  line-height: 1.4;
+}
+
+.feed-item.blue {
+  border-left-color: var(--blue);
+}
+
+.feed-item.red {
+  border-left-color: var(--red);
+}
+
+.feed-item.system {
+  border-left-color: var(--amber);
+}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">V3.0 寫實戰場</span>
+      <h1>AI 視覺戰術沙盤競技場 V3.0</h1>
+    </div>
+    <div class="topbar-status">
+      <span id="wsStatusBadge" class="pill pill-muted">WS 主機: 連線中...</span>
+      <span id="agentBlueBadge" class="pill pill-muted">藍方 WS AI: 未連線</span>
+      <span id="agentRedBadge" class="pill pill-muted">紅方 WS AI: 未連線</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-col">
+      <div class="stage-toolbar">
+        <div class="view-tabs" role="group" aria-label="觀戰視角">
+          <button class="btn-tab active" data-view="god">上帝全開視角</button>
+          <button class="btn-tab" data-view="blue">藍方迷霧視角</button>
+          <button class="btn-tab" data-view="red">紅方迷霧視角</button>
+        </div>
+        <div class="stage-actions">
+          <button id="btnStartMatch" class="btn btn-primary">開始對戰</button>
+          <button id="btnPauseMatch" class="btn btn-secondary" disabled>暫停</button>
+          <button id="btnResetMatch" class="btn btn-secondary">重置沙盤</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="arenaCanvas" width="1088" height="640"></canvas>
+      </div>
+
+      <div class="replay-bar">
+        <div class="replay-left">
+          <span class="section-label">回放與戰報</span>
+          <button id="btnReplayToggle" class="btn btn-small" disabled>▶ 播放回放</button>
+          <select id="replaySpeed" class="input-sm">
+            <option value="1">1x</option>
+            <option value="2">2x</option>
+            <option value="4">4x</option>
+          </select>
+          <input id="replaySlider" type="range" min="0" max="4800" value="0" disabled />
+          <span id="replayTimeText" class="mono">00:00 / 00:00</span>
+        </div>
+        <div class="replay-right">
+          <button id="btnExportReplay" class="btn btn-small">匯出 .replay.json</button>
+          <label class="btn btn-small file-btn">
+            匯入回放
+            <input id="inputImportReplay" type="file" accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="log-panel">
+        <div class="panel-header">
+          <h3>戰場事件 & AI 戰術獨白</h3>
+          <span id="matchSummaryLabel" class="mono muted">待機中</span>
+        </div>
+        <div id="matchScoreBar" class="budget-status mono" style="margin-bottom:8px;">
+          戰局評分｜藍方 0 分 [D] vs 紅方 0 分 [D]（勝負佔25分，戰場表現佔75分）
+        </div>
+        <div id="vlmTelemetryBar" class="budget-status mono" style="margin-bottom:8px;">
+          VLM 遙測｜讀圖: 0 張 | 截圖: -- ms (-- KB) | API 平均: -- s | Token: 0 In / 0 Out
+        </div>
+        <div id="thoughtFeed" class="thought-feed"></div>
+      </div>
+    </section>
+
+    <aside class="control-col">
+      <div class="card">
+        <h3>1. 地圖與點數配置</h3>
+        <div class="form-row">
+          <label for="mapSelect">戰場地圖</label>
+          <select id="mapSelect">
+            <option value="fortress">要塞破襲（PVE 陪練不對稱）</option>
+            <option value="taiji">太極雙環（AI 單挑中心對稱）</option>
+          </select>
+        </div>
+        <div class="preset-row">
+          <button class="btn btn-chip" data-preset="100-120">100 vs 120 陪練</button>
+          <button class="btn btn-chip" data-preset="100-100">100 vs 100 公平</button>
+          <button class="btn btn-chip" data-preset="70-100">70 vs 100 少打多</button>
+        </div>
+        <div class="grid-2">
+          <div class="form-row">
+            <label for="blueBudget">藍方預算</label>
+            <input id="blueBudget" type="number" min="15" max="200" step="5" value="100" />
+          </div>
+          <div class="form-row">
+            <label for="redBudget">紅方預算</label>
+            <input id="redBudget" type="number" min="15" max="200" step="5" value="120" />
+          </div>
+        </div>
+        <div id="blueBudgetUsage" class="budget-status mono">藍方已配：85 / 100 點（剩餘 15 點｜4/6 隻）</div>
+        <div class="grid-2">
+          <div class="form-row">
+            <label for="blueController">藍方指揮官</label>
+            <select id="blueController">
+              <option value="manual">手動調參 (測試用)</option>
+              <option value="pc1">PC 指揮官 Lv.1</option>
+              <option value="pc2">PC 指揮官 Lv.2</option>
+              <option value="pc3">PC 指揮官 Lv.3</option>
+              <option value="vlm">瀏覽器直連 VLM</option>
+              <option value="ws">外部 WebSocket AI</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="redController">紅方指揮官</label>
+            <select id="redController">
+              <option value="pc2" selected>PC 指揮官 Lv.2</option>
+              <option value="pc1">PC 指揮官 Lv.1</option>
+              <option value="pc3">PC 指揮官 Lv.3</option>
+              <option value="vlm">瀏覽器直連 VLM</option>
+              <option value="ws">外部 WebSocket AI</option>
+              <option value="manual">手動調參</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <details class="card" id="vlmDrawer">
+        <summary>2. 瀏覽器直連 VLM 設定（選用）</summary>
+        <div class="vlm-body">
+          <div class="form-row">
+            <label for="vlmProvider">API 供應商</label>
+            <select id="vlmProvider">
+              <option value="gemini">Google Gemini API</option>
+              <option value="openai">OpenAI / OpenRouter 相容</option>
+              <option value="ollama">本地 Ollama (localhost:11434)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="vlmModel">模型名稱</label>
+            <input id="vlmModel" type="text" value="gemini-2.5-flash" placeholder="gemini-2.5-flash / gpt-4o-mini" />
+          </div>
+          <div class="form-row">
+            <label for="vlmEndpoint">自訂 Endpoint（可留空）</label>
+            <input id="vlmEndpoint" type="text" placeholder="留空使用預設官方位址" />
+          </div>
+          <div class="form-row">
+            <label for="vlmApiKey">API Key（僅存於本次分頁記憶體）</label>
+            <input id="vlmApiKey" type="password" placeholder="貼上 API Key..." />
+          </div>
+        </div>
+      </details>
+
+      <div class="card" id="manualCard">
+        <div class="panel-header">
+          <h3>3. 手動調參面板（藍方）</h3>
+          <span id="manualLockBadge" class="pill pill-ok">READY</span>
+        </div>
+        <div class="hq-controls">
+          <div class="hq-row">
+            <select id="manualHqMode" class="input-sm">
+              <option value="focus_fire">主營: 防禦集火</option>
+              <option value="radar_pulse">主營: 雷達掃描</option>
+              <option value="repair_aura">主營: 緊急維修</option>
+            </select>
+            <label class="inline-label" for="manualRadarGrid">雷達掃描格</label>
+            <input id="manualRadarGrid" class="input-sm grid-input" type="text" value="H6" maxlength="3" title="僅「主營: 雷達掃描」生效：輸入要掃描迷霧的網格座標 (A1-P10)" />
+          </div>
+          <div id="hqModeHint" class="hq-hint">主營防衛砲台傷害 +35%（雷達格僅在「雷達掃描」模式啟用）</div>
+          <button id="btnSendManualCmd" class="btn btn-primary btn-small btn-block">送出全軍指令（開戰後即時調整參數）</button>
+        </div>
+        <div id="manualRosterBar" class="roster-bar">
+          <button class="btn btn-chip" data-add-unit="heavy">+重裝35</button>
+          <button class="btn btn-chip" data-add-unit="dog">+機器狗20</button>
+          <button class="btn btn-chip" data-add-unit="drone">+無人機15</button>
+          <button class="btn btn-chip" data-add-unit="repair">+工蜂15</button>
+          <button id="btnResetRoster" class="btn btn-chip">重設預設</button>
+        </div>
+        <div class="unit-col-headers">
+          <span>目標格</span>
+          <span>作戰姿態</span>
+          <span>集火優先</span>
+          <span>撤退%</span>
+        </div>
+        <div id="manualUnitsList" class="manual-units"></div>
+      </div>
+
+      <div class="card">
+        <h3>4. 測試工具（天候觸發）</h3>
+        <div class="weather-btns">
+          <button class="btn btn-chip" data-weather="rain">下暴雨</button>
+          <button class="btn btn-chip" data-weather="static">靜電風暴</button>
+          <button class="btn btn-chip" data-weather="sandstorm">沙塵暴</button>
+          <button class="btn btn-chip" data-weather="refog">濃霧再起</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+(() => {
+'use strict';
+
+// === src/constants.js ===
+const COLS = 16;
+const ROWS = 10;
+const TICK_RATE = 20;
+const DT = 1 / TICK_RATE;
+const MATCH_DURATION_SEC = 240;
+const MAX_TICKS = MATCH_DURATION_SEC * TICK_RATE;
+const FOG_SUB = 4;
+const FOG_W = COLS * FOG_SUB;
+const FOG_H = ROWS * FOG_SUB;
+const MAX_MOBILE_UNITS = 6;
+const PEACE_LOCK_SEC = 3;
+const COMBAT_LOCK_SEC = 10;
+const PRE_CAPTURE_LEAD_SEC = 2;
+const BRIDGE_MAX_HP = 240;
+const BRIDGE_REPAIR_SEC = 8;
+const RELAY_CAPTURE_SEC = 10;
+const RELAY_STRIKE_INTERVAL_SEC = 6;
+const RELAY_STRIKE_DAMAGE = 60;
+const RELAY_RADIUS = 1.25;
+
+const UNIT_SPECS = {
+  hq: {
+    type: 'hq',
+    nameZh: '主營指揮所',
+    shortZh: '主營',
+    cost: 0,
+    maxHp: 2400,
+    armor: 0.2,
+    speed: 0,
+    vision: 3.2,
+    range: 2.6,
+    dps: 14,
+    domain: 'building',
+    canCapture: false,
+  },
+  drone: {
+    type: 'drone',
+    nameZh: '無人機',
+    shortZh: '無人機',
+    cost: 15,
+    maxHp: 260,
+    armor: 0,
+    speed: 1.25,
+    vision: 3.6,
+    range: 1.9,
+    dps: 6,
+    domain: 'air',
+    canCapture: false,
+  },
+  repair: {
+    type: 'repair',
+    nameZh: '維修工蜂',
+    shortZh: '工蜂',
+    cost: 15,
+    maxHp: 300,
+    armor: 0.05,
+    speed: 0.85,
+    vision: 2.5,
+    range: 1.8,
+    dps: 0,
+    healPerSec: 22,
+    domain: 'hover',
+    canCapture: true,
+  },
+  dog: {
+    type: 'dog',
+    nameZh: '機器狗',
+    shortZh: '機器狗',
+    cost: 20,
+    maxHp: 480,
+    armor: 0.15,
+    speed: 0.9,
+    vision: 2.6,
+    range: 1.5,
+    dps: 11.5,
+    domain: 'ground',
+    canCapture: true,
+  },
+  heavy: {
+    type: 'heavy',
+    nameZh: '重裝兵',
+    shortZh: '重裝',
+    cost: 35,
+    maxHp: 960,
+    armor: 0.45,
+    speed: 0.48,
+    vision: 2.7,
+    range: 2.8,
+    dps: 14,
+    bridgeDps: 24,
+    domain: 'ground',
+    canCapture: true,
+  },
+};
+
+const MOBILE_TYPES = ['drone', 'repair', 'dog', 'heavy'];
+
+const TERRAIN_TYPES = {
+  plain: { id: 'plain', nameZh: '平地', damageTakenMult: 1, rangeMult: 1, visionMult: 1, speedMult: 1 },
+  high: { id: 'high', nameZh: '高地', damageTakenMult: 0.85, rangeMult: 1.2, visionMult: 1.25, speedMult: 0.8 },
+  turret: { id: 'turret', nameZh: '砲台坑位', damageTakenMult: 0.75, rangeMult: 1.15, visionMult: 1.1, speedMult: 1 },
+  cover: { id: 'cover', nameZh: '廢墟掩體', damageTakenMult: 0.7, rangeMult: 1, visionMult: 1, speedMult: 0.85 },
+  river: { id: 'river', nameZh: '河川', damageTakenMult: 1, rangeMult: 1, visionMult: 1, speedMult: 1 },
+  bridge: { id: 'bridge', nameZh: '橋樑', damageTakenMult: 1, rangeMult: 1, visionMult: 1, speedMult: 1 },
+  mountain: { id: 'mountain', nameZh: '山脈絕壁', damageTakenMult: 1, rangeMult: 1, visionMult: 1, speedMult: 0 },
+};
+
+const WEATHER_META = {
+  rain: {
+    type: 'rain',
+    nameZh: '區域性暴雨',
+    duration: 30,
+    summaryZh: '重裝移速-40% / 遠程傷害-30% / 腐蝕扣血4/s / 順流移速+35%',
+  },
+  static: {
+    type: 'static',
+    nameZh: '靜電風暴',
+    duration: 25,
+    summaryZh: '區內所有護甲減傷歸零(重裝變脆) / 無人機移速-20%',
+  },
+  sandstorm: {
+    type: 'sandstorm',
+    nameZh: '全圖沙塵暴',
+    duration: 25,
+    summaryZh: '全圖視野-50% / 遠程射程-20%',
+  },
+  refog: {
+    type: 'refog',
+    nameZh: '濃霧再起',
+    duration: 6,
+    summaryZh: '目標區域重新覆蓋迷霧，須重新偵察開圖',
+  },
+};
+
+const STANCES = ['advance', 'skirmish', 'hold', 'evade'];
+const FOCUSES = ['nearest', 'low_hp', 'heavy', 'support', 'bridge', 'hq'];
+const HQ_MODES = ['focus_fire', 'radar_pulse', 'repair_aura'];
+
+const STANCE_LABELS = {
+  advance: '強攻',
+  skirmish: '游擊',
+  hold: '固守',
+  evade: '規避',
+};
+
+const FOCUS_LABELS = {
+  nearest: '最近',
+  low_hp: '殘血',
+  heavy: '重裝',
+  support: '輔助',
+  bridge: '橋樑',
+  hq: '主營',
+};
+
+const HQ_MODE_LABELS = {
+  focus_fire: '防禦集火',
+  radar_pulse: '雷達掃描',
+  repair_aura: '緊急維修',
+};
+
+function colRowToGrid(c, r) {
+  const col = Math.max(0, Math.min(COLS - 1, Math.floor(c)));
+  const row = Math.max(0, Math.min(ROWS - 1, Math.floor(r)));
+  return String.fromCharCode(65 + col) + String(row + 1);
+}
+
+function gridToColRow(grid) {
+  if (typeof grid !== 'string') return null;
+  const m = grid.trim().toUpperCase().match(/^([A-P])(10|[1-9])$/);
+  if (!m) return null;
+  return {
+    c: m[1].charCodeAt(0) - 65,
+    r: Number(m[2]) - 1,
+  };
+}
+
+function gridToCenter(grid) {
+  const cr = gridToColRow(grid);
+  if (!cr) return null;
+  return { x: cr.c + 0.5, y: cr.r + 0.5 };
+}
+
+function worldToColRow(x, y) {
+  return {
+    c: Math.max(0, Math.min(COLS - 1, Math.floor(x))),
+    r: Math.max(0, Math.min(ROWS - 1, Math.floor(y))),
+  };
+}
+
+function clamp(v, min, max) {
+  return v < min ? min : v > max ? max : v;
+}
+
+function dist(ax, ay, bx, by) {
+  return Math.hypot(bx - ax, by - ay);
+}
+
+
+// === src/maps.js ===
+function emptyGrid() {
+  const grid = [];
+  for (let r = 0; r < ROWS; r++) {
+    const row = [];
+    for (let c = 0; c < COLS; c++) {
+      row.push({ c, r, grid: colRowToGrid(c, r), terrain: 'plain', fx: 0, fy: 0 });
+    }
+    grid.push(row);
+  }
+  return grid;
+}
+
+function setTile(grid, gridStr, terrain, fx = 0, fy = 0) {
+  const cr = gridToColRow(gridStr);
+  if (!cr) throw new Error(`Invalid grid coordinate: ${gridStr}`);
+  const cell = grid[cr.r][cr.c];
+  cell.terrain = terrain;
+  cell.fx = fx;
+  cell.fy = fy;
+}
+
+function buildFortressLayout() {
+  const grid = emptyGrid();
+
+  // Upper fortress high ground (D1..M2)
+  for (const row of [1, 2]) {
+    for (const colChar of ['D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M']) {
+      setTile(grid, `${colChar}${row}`, 'high');
+    }
+  }
+  // Fortress turret pads on high ground
+  setTile(grid, 'E2', 'turret');
+  setTile(grid, 'L2', 'turret');
+
+  // Flanking mountains
+  for (const g of ['A3', 'B3', 'A4', 'O3', 'P3', 'P4']) {
+    setTile(grid, g, 'mountain');
+  }
+
+  // Left-to-right river across row 5
+  for (const colChar of ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P']) {
+    setTile(grid, `${colChar}5`, 'river', 1, 0);
+  }
+  // Destructible bridges across the river
+  setTile(grid, 'D5', 'bridge', 1, 0);
+  setTile(grid, 'M5', 'bridge', 1, 0);
+
+  // Ruins cover blocks
+  for (const g of ['F4', 'K4', 'E7', 'L7', 'C8', 'N8']) {
+    setTile(grid, g, 'cover');
+  }
+  // Southern turret pads for Blue
+  setTile(grid, 'D9', 'turret');
+  setTile(grid, 'M9', 'turret');
+
+  return grid;
+}
+
+function buildTaijiLayout() {
+  const grid = emptyGrid();
+
+  const applySymmetric = (gridStr, terrain, fx = 0, fy = 0) => {
+    const cr = gridToColRow(gridStr);
+    const mc = COLS - 1 - cr.c;
+    const mr = ROWS - 1 - cr.r;
+    setTile(grid, gridStr, terrain, fx, fy);
+    setTile(grid, colRowToGrid(mc, mr), terrain, -fx, -fy);
+  };
+
+  // S-curve twin river with exact 180-deg point-symmetric flow vectors (16x10)
+  applySymmetric('H1', 'river', 0, 1);
+  applySymmetric('H2', 'river', 0, 1);
+  applySymmetric('H3', 'river', 0, 1);
+  applySymmetric('H4', 'bridge', 0, 1);
+  applySymmetric('H5', 'river', -0.707, 0.707);
+  applySymmetric('G5', 'river', -1, 0);
+  applySymmetric('F5', 'river', -1, 0);
+  applySymmetric('E5', 'river', -1, 0);
+  applySymmetric('D6', 'river', -0.707, 0.707);
+
+  // Symmetric mountains
+  applySymmetric('A6', 'mountain');
+  applySymmetric('B6', 'mountain');
+  applySymmetric('E2', 'mountain');
+  applySymmetric('F1', 'mountain');
+  applySymmetric('F2', 'mountain');
+
+  // Symmetric high grounds
+  applySymmetric('D3', 'high');
+  applySymmetric('D4', 'high');
+  applySymmetric('J3', 'high');
+  applySymmetric('J4', 'high');
+
+  // Symmetric cover ruins
+  applySymmetric('E4', 'cover');
+  applySymmetric('F6', 'cover');
+  applySymmetric('E8', 'cover');
+  applySymmetric('G3', 'cover');
+
+  // Symmetric turret pads
+  applySymmetric('G2', 'turret');
+  applySymmetric('E7', 'turret');
+
+  return grid;
+}
+
+const MAPS = {
+  fortress: {
+    id: 'fortress',
+    nameZh: '要塞破襲',
+    subtitleZh: 'PVE 陪練圖｜16×10 紅方高地兵力優勢 vs 藍方平地突襲',
+    defaultBudgets: { blue: 100, red: 120 },
+    hqs: {
+      blue: 'H10',
+      red: 'H1',
+    },
+    bridges: [
+      { id: 'BR1', nameZh: '西橋', grid: 'D5' },
+      { id: 'BR2', nameZh: '東橋', grid: 'M5' },
+    ],
+    relays: [
+      { id: 'RL1', nameZh: '中央戰略中繼點', grid: 'H6' },
+    ],
+    slots: {
+      blue: [
+        { id: 'P1', grid: 'D9', label: 'P1 西砲台坑位' },
+        { id: 'P2', grid: 'M9', label: 'P2 東砲台坑位' },
+        { id: 'P3', grid: 'H6', label: 'P3 中繼點前線' },
+        { id: 'P4', grid: 'D5', label: 'P4 西橋橋頭' },
+        { id: 'P5', grid: 'M5', label: 'P5 東橋橋頭' },
+        { id: 'P6', grid: 'E7', label: 'P6 西側掩體群' },
+      ],
+      red: [
+        { id: 'P1', grid: 'E2', label: 'P1 西高地砲台' },
+        { id: 'P2', grid: 'L2', label: 'P2 東高地砲台' },
+        { id: 'P3', grid: 'F4', label: 'P3 西掩體哨站' },
+        { id: 'P4', grid: 'K4', label: 'P4 東掩體哨站' },
+        { id: 'P5', grid: 'D5', label: 'P5 西橋守點' },
+        { id: 'P6', grid: 'M5', label: 'P6 東橋守點' },
+      ],
+    },
+    buildGrid: buildFortressLayout,
+  },
+  taiji: {
+    id: 'taiji',
+    nameZh: '太極雙環',
+    subtitleZh: 'AI 單挑標準圖｜16×10 中心點對稱雙中繼點',
+    defaultBudgets: { blue: 100, red: 100 },
+    hqs: {
+      blue: 'B2',
+      red: 'O9',
+    },
+    bridges: [
+      { id: 'BR1', nameZh: '北太極橋', grid: 'H4' },
+      { id: 'BR2', nameZh: '南太極橋', grid: 'I7' },
+    ],
+    relays: [
+      { id: 'RL1', nameZh: '陰眼中繼點', grid: 'F4' },
+      { id: 'RL2', nameZh: '陽眼中繼點', grid: 'K7' },
+    ],
+    slots: {
+      blue: [
+        { id: 'P1', grid: 'G2', label: 'P1 北砲台坑位' },
+        { id: 'P2', grid: 'E7', label: 'P2 南砲台坑位' },
+        { id: 'P3', grid: 'F4', label: 'P3 陰眼中繼點' },
+        { id: 'P4', grid: 'H4', label: 'P4 北橋要衝' },
+        { id: 'P5', grid: 'D4', label: 'P5 內環高地' },
+        { id: 'P6', grid: 'E4', label: 'P6 前線掩體' },
+      ],
+      red: [
+        { id: 'P1', grid: 'J9', label: 'P1 南砲台坑位' },
+        { id: 'P2', grid: 'L4', label: 'P2 北砲台坑位' },
+        { id: 'P3', grid: 'K7', label: 'P3 陽眼中繼點' },
+        { id: 'P4', grid: 'I7', label: 'P4 南橋要衝' },
+        { id: 'P5', grid: 'M7', label: 'P5 內環高地' },
+        { id: 'P6', grid: 'L7', label: 'P6 前線掩體' },
+      ],
+    },
+    buildGrid: buildTaijiLayout,
+  },
+};
+
+function createMapInstance(mapId) {
+  const def = MAPS[mapId];
+  if (!def) throw new Error(`Unknown mapId: ${mapId}`);
+
+  const grid = def.buildGrid();
+  const bridges = def.bridges.map((b) => {
+    const pos = gridToCenter(b.grid);
+    const cr = gridToColRow(b.grid);
+    return {
+      id: b.id,
+      nameZh: b.nameZh,
+      grid: b.grid,
+      c: cr.c,
+      r: cr.r,
+      x: pos.x,
+      y: pos.y,
+      hp: BRIDGE_MAX_HP,
+      maxHp: BRIDGE_MAX_HP,
+      broken: false,
+      repairProgress: 0,
+    };
+  });
+
+  const relays = def.relays.map((r) => {
+    const pos = gridToCenter(r.grid);
+    const cr = gridToColRow(r.grid);
+    return {
+      id: r.id,
+      nameZh: r.nameZh,
+      grid: r.grid,
+      c: cr.c,
+      r: cr.r,
+      x: pos.x,
+      y: pos.y,
+      owner: null,
+      capturingTeam: null,
+      progress: 0,
+      contested: false,
+      strikeTimer: 0,
+    };
+  });
+
+  return {
+    id: def.id,
+    nameZh: def.nameZh,
+    subtitleZh: def.subtitleZh,
+    defaultBudgets: { ...def.defaultBudgets },
+    hqs: { ...def.hqs },
+    slots: {
+      blue: def.slots.blue.map((s) => ({ ...s })),
+      red: def.slots.red.map((s) => ({ ...s })),
+    },
+    grid,
+    bridges,
+    relays,
+  };
+}
+
+
+// === src/engine.js ===
+function mulberry32(seed) {
+  let a = (seed >>> 0) || 1;
+  return function rng() {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function normalizeGridTarget(map, team, target) {
+  if (!target || typeof target !== 'string') return null;
+  const trimmed = target.trim().toUpperCase();
+  const slot = map.slots[team].find((s) => s.id === trimmed);
+  if (slot) return slot.grid;
+  if (gridToColRow(trimmed)) return trimmed;
+  return null;
+}
+
+class GameEngine {
+  constructor(config = {}) {
+    this.configureMatch(config);
+  }
+
+  configureMatch(config = {}) {
+    this.mapId = MAPS[config.mapId] ? config.mapId : 'fortress';
+    this.seed = Number.isFinite(config.seed) ? Math.floor(config.seed) : 20261125;
+    this.rng = mulberry32(this.seed);
+    this.map = createMapInstance(this.mapId);
+
+    const defBudgets = this.map.defaultBudgets;
+    this.budgets = {
+      blue: Number.isFinite(config.budgets?.blue) ? Math.max(15, Math.floor(config.budgets.blue)) : defBudgets.blue,
+      red: Number.isFinite(config.budgets?.red) ? Math.max(15, Math.floor(config.budgets.red)) : defBudgets.red,
+    };
+
+    this.preMatch = {
+      blue: this._normalizePreMatch('blue', config.preMatch?.blue),
+      red: this._normalizePreMatch('red', config.preMatch?.red),
+    };
+
+    this.tick = 0;
+    for (const br of this.map.bridges) {
+      br.brokenBy = null;
+      br.brokenById = null;
+    }
+    this.finished = false;
+    this.winner = null;
+    this.winReason = '';
+
+    this.fog = {
+      blue: new Uint8Array(FOG_W * FOG_H),
+      red: new Uint8Array(FOG_W * FOG_H),
+    };
+
+    this.units = [];
+    this.hqState = {
+      blue: { mode: 'focus_fire', radarGrid: this.map.hqs.blue },
+      red: { mode: 'focus_fire', radarGrid: this.map.hqs.red },
+    };
+
+    this.lockRemaining = { blue: 0, red: 0 };
+    this.inCombat = { blue: false, red: false };
+    this.combatExpireTick = { blue: -999, red: -999 };
+    this.preCaptureSentForLock = { blue: false, red: false };
+    this.preCaptureReady = { blue: false, red: false };
+
+    this.activeWeather = [];
+    this.nextWeatherTick = 24 * TICK_RATE;
+    this.weatherCounter = 0;
+    this.eventLog = [];
+    this.fx = [];
+    this.wrecks = [];
+
+    this.replayCommands = [];
+
+    this._spawnTeam('blue');
+    this._spawnTeam('red');
+    this._revealStaticVision();
+  }
+
+  _normalizePreMatch(team, raw) {
+    const budget = this.budgets[team];
+    const defaultSlots = this.map.slots[team];
+    const fallbackRoster = this._buildDefaultRoster(budget);
+
+    if (!raw || !Array.isArray(raw.units) || raw.units.length === 0) {
+      return {
+        hq: {
+          mode: 'focus_fire',
+          radar_grid: this.map.hqs[team],
+        },
+        units: fallbackRoster.map((type, idx) => ({
+          type,
+          target_grid: defaultSlots[idx % defaultSlots.length].grid,
+          stance: type === 'heavy' ? 'advance' : type === 'repair' ? 'evade' : 'skirmish',
+          focus: type === 'repair' ? 'support' : 'nearest',
+          retreat_hp: type === 'drone' ? 20 : 25,
+        })),
+        thought: '預設標準開局配置',
+      };
+    }
+
+    let spent = 0;
+    const accepted = [];
+    for (const item of raw.units) {
+      if (accepted.length >= MAX_MOBILE_UNITS) break;
+      const type = MOBILE_TYPES.includes(item?.type) ? item.type : null;
+      if (!type) continue;
+      const cost = UNIT_SPECS[type].cost;
+      if (spent + cost > budget) continue;
+      spent += cost;
+
+      const resolvedGrid =
+        normalizeGridTarget(this.map, team, item.target_grid) ||
+        defaultSlots[accepted.length % defaultSlots.length].grid;
+      const stance = STANCES.includes(item.stance) ? item.stance : 'skirmish';
+      const focus = FOCUSES.includes(item.focus) ? item.focus : 'nearest';
+      const retreatHp = clamp(Number.isFinite(item.retreat_hp) ? item.retreat_hp : 25, 0, 70);
+
+      accepted.push({
+        type,
+        target_grid: resolvedGrid,
+        stance,
+        focus,
+        retreat_hp: retreatHp,
+      });
+    }
+
+    if (accepted.length === 0) {
+      return this._normalizePreMatch(team, null);
+    }
+
+    const hqMode = HQ_MODES.includes(raw.hq?.mode) ? raw.hq.mode : 'focus_fire';
+    const radarGrid = normalizeGridTarget(this.map, team, raw.hq?.radar_grid) || this.map.hqs[team];
+
+    return {
+      hq: { mode: hqMode, radar_grid: radarGrid },
+      units: accepted,
+      thought: typeof raw.thought === 'string' ? raw.thought.slice(0, 300) : '',
+    };
+  }
+
+  _buildDefaultRoster(budget) {
+    const roster = [];
+    let rem = budget;
+    if (rem >= 35) {
+      roster.push('heavy');
+      rem -= 35;
+    }
+    if (rem >= 20) {
+      roster.push('dog');
+      rem -= 20;
+    }
+    if (rem >= 15) {
+      roster.push('repair');
+      rem -= 15;
+    }
+    if (rem >= 15) {
+      roster.push('drone');
+      rem -= 15;
+    }
+    while (roster.length < MAX_MOBILE_UNITS && rem >= 15) {
+      if (rem >= 20 && roster.filter((t) => t === 'dog').length < 2) {
+        roster.push('dog');
+        rem -= 20;
+      } else {
+        roster.push('drone');
+        rem -= 15;
+      }
+    }
+    return roster;
+  }
+
+  _spawnTeam(team) {
+    const hqGrid = this.map.hqs[team];
+    const hqPos = gridToCenter(hqGrid);
+    const prefix = team === 'blue' ? 'B' : 'R';
+    const cfg = this.preMatch[team];
+
+    this.hqState[team] = {
+      mode: cfg.hq.mode,
+      radarGrid: cfg.hq.radar_grid,
+    };
+
+    const hqSpec = UNIT_SPECS.hq;
+    this.units.push({
+      id: `${prefix}0`,
+      team,
+      type: 'hq',
+      isHq: true,
+      x: hqPos.x,
+      y: hqPos.y,
+      hp: hqSpec.maxHp,
+      maxHp: hqSpec.maxHp,
+      cost: 0,
+      targetGrid: hqGrid,
+      stance: 'hold',
+      focus: 'nearest',
+      retreatHp: 0,
+      alive: true,
+      attackCooldown: 0,
+      lastAttackTick: -999,
+      lastDamageTick: -999,
+      vx: 0,
+      vy: 0,
+      heading: team === 'blue' ? -Math.PI / 2 : Math.PI / 2,
+      turretAngle: team === 'blue' ? -Math.PI / 2 : Math.PI / 2,
+      animPhase: 0,
+      shieldBroken: false,
+      killedByTeam: null,
+      killedById: null,
+      deathCause: null,
+    });
+
+    const n = cfg.units.length;
+    cfg.units.forEach((uCfg, idx) => {
+      const angle = (idx / Math.max(1, n)) * Math.PI * 2;
+      const offsetR = 0.28;
+      let sx = clamp(hqPos.x + Math.cos(angle) * offsetR, 0.25, COLS - 0.25);
+      let sy = clamp(hqPos.y + Math.sin(angle) * offsetR, 0.25, ROWS - 0.25);
+      const cell = this._cellAt(sx, sy);
+      if (cell.terrain === 'mountain' && UNIT_SPECS[uCfg.type].domain === 'ground') {
+        sx = hqPos.x;
+        sy = hqPos.y;
+      }
+      const spec = UNIT_SPECS[uCfg.type];
+      this.units.push({
+        id: `${prefix}${idx + 1}`,
+        team,
+        type: uCfg.type,
+        isHq: false,
+        x: sx,
+        y: sy,
+        hp: spec.maxHp,
+        maxHp: spec.maxHp,
+        cost: spec.cost,
+        targetGrid: uCfg.target_grid,
+        stance: uCfg.stance,
+        focus: uCfg.focus,
+        retreatHp: uCfg.retreat_hp,
+        retreating: false,
+        alive: true,
+        attackCooldown: 0,
+        lastAttackTick: -999,
+        lastDamageTick: -999,
+        vx: 0,
+        vy: 0,
+        heading: team === 'blue' ? -Math.PI / 2 : Math.PI / 2,
+        turretAngle: team === 'blue' ? -Math.PI / 2 : Math.PI / 2,
+        animPhase: idx * 0.9,
+        shieldBroken: false,
+        killedByTeam: null,
+        killedById: null,
+        deathCause: null,
+      });
+    });
+  }
+
+  _cellAt(x, y) {
+    const cr = worldToColRow(x, y);
+    return this.map.grid[cr.r][cr.c];
+  }
+
+  _bridgeAtCell(c, r) {
+    return this.map.bridges.find((b) => b.c === c && b.r === r) || null;
+  }
+
+  _isWalkableFor(unit, c, r) {
+    if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return false;
+    const cell = this.map.grid[r][c];
+    const domain = UNIT_SPECS[unit.type].domain;
+    if (domain === 'air') return true;
+    if (domain === 'hover') {
+      return cell.terrain !== 'plain' ? cell.terrain !== 'mountain' || true : true;
+    }
+    if (cell.terrain === 'mountain') return false;
+    if (cell.terrain === 'bridge') {
+      const br = this._bridgeAtCell(c, r);
+      if (br && br.broken) return false;
+    }
+    return true;
+  }
+
+  _isPointInWeather(x, y, w) {
+    if (w.type === 'sandstorm') return true;
+    return x >= w.c0 && x <= w.c1 + 1 && y >= w.r0 && y <= w.r1 + 1;
+  }
+
+  _activeEffectsAt(x, y) {
+    let rain = false;
+    let staticStorm = false;
+    let sandstorm = false;
+    for (const w of this.activeWeather) {
+      if (!this._isPointInWeather(x, y, w)) continue;
+      if (w.type === 'rain') rain = true;
+      else if (w.type === 'static') staticStorm = true;
+      else if (w.type === 'sandstorm') sandstorm = true;
+    }
+    return { rain, staticStorm, sandstorm };
+  }
+
+  _effectiveVision(unit) {
+    const spec = UNIT_SPECS[unit.type];
+    const cell = this._cellAt(unit.x, unit.y);
+    const tMeta = TERRAIN_TYPES[cell.terrain] || TERRAIN_TYPES.plain;
+    const wx = this._activeEffectsAt(unit.x, unit.y);
+    let vis = spec.vision * tMeta.visionMult;
+    if (wx.sandstorm) vis *= 0.5;
+    return Math.max(1.2, vis);
+  }
+
+  _effectiveRange(unit) {
+    const spec = UNIT_SPECS[unit.type];
+    if (!spec.range) return 0;
+    const cell = this._cellAt(unit.x, unit.y);
+    const tMeta = TERRAIN_TYPES[cell.terrain] || TERRAIN_TYPES.plain;
+    const wx = this._activeEffectsAt(unit.x, unit.y);
+    let r = spec.range * tMeta.rangeMult;
+    if (wx.sandstorm && !unit.isHq && spec.range > 1.8) r *= 0.8;
+    return r;
+  }
+
+  _revealCircle(team, wx, wy, radius) {
+    const fogArr = this.fog[team];
+    const minFc = Math.max(0, Math.floor((wx - radius) * FOG_SUB));
+    const maxFc = Math.min(FOG_W - 1, Math.floor((wx + radius) * FOG_SUB));
+    const minFr = Math.max(0, Math.floor((wy - radius) * FOG_SUB));
+    const maxFr = Math.min(FOG_H - 1, Math.floor((wy + radius) * FOG_SUB));
+    const r2 = radius * radius;
+    for (let fr = minFr; fr <= maxFr; fr++) {
+      const cy = (fr + 0.5) / FOG_SUB;
+      const dy = cy - wy;
+      for (let fc = minFc; fc <= maxFc; fc++) {
+        const cx = (fc + 0.5) / FOG_SUB;
+        const dx = cx - wx;
+        if (dx * dx + dy * dy <= r2) {
+          fogArr[fr * FOG_W + fc] = 1;
+        }
+      }
+    }
+  }
+
+  _revealStaticVision() {
+    for (const u of this.units) {
+      if (!u.alive) continue;
+      this._revealCircle(u.team, u.x, u.y, this._effectiveVision(u));
+    }
+    for (const team of ['blue', 'red']) {
+      if (this.hqState[team].mode === 'radar_pulse') {
+        const p = gridToCenter(this.hqState[team].radarGrid);
+        if (p) this._revealCircle(team, p.x, p.y, 2.8);
+      }
+    }
+  }
+
+  isCellRevealed(team, wx, wy) {
+    const fc = clamp(Math.floor(wx * FOG_SUB), 0, FOG_W - 1);
+    const fr = clamp(Math.floor(wy * FOG_SUB), 0, FOG_H - 1);
+    return this.fog[team][fr * FOG_W + fc] === 1;
+  }
+
+  getExploredRatio(team) {
+    const arr = this.fog[team];
+    let count = 0;
+    for (let i = 0; i < arr.length; i++) count += arr[i];
+    return count / arr.length;
+  }
+
+  _findEnemyVisible(team) {
+    const enemyTeam = team === 'blue' ? 'red' : 'blue';
+    const enemies = this.units.filter((u) => u.alive && u.team === enemyTeam);
+    return enemies.filter((e) => this.isCellRevealed(team, e.x, e.y));
+  }
+
+  _canSeeEnemyLive(team) {
+    const friendlies = this.units.filter((u) => u.alive && u.team === team);
+    const enemies = this.units.filter((u) => u.alive && u.team !== team);
+    for (const f of friendlies) {
+      const vis = this._effectiveVision(f);
+      for (const e of enemies) {
+        if (dist(f.x, f.y, e.x, e.y) <= vis) return true;
+      }
+    }
+    return false;
+  }
+
+  _updateWeather() {
+    for (let i = this.activeWeather.length - 1; i >= 0; i--) {
+      if (this.tick >= this.activeWeather[i].endTick) {
+        this.activeWeather.splice(i, 1);
+      }
+    }
+
+    if (this.tick >= this.nextWeatherTick && !this.finished) {
+      this._triggerRandomWeather();
+      const intervalSec = 30 + Math.floor(this.rng() * 11);
+      this.nextWeatherTick = this.tick + intervalSec * TICK_RATE;
+    }
+
+    // Apply rain corrosion DoT
+    for (const u of this.units) {
+      if (!u.alive || u.isHq) continue;
+      const wx = this._activeEffectsAt(u.x, u.y);
+      if (wx.rain) {
+        u.hp = Math.max(1, u.hp - 4 * DT);
+      }
+    }
+  }
+
+  _triggerRandomWeather() {
+    const pool = ['rain', 'static', 'sandstorm', 'refog'];
+    const type = pool[Math.floor(this.rng() * pool.length)];
+    this.spawnWeatherEvent(type);
+  }
+
+  spawnWeatherEvent(type, customBounds = null) {
+    const meta = WEATHER_META[type];
+    if (!meta) return null;
+    this.weatherCounter += 1;
+
+    let c0 = 0;
+    let r0 = 0;
+    let c1 = COLS - 1;
+    let r1 = ROWS - 1;
+
+    if (type === 'rain') {
+      c0 = customBounds?.c0 ?? Math.floor(this.rng() * (COLS - 4));
+      r0 = customBounds?.r0 ?? Math.floor(this.rng() * (ROWS - 3));
+      c1 = Math.min(COLS - 1, c0 + 4);
+      r1 = Math.min(ROWS - 1, r0 + 3);
+    } else if (type === 'static') {
+      c0 = customBounds?.c0 ?? Math.floor(this.rng() * (COLS - 6));
+      r0 = customBounds?.r0 ?? Math.floor(this.rng() * (ROWS - 4));
+      c1 = Math.min(COLS - 1, c0 + 6);
+      r1 = Math.min(ROWS - 1, r0 + 4);
+    } else if (type === 'refog') {
+      c0 = customBounds?.c0 ?? 4 + Math.floor(this.rng() * 3);
+      r0 = customBounds?.r0 ?? 2 + Math.floor(this.rng() * 3);
+      c1 = Math.min(COLS - 1, c0 + 5);
+      r1 = Math.min(ROWS - 1, r0 + 4);
+      this._applyRefog(c0, r0, c1, r1);
+    }
+
+    const ev = {
+      id: `W${this.weatherCounter}`,
+      type,
+      nameZh: meta.nameZh,
+      summaryZh: meta.summaryZh,
+      c0,
+      r0,
+      c1,
+      r1,
+      zoneLabel: type === 'sandstorm' ? '全圖 A1-P10' : `${colRowToGrid(c0, r0)}-${colRowToGrid(c1, r1)}`,
+      startTick: this.tick,
+      endTick: this.tick + meta.duration * TICK_RATE,
+    };
+
+    // Replace existing same type to keep HUD readable
+    this.activeWeather = this.activeWeather.filter((w) => w.type !== type);
+    this.activeWeather.push(ev);
+
+    this.eventLog.unshift({
+      tick: this.tick,
+      sec: Math.round(this.tick / TICK_RATE),
+      text: `${ev.nameZh} (${ev.zoneLabel}): ${ev.summaryZh}`,
+    });
+    if (this.eventLog.length > 24) this.eventLog.length = 24;
+    return ev;
+  }
+
+  _applyRefog(c0, r0, c1, r1) {
+    const fc0 = c0 * FOG_SUB;
+    const fc1 = (c1 + 1) * FOG_SUB - 1;
+    const fr0 = r0 * FOG_SUB;
+    const fr1 = (r1 + 1) * FOG_SUB - 1;
+    for (const team of ['blue', 'red']) {
+      const arr = this.fog[team];
+      for (let fr = fr0; fr <= fr1; fr++) {
+        for (let fc = fc0; fc <= fc1; fc++) {
+          arr[fr * FOG_W + fc] = 0;
+        }
+      }
+    }
+  }
+
+  _findPathNextStep(unit, destX, destY) {
+    const start = worldToColRow(unit.x, unit.y);
+    const goal = worldToColRow(destX, destY);
+    if (start.c === goal.c && start.r === goal.r) {
+      return { x: destX, y: destY };
+    }
+
+    if (UNIT_SPECS[unit.type].domain === 'air') {
+      return { x: destX, y: destY };
+    }
+
+    const size = COLS * ROWS;
+    const gScore = new Float64Array(size).fill(Infinity);
+    const fScore = new Float64Array(size).fill(Infinity);
+    const cameFrom = new Int16Array(size).fill(-1);
+    const closed = new Uint8Array(size);
+    const open = [];
+
+    const startIdx = start.r * COLS + start.c;
+    const goalIdx = goal.r * COLS + goal.c;
+    gScore[startIdx] = 0;
+    fScore[startIdx] = Math.abs(goal.c - start.c) + Math.abs(goal.r - start.r);
+    open.push(startIdx);
+
+    const dirs = [
+      [1, 0, 1],
+      [-1, 0, 1],
+      [0, 1, 1],
+      [0, -1, 1],
+      [1, 1, 1.414],
+      [-1, 1, 1.414],
+      [1, -1, 1.414],
+      [-1, -1, 1.414],
+    ];
+
+    let bestFallback = startIdx;
+    let bestH = Infinity;
+
+    while (open.length > 0) {
+      let bestPos = 0;
+      for (let i = 1; i < open.length; i++) {
+        if (fScore[open[i]] < fScore[open[bestPos]]) bestPos = i;
+      }
+      const current = open[bestPos];
+      open.splice(bestPos, 1);
+
+      if (current === goalIdx) {
+        bestFallback = current;
+        break;
+      }
+      closed[current] = 1;
+
+      const cc = current % COLS;
+      const cr = Math.floor(current / COLS);
+      const ch = Math.hypot(goal.c - cc, goal.r - cr);
+      if (ch < bestH) {
+        bestH = ch;
+        bestFallback = current;
+      }
+
+      for (const [dc, dr, baseCost] of dirs) {
+        const nc = cc + dc;
+        const nr = cr + dr;
+        if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) continue;
+        const nIdx = nr * COLS + nc;
+        if (closed[nIdx]) continue;
+        if (!this._isWalkableFor(unit, nc, nr)) continue;
+
+        // Prevent corner cutting across mountains/broken bridges
+        if (dc !== 0 && dr !== 0) {
+          if (!this._isWalkableFor(unit, cc + dc, cr) || !this._isWalkableFor(unit, cc, cr + dr)) {
+            continue;
+          }
+        }
+
+        const cell = this.map.grid[nr][nc];
+        let stepCost = baseCost;
+        const wx = this._activeEffectsAt(nc + 0.5, nr + 0.5);
+        if (unit.stance === 'evade' && (wx.rain || wx.staticStorm)) {
+          stepCost += 4.5;
+        }
+        if (cell.terrain === 'river' && UNIT_SPECS[unit.type].domain === 'ground') {
+          const dirLen = Math.hypot(dc, dr) || 1;
+          const dot = (dc / dirLen) * cell.fx + (dr / dirLen) * cell.fy;
+          if (dot < -0.25) stepCost *= 1.85;
+          else if (dot > 0.25) stepCost *= 0.85;
+          else stepCost *= 1.25;
+        }
+
+        const tentative = gScore[current] + stepCost;
+        if (tentative < gScore[nIdx]) {
+          cameFrom[nIdx] = current;
+          gScore[nIdx] = tentative;
+          fScore[nIdx] = tentative + Math.hypot(goal.c - nc, goal.r - nr);
+          if (!open.includes(nIdx)) open.push(nIdx);
+        }
+      }
+    }
+
+    let step = bestFallback;
+    if (step === startIdx) return { x: destX, y: destY };
+    while (cameFrom[step] !== -1 && cameFrom[step] !== startIdx) {
+      step = cameFrom[step];
+    }
+    const sc = step % COLS;
+    const sr = Math.floor(step / COLS);
+    return { x: sc + 0.5, y: sr + 0.5 };
+  }
+
+  _moveUnitToward(unit, tx, ty) {
+    const spec = UNIT_SPECS[unit.type];
+    if (spec.speed <= 0) return;
+
+    const waypoint = this._findPathNextStep(unit, tx, ty);
+    const dx = waypoint.x - unit.x;
+    const dy = waypoint.y - unit.y;
+    const d = Math.hypot(dx, dy);
+    if (d < 0.04) {
+      unit.vx = 0;
+      unit.vy = 0;
+      return;
+    }
+
+    const ux = dx / d;
+    const uy = dy / d;
+    const cell = this._cellAt(unit.x, unit.y);
+    const tMeta = TERRAIN_TYPES[cell.terrain] || TERRAIN_TYPES.plain;
+    const wx = this._activeEffectsAt(unit.x, unit.y);
+
+    let speed = spec.speed;
+    if (spec.domain !== 'air') {
+      speed *= tMeta.speedMult;
+    }
+
+    if (cell.terrain === 'river' && spec.domain !== 'air') {
+      const dot = ux * cell.fx + uy * cell.fy;
+      if (dot > 0.25) {
+        speed *= wx.rain ? 1.35 : 1.25;
+      } else if (dot < -0.25) {
+        speed *= unit.type === 'heavy' ? 0.45 : 0.55;
+      }
+    }
+
+    if (wx.rain && unit.type === 'heavy') {
+      speed *= 0.6;
+    }
+    if (wx.staticStorm && unit.type === 'drone') {
+      speed *= 0.8;
+    }
+
+    const stepDist = Math.min(d, speed * DT);
+    const nx = clamp(unit.x + ux * stepDist, 0.2, COLS - 0.2);
+    const ny = clamp(unit.y + uy * stepDist, 0.2, ROWS - 0.2);
+    const cur = worldToColRow(unit.x, unit.y);
+    const ncr = worldToColRow(nx, ny);
+    if (this._isWalkableFor(unit, ncr.c, ncr.r) || (ncr.c === cur.c && ncr.r === cur.r)) {
+      unit.vx = (nx - unit.x) / DT;
+      unit.vy = (ny - unit.y) / DT;
+      unit.heading = Math.atan2(uy, ux);
+      unit.animPhase += DT * (4.5 + speed * 4.0);
+      unit.x = nx;
+      unit.y = ny;
+    } else {
+      unit.vx = 0;
+      unit.vy = 0;
+    }
+  }
+
+  _pickCombatTarget(unit) {
+    const visibleEnemies = this._findEnemyVisible(unit.team);
+    if (visibleEnemies.length === 0) return null;
+    const range = this._effectiveRange(unit);
+    const inRange = visibleEnemies.filter((e) => dist(unit.x, unit.y, e.x, e.y) <= range);
+    const pool = inRange.length > 0 ? inRange : visibleEnemies;
+
+    const score = (e) => {
+      const d = dist(unit.x, unit.y, e.x, e.y);
+      if (unit.focus === 'low_hp') return (e.hp / e.maxHp) * 100 + d;
+      if (unit.focus === 'heavy') return (e.type === 'heavy' ? -50 : 0) + d;
+      if (unit.focus === 'support') return (e.type === 'repair' || e.type === 'drone' ? -50 : 0) + d;
+      if (unit.focus === 'hq') return (e.isHq ? -100 : 0) + d;
+      return d;
+    };
+
+    let best = pool[0];
+    let bestScore = score(best);
+    for (let i = 1; i < pool.length; i++) {
+      const s = score(pool[i]);
+      if (s < bestScore) {
+        bestScore = s;
+        best = pool[i];
+      }
+    }
+    return best;
+  }
+
+  _applyAttackDamage(attacker, target, baseDamage) {
+    const targetCell = this._cellAt(target.x, target.y);
+    const attackerCell = this._cellAt(attacker.x, attacker.y);
+    const tMeta = TERRAIN_TYPES[targetCell.terrain] || TERRAIN_TYPES.plain;
+    const wxAtk = this._activeEffectsAt(attacker.x, attacker.y);
+    const wxTgt = this._activeEffectsAt(target.x, target.y);
+
+    let dmg = baseDamage;
+    if (attacker.type === 'dog' && (target.type === 'drone' || target.type === 'repair')) {
+      dmg *= 1.25;
+    }
+
+    // High ground advantage: attacking uphill deals -20%, attacking from high ground deals +10%
+    if (targetCell.terrain === 'high' && attackerCell.terrain !== 'high') {
+      dmg *= 0.8;
+    } else if (attackerCell.terrain === 'high' && targetCell.terrain !== 'high') {
+      dmg *= 1.1;
+    }
+
+    // Rain reduces ranged damage
+    if (wxAtk.rain && UNIT_SPECS[attacker.type].range > 1.8) {
+      dmg *= 0.7;
+    }
+
+    // Terrain cover / turret damage mitigation
+    dmg *= tMeta.damageTakenMult;
+
+    // Unit armor (zeroed out inside static storm!)
+    const armor = wxTgt.staticStorm ? 0 : UNIT_SPECS[target.type].armor;
+    dmg *= 1 - armor;
+
+    target.hp = Math.max(0, target.hp - dmg);
+    attacker.lastAttackTick = this.tick;
+    attacker.turretAngle = Math.atan2(target.y - attacker.y, target.x - attacker.x);
+    target.lastDamageTick = this.tick;
+    this.combatExpireTick[attacker.team] = this.tick + 3 * TICK_RATE;
+    this.combatExpireTick[target.team] = this.tick + 3 * TICK_RATE;
+
+    if (target.hp <= 0) {
+      target.alive = false;
+      target.killedByTeam = attacker.team;
+      target.killedById = attacker.id;
+      target.deathCause = 'combat';
+      this.wrecks.push({
+        x: target.x,
+        y: target.y,
+        type: target.type,
+        heading: target.heading || 0,
+        ttl: 18,
+      });
+      if (this.wrecks.length > 24) this.wrecks.shift();
+      this.fx.push({
+        type: 'explosion',
+        x: target.x,
+        y: target.y,
+        color: target.team === 'blue' ? '#38bdf8' : '#f87171',
+        ttl: 0.45,
+      });
+      this.fx.push({
+        type: 'shockwave',
+        x: target.x,
+        y: target.y,
+        maxR: target.isHq ? 1.8 : 0.95,
+        color: '#fbbf24',
+        ttl: 0.4,
+      });
+      for (let k = 0; k < 6; k++) {
+        const a = (k / 6) * Math.PI * 2 + (this.tick % 5) * 0.2;
+        this.fx.push({
+          type: 'debris',
+          x: target.x,
+          y: target.y,
+          vx: Math.cos(a) * 1.4,
+          vy: Math.sin(a) * 1.4,
+          color: k % 2 === 0 ? '#f97316' : '#475569',
+          ttl: 0.45,
+        });
+      }
+    }
+
+    this.fx.push({
+      type: 'muzzle',
+      x: attacker.x + Math.cos(attacker.turretAngle) * 0.28,
+      y: attacker.y + Math.sin(attacker.turretAngle) * 0.28,
+      angle: attacker.turretAngle,
+      color: attacker.team === 'blue' ? '#7dd3fc' : '#fda4af',
+      ttl: 0.1,
+    });
+    this.fx.push({
+      type: 'beam',
+      x1: attacker.x,
+      y1: attacker.y,
+      x2: target.x,
+      y2: target.y,
+      color: attacker.team === 'blue' ? '#38bdf8' : '#fb7185',
+      ttl: 0.14,
+    });
+  }
+
+  _stepUnits() {
+    for (const u of this.units) {
+      if (!u.alive) continue;
+      u.attackCooldown = Math.max(0, u.attackCooldown - DT);
+      u.shieldBroken = this._activeEffectsAt(u.x, u.y).staticStorm;
+      if (u.type === 'drone' || u.type === 'repair' || u.isHq) {
+        u.animPhase += DT * (u.type === 'drone' ? 18 : 4.5);
+      }
+
+      const spec = UNIT_SPECS[u.type];
+
+      if (u.isHq) {
+        const mode = this.hqState[u.team].mode;
+        // HQ Repair: passive slow repair up to 50% HP; active repair_aura heals up to 100% HP
+        for (const ally of this.units) {
+          if (!ally.alive || ally.team !== u.team || ally.isHq) continue;
+          if (dist(u.x, u.y, ally.x, ally.y) <= 2.6) {
+            if (mode === 'repair_aura') {
+              if (ally.hp < ally.maxHp) {
+                ally.hp = Math.min(ally.maxHp, ally.hp + 18 * DT);
+              }
+            } else if (ally.hp < ally.maxHp * 0.5) {
+              ally.hp = Math.min(ally.maxHp * 0.5, ally.hp + 8 * DT);
+            }
+          }
+        }
+        // HQ Radar Pulse periodic FX
+        if (mode === 'radar_pulse' && this.tick % 20 === 0) {
+          const p = gridToCenter(this.hqState[u.team].radarGrid);
+          if (p) {
+            this.fx.push({
+              type: 'radar',
+              x: p.x,
+              y: p.y,
+              r: 2.8,
+              color: u.team === 'blue' ? '#22d3ee' : '#f43f5e',
+              ttl: 0.9,
+            });
+          }
+        }
+        // HQ Defense Turret
+        const target = this._pickCombatTarget(u);
+        if (target && dist(u.x, u.y, target.x, target.y) <= this._effectiveRange(u) && u.attackCooldown <= 0) {
+          const dmgMult = mode === 'focus_fire' ? 1.35 : 1.0;
+          this._applyAttackDamage(u, target, spec.dps * 0.5 * dmgMult);
+          u.attackCooldown = 0.5;
+        }
+        continue;
+      }
+
+      // Check retreat condition with hysteresis (re-engage once healed up to ~50% HP)
+      const hpRatio = u.hp / u.maxHp;
+      if (u.retreatHp <= 0) {
+        u.retreating = false;
+      } else if (hpRatio <= u.retreatHp / 100) {
+        u.retreating = true;
+      } else if (u.retreating) {
+        const resumeRatio = Math.min(0.5, Math.max(u.retreatHp / 100 + 0.15, 0.45));
+        if (hpRatio >= resumeRatio) {
+          u.retreating = false;
+        }
+      }
+      const isRetreating = u.retreating;
+      const myHq = this.units.find((x) => x.team === u.team && x.isHq);
+
+      if (u.type === 'repair') {
+        this._stepRepairUnit(u, isRetreating, myHq);
+        continue;
+      }
+
+      // Check bridge destruction task for Heavy
+      if (u.type === 'heavy' && !isRetreating && u.focus === 'bridge') {
+        const intactBridges = this.map.bridges.filter((b) => !b.broken);
+        if (intactBridges.length > 0) {
+          const targetCenter = gridToCenter(u.targetGrid);
+          let targetBridge = intactBridges[0];
+          let bestDist = Infinity;
+          for (const br of intactBridges) {
+            const refDist = targetCenter ? dist(br.x, br.y, targetCenter.x, targetCenter.y) : dist(br.x, br.y, u.x, u.y);
+            if (refDist < bestDist) {
+              bestDist = refDist;
+              targetBridge = br;
+            }
+          }
+          const dBr = dist(u.x, u.y, targetBridge.x, targetBridge.y);
+          if (dBr <= this._effectiveRange(u)) {
+            if (u.attackCooldown <= 0) {
+              targetBridge.hp = Math.max(0, targetBridge.hp - spec.bridgeDps * 0.5);
+              u.attackCooldown = 0.5;
+              this.fx.push({
+                type: 'beam',
+                x1: u.x,
+                y1: u.y,
+                x2: targetBridge.x,
+                y2: targetBridge.y,
+                color: '#f59e0b',
+                ttl: 0.16,
+              });
+              if (targetBridge.hp <= 0) {
+                targetBridge.broken = true;
+                targetBridge.brokenBy = u.team;
+                targetBridge.brokenById = u.id;
+                targetBridge.repairProgress = 0;
+                for (const gu of this.units) {
+                  if (!gu.alive || gu.isHq || UNIT_SPECS[gu.type].domain !== 'ground') continue;
+                  const gcr = worldToColRow(gu.x, gu.y);
+                  if (gcr.c === targetBridge.c && gcr.r === targetBridge.r) {
+                    const offsets = [
+                      [0, -1], [0, 1], [-1, 0], [1, 0],
+                      [-1, -1], [1, -1], [-1, 1], [1, 1],
+                    ];
+                    for (const [dc, dr] of offsets) {
+                      const nc = targetBridge.c + dc;
+                      const nr = targetBridge.r + dr;
+                      if (this._isWalkableFor(gu, nc, nr)) {
+                        gu.x = nc + 0.5;
+                        gu.y = nr + 0.5;
+                        break;
+                      }
+                    }
+                  }
+                }
+                this.eventLog.unshift({
+                  tick: this.tick,
+                  sec: Math.round(this.tick / TICK_RATE),
+                  brokenBy: u.team,
+                  brokenById: u.id,
+                  bridgeId: targetBridge.id,
+                  text: `${targetBridge.nameZh} (${targetBridge.grid}) 已被 ${u.id} 摧毀！地面部隊暫時無法通行`,
+                });
+                this.fx.push({ type: 'explosion', x: targetBridge.x, y: targetBridge.y, color: '#f59e0b', ttl: 0.6 });
+              }
+            }
+            continue;
+          } else {
+            this._moveUnitToward(u, targetBridge.x, targetBridge.y);
+            continue;
+          }
+        }
+      }
+
+      const target = this._pickCombatTarget(u);
+      const effRange = this._effectiveRange(u);
+
+      // Movement logic
+      if (isRetreating && myHq) {
+        const allyRepair = this.units.find(
+          (a) => a.alive && a.team === u.team && a.type === 'repair' && a.id !== u.id
+        );
+        const safeDest = allyRepair || myHq;
+        if (dist(u.x, u.y, safeDest.x, safeDest.y) > 0.9) {
+          this._moveUnitToward(u, safeDest.x, safeDest.y);
+        }
+      } else if (u.stance === 'hold') {
+        const dest = gridToCenter(u.targetGrid);
+        if (dest && dist(u.x, u.y, dest.x, dest.y) > 0.35) {
+          this._moveUnitToward(u, dest.x, dest.y);
+        }
+      } else if (u.stance === 'evade') {
+        const dest = gridToCenter(u.targetGrid);
+        if (target && dist(u.x, u.y, target.x, target.y) < effRange * 0.85) {
+          const ax = clamp(u.x + (u.x - target.x), 0.5, COLS - 0.5);
+          const ay = clamp(u.y + (u.y - target.y), 0.5, ROWS - 0.5);
+          this._moveUnitToward(u, ax, ay);
+        } else if (dest && dist(u.x, u.y, dest.x, dest.y) > 0.35) {
+          this._moveUnitToward(u, dest.x, dest.y);
+        }
+      } else if (u.stance === 'skirmish') {
+        if (target && dist(u.x, u.y, target.x, target.y) <= effRange * 0.72) {
+          const ax = clamp(u.x + (u.x - target.x), 0.5, COLS - 0.5);
+          const ay = clamp(u.y + (u.y - target.y), 0.5, ROWS - 0.5);
+          this._moveUnitToward(u, ax, ay);
+        } else if (target && dist(u.x, u.y, target.x, target.y) <= effRange * 1.35) {
+          this._moveUnitToward(u, target.x, target.y);
+        } else {
+          const dest = gridToCenter(u.targetGrid);
+          if (dest && dist(u.x, u.y, dest.x, dest.y) > 0.35) {
+            this._moveUnitToward(u, dest.x, dest.y);
+          }
+        }
+      } else {
+        // advance
+        if (target && dist(u.x, u.y, target.x, target.y) > effRange * 0.85) {
+          this._moveUnitToward(u, target.x, target.y);
+        } else if (!target) {
+          const dest = gridToCenter(u.targetGrid);
+          if (dest && dist(u.x, u.y, dest.x, dest.y) > 0.35) {
+            this._moveUnitToward(u, dest.x, dest.y);
+          }
+        }
+      }
+
+      // Attack if target in range
+      if (target && dist(u.x, u.y, target.x, target.y) <= effRange && u.attackCooldown <= 0) {
+        this._applyAttackDamage(u, target, spec.dps * 0.5);
+        u.attackCooldown = 0.5;
+      }
+    }
+  }
+
+  _stepRepairUnit(u, isRetreating, myHq) {
+    const spec = UNIT_SPECS.repair;
+    if (isRetreating && myHq && dist(u.x, u.y, myHq.x, myHq.y) > 1.1) {
+      this._moveUnitToward(u, myHq.x, myHq.y);
+      return;
+    }
+
+    // Priority: repair broken bridge if focus === 'bridge' or ordered near one
+    const brokenBridges = this.map.bridges.filter((b) => b.broken);
+    if (brokenBridges.length > 0 && (u.focus === 'bridge' || brokenBridges.some((b) => b.grid === u.targetGrid))) {
+      let br = brokenBridges.find((b) => b.grid === u.targetGrid) || brokenBridges[0];
+      const d = dist(u.x, u.y, br.x, br.y);
+      if (d <= spec.range) {
+        br.repairProgress += DT;
+        if (this.tick % 5 === 0) {
+          this.fx.push({ type: 'heal', x1: u.x, y1: u.y, x2: br.x, y2: br.y, color: '#34d399', ttl: 0.25 });
+          this.fx.push({ type: 'spark', x: br.x, y: br.y, color: '#6ee7b7', ttl: 0.22 });
+        }
+        if (br.repairProgress >= BRIDGE_REPAIR_SEC) {
+          br.broken = false;
+          br.brokenBy = null;
+          br.brokenById = null;
+          br.hp = BRIDGE_MAX_HP;
+          br.repairProgress = 0;
+          this.eventLog.unshift({
+            tick: this.tick,
+            sec: Math.round(this.tick / TICK_RATE),
+            text: `${br.nameZh} (${br.grid}) 已被 ${u.id} 修復！`,
+          });
+        }
+        return;
+      } else {
+        this._moveUnitToward(u, br.x, br.y);
+        return;
+      }
+    }
+
+    // Heal injured allies
+    const injured = this.units
+      .filter((a) => a.alive && a.team === u.team && a.id !== u.id && a.hp < a.maxHp)
+      .sort((a, b) => {
+        if (u.focus === 'heavy') {
+          const ah = a.type === 'heavy' ? -1 : 0;
+          const bh = b.type === 'heavy' ? -1 : 0;
+          if (ah !== bh) return ah - bh;
+        } else if (u.focus === 'hq') {
+          if (a.isHq !== b.isHq) return a.isHq ? -1 : 1;
+        }
+        return a.hp / a.maxHp - b.hp / b.maxHp;
+      });
+
+    if (injured.length > 0) {
+      const patient = injured[0];
+      const d = dist(u.x, u.y, patient.x, patient.y);
+      if (d <= spec.range) {
+        patient.hp = Math.min(patient.maxHp, patient.hp + spec.healPerSec * DT);
+        if (this.tick % 5 === 0) {
+          this.fx.push({ type: 'heal', x1: u.x, y1: u.y, x2: patient.x, y2: patient.y, color: '#34d399', ttl: 0.25 });
+          this.fx.push({ type: 'spark', x: patient.x, y: patient.y, color: '#6ee7b7', ttl: 0.2 });
+        }
+      } else if (u.stance !== 'hold') {
+        this._moveUnitToward(u, patient.x, patient.y);
+      }
+      return;
+    }
+
+    // Otherwise follow targetGrid or strongest ally
+    const dest = gridToCenter(u.targetGrid);
+    if (dest && dist(u.x, u.y, dest.x, dest.y) > 0.45) {
+      this._moveUnitToward(u, dest.x, dest.y);
+    }
+  }
+
+  _updateRelays() {
+    for (const relay of this.map.relays) {
+      let blueCount = 0;
+      let redCount = 0;
+      for (const u of this.units) {
+        if (!u.alive || !UNIT_SPECS[u.type].canCapture) continue;
+        if (dist(u.x, u.y, relay.x, relay.y) <= RELAY_RADIUS) {
+          if (u.team === 'blue') blueCount++;
+          else redCount++;
+        }
+      }
+
+      relay.contested = blueCount > 0 && redCount > 0;
+      if (!relay.contested && (blueCount > 0 || redCount > 0)) {
+        const capTeam = blueCount > 0 ? 'blue' : 'red';
+        if (relay.owner !== capTeam) {
+          if (relay.capturingTeam !== capTeam) {
+            relay.capturingTeam = capTeam;
+            relay.progress = 0;
+          }
+          relay.progress += DT;
+          if (relay.progress >= RELAY_CAPTURE_SEC) {
+            relay.owner = capTeam;
+            relay.capturingTeam = null;
+            relay.progress = 0;
+            relay.strikeTimer = RELAY_STRIKE_INTERVAL_SEC - 0.5;
+            this.eventLog.unshift({
+              tick: this.tick,
+              sec: Math.round(this.tick / TICK_RATE),
+              text: `${capTeam === 'blue' ? '藍方' : '紅方'} 佔領了 ${relay.nameZh} (${relay.grid})！`,
+            });
+          }
+        }
+      }
+
+      if (relay.owner) {
+        relay.strikeTimer += DT;
+        if (relay.strikeTimer >= RELAY_STRIKE_INTERVAL_SEC) {
+          relay.strikeTimer = 0;
+          const enemyTeam = relay.owner === 'blue' ? 'red' : 'blue';
+          const enemyHq = this.units.find((u) => u.team === enemyTeam && u.isHq && u.alive);
+          if (enemyHq) {
+            enemyHq.hp = Math.max(0, enemyHq.hp - RELAY_STRIKE_DAMAGE);
+            this.fx.push({
+              type: 'orbital',
+              x1: relay.x,
+              y1: relay.y,
+              x2: enemyHq.x,
+              y2: enemyHq.y,
+              color: relay.owner === 'blue' ? '#38bdf8' : '#fb7185',
+              ttl: 0.65,
+            });
+            if (enemyHq.hp <= 0) {
+              enemyHq.alive = false;
+              enemyHq.killedByTeam = relay.owner;
+              enemyHq.killedById = relay.id;
+              enemyHq.deathCause = 'orbital';
+            }
+          }
+        }
+      }
+    }
+  }
+
+  _updateLocksAndCombat() {
+    for (const team of ['blue', 'red']) {
+      const seesEnemy = this._canSeeEnemyLive(team);
+      const recentCombat = this.tick <= this.combatExpireTick[team];
+      this.inCombat[team] = seesEnemy || recentCombat;
+
+      if (this.lockRemaining[team] > 0) {
+        const prev = this.lockRemaining[team];
+        this.lockRemaining[team] = Math.max(0, prev - DT);
+        if (!this.preCaptureSentForLock[team] && this.lockRemaining[team] <= PRE_CAPTURE_LEAD_SEC) {
+          this.preCaptureSentForLock[team] = true;
+          this.preCaptureReady[team] = true;
+        }
+      }
+    }
+  }
+
+  _updateFx() {
+    for (let i = this.fx.length - 1; i >= 0; i--) {
+      const f = this.fx[i];
+      if (f.type === 'debris') {
+        f.x += f.vx * DT;
+        f.y += f.vy * DT;
+      }
+      f.ttl -= DT;
+      if (f.ttl <= 0) this.fx.splice(i, 1);
+    }
+    for (let i = this.wrecks.length - 1; i >= 0; i--) {
+      this.wrecks[i].ttl -= DT;
+      if (this.wrecks[i].ttl <= 0) this.wrecks.splice(i, 1);
+    }
+  }
+
+  _checkVictory() {
+    const blueHq = this.units.find((u) => u.team === 'blue' && u.isHq);
+    const redHq = this.units.find((u) => u.team === 'red' && u.isHq);
+
+    if (!blueHq.alive && !redHq.alive) {
+      this.finished = true;
+      this.winner = 'draw';
+      this.winReason = '雙方主營同時被摧毀';
+      return;
+    }
+    if (!redHq.alive) {
+      this.finished = true;
+      this.winner = 'blue';
+      this.winReason = '藍方摧毀紅方主營';
+      return;
+    }
+    if (!blueHq.alive) {
+      this.finished = true;
+      this.winner = 'red';
+      this.winReason = '紅方摧毀藍方主營';
+      return;
+    }
+
+    if (this.tick >= MAX_TICKS) {
+      this.finished = true;
+      if (Math.abs(blueHq.hp - redHq.hp) > 1e-3) {
+        this.winner = blueHq.hp > redHq.hp ? 'blue' : 'red';
+        this.winReason = `時間到｜依主營剩餘血量判定 (${Math.round(blueHq.hp)} vs ${Math.round(redHq.hp)})`;
+        return;
+      }
+      const blueVal = this.units
+        .filter((u) => u.alive && u.team === 'blue' && !u.isHq)
+        .reduce((s, u) => s + u.cost, 0);
+      const redVal = this.units
+        .filter((u) => u.alive && u.team === 'red' && !u.isHq)
+        .reduce((s, u) => s + u.cost, 0);
+      if (blueVal !== redVal) {
+        this.winner = blueVal > redVal ? 'blue' : 'red';
+        this.winReason = `時間到｜依存活部隊價值判定 (${blueVal} vs ${redVal})`;
+        return;
+      }
+      const blueFog = this.getExploredRatio('blue');
+      const redFog = this.getExploredRatio('red');
+      if (Math.abs(blueFog - redFog) > 0.001) {
+        this.winner = blueFog > redFog ? 'blue' : 'red';
+        this.winReason = `時間到｜依地圖探索率判定 (${Math.round(blueFog * 100)}% vs ${Math.round(redFog * 100)}%)`;
+        return;
+      }
+      this.winner = 'draw';
+      this.winReason = '時間到｜各項指標完全平手';
+    }
+  }
+
+  step() {
+    if (this.finished) return;
+    this.tick += 1;
+
+    this._updateWeather();
+    this._stepUnits();
+    this._updateRelays();
+    this._revealStaticVision();
+    this._updateLocksAndCombat();
+    this._updateFx();
+    this._checkVictory();
+  }
+
+  consumePreCaptureFlag(team) {
+    const v = this.preCaptureReady[team];
+    this.preCaptureReady[team] = false;
+    return v;
+  }
+
+  submitCommand(team, payload, record = true) {
+    if (this.finished) {
+      return { accepted: false, status: 'finished', lockRemaining: 0 };
+    }
+    if (this.lockRemaining[team] > 0.001) {
+      return {
+        accepted: false,
+        status: 'locked',
+        lockRemaining: Number(this.lockRemaining[team].toFixed(2)),
+      };
+    }
+
+    const cleanPayload = this._applyCommandPayload(team, payload || {});
+    const lockSec = this.inCombat[team] ? COMBAT_LOCK_SEC : PEACE_LOCK_SEC;
+    this.lockRemaining[team] = lockSec;
+    this.preCaptureSentForLock[team] = false;
+    this.preCaptureReady[team] = false;
+
+    if (record) {
+      this.replayCommands.push({
+        tick: this.tick,
+        team,
+        payload: cleanPayload,
+      });
+    }
+
+    return {
+      accepted: true,
+      status: 'accepted',
+      lockSeconds: lockSec,
+      inCombat: this.inCombat[team],
+    };
+  }
+
+  _applyCommandPayload(team, payload) {
+    const appliedUnits = [];
+    if (payload.hq && typeof payload.hq === 'object') {
+      if (HQ_MODES.includes(payload.hq.mode)) {
+        this.hqState[team].mode = payload.hq.mode;
+      }
+      const rGrid = normalizeGridTarget(this.map, team, payload.hq.radar_grid);
+      if (rGrid) {
+        this.hqState[team].radarGrid = rGrid;
+      }
+    }
+
+    if (Array.isArray(payload.units)) {
+      for (const cmd of payload.units) {
+        if (!cmd || typeof cmd.id !== 'string') continue;
+        const unit = this.units.find(
+          (u) => u.alive && !u.isHq && u.team === team && u.id.toUpperCase() === cmd.id.toUpperCase()
+        );
+        if (!unit) continue;
+        const nextGrid = normalizeGridTarget(this.map, team, cmd.target_grid);
+        if (nextGrid) unit.targetGrid = nextGrid;
+        if (STANCES.includes(cmd.stance)) unit.stance = cmd.stance;
+        if (FOCUSES.includes(cmd.focus)) unit.focus = cmd.focus;
+        if (Number.isFinite(cmd.retreat_hp)) unit.retreatHp = clamp(cmd.retreat_hp, 0, 70);
+        appliedUnits.push({
+          id: unit.id,
+          target_grid: unit.targetGrid,
+          stance: unit.stance,
+          focus: unit.focus,
+          retreat_hp: unit.retreatHp,
+        });
+      }
+    }
+
+    return {
+      thought: typeof payload.thought === 'string' ? payload.thought.slice(0, 300) : '',
+      hq: {
+        mode: this.hqState[team].mode,
+        radar_grid: this.hqState[team].radarGrid,
+      },
+      units: appliedUnits,
+    };
+  }
+
+  getTeamUnits(team) {
+    return this.units.filter((u) => u.team === team);
+  }
+
+  getTeamSnapshot(team) {
+    return {
+      tick: this.tick,
+      seconds: Number((this.tick / TICK_RATE).toFixed(1)),
+      lockRemaining: Number(this.lockRemaining[team].toFixed(2)),
+      inCombat: this.inCombat[team],
+      exploredPct: Math.round(this.getExploredRatio(team) * 100),
+      hq: { ...this.hqState[team] },
+      units: this.units
+        .filter((u) => u.team === team)
+        .map((u) => ({
+          id: u.id,
+          type: u.type,
+          alive: u.alive,
+          hp: Math.round(u.hp),
+          maxHp: u.maxHp,
+          grid: colRowToGrid(Math.floor(u.x), Math.floor(u.y)),
+          targetGrid: u.targetGrid,
+          stance: u.stance,
+          focus: u.focus,
+          retreatHp: u.retreatHp,
+        })),
+    };
+  }
+
+  exportReplay() {
+    return {
+      version: 1,
+      mapId: this.mapId,
+      seed: this.seed,
+      budgets: { ...this.budgets },
+      preMatch: structuredClone(this.preMatch),
+      totalTicks: this.tick,
+      winner: this.winner,
+      winReason: this.winReason,
+      commands: structuredClone(this.replayCommands),
+    };
+  }
+
+  static fromReplay(replay) {
+    return new GameEngine({
+      mapId: replay.mapId,
+      seed: replay.seed,
+      budgets: replay.budgets,
+      preMatch: replay.preMatch,
+    });
+  }
+
+  seekToTick(targetTick, replayCommands) {
+    const cmds = Array.isArray(replayCommands) ? replayCommands : this.replayCommands;
+    const saved = structuredClone(cmds);
+    this.configureMatch({
+      mapId: this.mapId,
+      seed: this.seed,
+      budgets: this.budgets,
+      preMatch: this.preMatch,
+    });
+    this.replayCommands = saved;
+
+    let cmdIdx = 0;
+    const clampedTarget = clamp(Math.floor(targetTick), 0, MAX_TICKS);
+    while (this.tick < clampedTarget && !this.finished) {
+      while (cmdIdx < saved.length && saved[cmdIdx].tick === this.tick) {
+        this.submitCommand(saved[cmdIdx].team, saved[cmdIdx].payload, false);
+        cmdIdx++;
+      }
+      this.step();
+    }
+  }
+}
+
+
+// === src/pcCommander.js ===
+function getDefaultPreMatch(mapId, team, budget, level = 2) {
+  const mapDef = MAPS[mapId] || MAPS.fortress;
+  const slots = mapDef.slots[team];
+  const roster = [];
+  let rem = budget;
+
+  if (level >= 2 && rem >= 35) {
+    roster.push('heavy');
+    rem -= 35;
+  }
+  if (rem >= 35 && (level === 3 || rem >= 85)) {
+    roster.push('heavy');
+    rem -= 35;
+  }
+  if (rem >= 20) {
+    roster.push('dog');
+    rem -= 20;
+  }
+  if (rem >= 15) {
+    roster.push('repair');
+    rem -= 15;
+  }
+  if (rem >= 15) {
+    roster.push('drone');
+    rem -= 15;
+  }
+  while (roster.length < MAX_MOBILE_UNITS && rem >= 15) {
+    if (rem >= 20 && roster.filter((t) => t === 'dog').length < 2) {
+      roster.push('dog');
+      rem -= 20;
+    } else {
+      roster.push('drone');
+      rem -= 15;
+    }
+  }
+
+  const relayGrid = mapDef.relays[team === 'blue' ? 0 : mapDef.relays.length - 1].grid;
+
+  const units = roster.map((type, idx) => {
+    let targetGrid = slots[idx % slots.length].grid;
+    let stance = 'skirmish';
+    let focus = 'nearest';
+    let retreatHp = 25;
+
+    if (type === 'heavy') {
+      targetGrid = level >= 2 ? slots[0].grid : relayGrid;
+      stance = level >= 3 ? 'hold' : 'advance';
+      focus = 'heavy';
+      retreatHp = 20;
+    } else if (type === 'dog') {
+      targetGrid = relayGrid;
+      stance = 'advance';
+      focus = 'support';
+      retreatHp = 25;
+    } else if (type === 'drone') {
+      targetGrid = mapDef.relays[0].grid;
+      stance = 'skirmish';
+      focus = 'support';
+      retreatHp = 20;
+    } else if (type === 'repair') {
+      targetGrid = slots[0].grid;
+      stance = 'evade';
+      focus = 'heavy';
+      retreatHp = 35;
+    }
+
+    return {
+      type,
+      target_grid: targetGrid,
+      stance,
+      focus,
+      retreat_hp: retreatHp,
+    };
+  });
+
+  return {
+    hq: {
+      mode: level >= 3 ? 'radar_pulse' : 'focus_fire',
+      radar_grid: relayGrid,
+    },
+    units,
+    thought: `PC 指揮官 Lv.${level} 戰前部陣完成（預算 ${budget} 點）`,
+  };
+}
+
+function decidePcCommand(engine, team, level = 2) {
+  const units = engine.units.filter((u) => u.alive && !u.isHq && u.team === team);
+  if (units.length === 0) return null;
+
+  const enemyTeam = team === 'blue' ? 'red' : 'blue';
+  const enemyHq = engine.units.find((u) => u.team === enemyTeam && u.isHq);
+  const myHq = engine.units.find((u) => u.team === team && u.isHq);
+  const visibleEnemies = engine.units.filter(
+    (u) => u.alive && u.team === enemyTeam && engine.isCellRevealed(team, u.x, u.y)
+  );
+
+  // Pick unowned/contested relay
+  const relays = engine.map.relays;
+  const targetRelay =
+    relays.find((r) => r.owner !== team) || relays[0];
+
+  const brokenBridge = engine.map.bridges.find((b) => b.broken);
+  const intactBridge = engine.map.bridges.find((b) => !b.broken);
+
+  const rainActive = engine.activeWeather.find((w) => w.type === 'rain');
+  const staticActive = engine.activeWeather.find((w) => w.type === 'static');
+  const lastStand = Boolean(myHq && myHq.hp / myHq.maxHp < 0.4);
+
+  const commands = [];
+  const notes = [];
+  if (lastStand) {
+    notes.push('主營低於40%，全軍外出鎖敵決戰！');
+  }
+
+  for (const u of units) {
+    let targetGrid = u.targetGrid;
+    let stance = u.stance;
+    let focus = u.focus;
+    let retreatHp = u.retreatHp;
+
+    if (lastStand && u.type !== 'repair') {
+      const closestEnemy = visibleEnemies
+        .slice()
+        .sort((a, b) => dist(u.x, u.y, a.x, a.y) - dist(u.x, u.y, b.x, b.y))[0];
+      targetGrid = closestEnemy
+        ? colRowToGrid(closestEnemy.x, closestEnemy.y)
+        : targetRelay.owner !== team
+        ? targetRelay.grid
+        : enemyHq
+        ? colRowToGrid(enemyHq.x, enemyHq.y)
+        : targetRelay.grid;
+      stance = 'advance';
+      focus = closestEnemy ? 'low_hp' : 'hq';
+      retreatHp = 0;
+    } else if (level === 1) {
+      // Lv.1: Straightforward push toward relay or enemy HQ
+      targetGrid = engine.tick > 900 && enemyHq ? colRowToGrid(enemyHq.x, enemyHq.y) : targetRelay.grid;
+      stance = u.type === 'repair' ? 'evade' : 'advance';
+      focus = 'nearest';
+      retreatHp = 15;
+    } else if (level === 2) {
+      // Lv.2: Captures relays, retreats injured units, focuses low HP
+      if (u.type === 'drone') {
+        targetGrid = visibleEnemies.length === 0 && enemyHq ? colRowToGrid(enemyHq.x, enemyHq.y) : targetRelay.grid;
+        stance = 'skirmish';
+        focus = 'support';
+      } else if (u.type === 'repair') {
+        targetGrid = brokenBridge ? brokenBridge.grid : targetRelay.grid;
+        focus = brokenBridge ? 'bridge' : 'heavy';
+        stance = 'evade';
+      } else if (u.type === 'dog') {
+        targetGrid = targetRelay.grid;
+        stance = 'advance';
+        focus = 'low_hp';
+      } else {
+        targetGrid = targetRelay.owner === team && enemyHq ? colRowToGrid(enemyHq.x, enemyHq.y) : targetRelay.grid;
+        stance = 'advance';
+        focus = 'low_hp';
+      }
+      retreatHp = 28;
+    } else {
+      // Lv.3: Reads terrain, weather, bridge status & counter-targets
+      const inRain = rainActive && engine._isPointInWeather(u.x, u.y, rainActive);
+      const inStatic = staticActive && engine._isPointInWeather(u.x, u.y, staticActive);
+
+      if (u.type === 'repair') {
+        if (brokenBridge) {
+          targetGrid = brokenBridge.grid;
+          focus = 'bridge';
+          notes.push(`工蜂 ${u.id} 前往修復 ${brokenBridge.grid}`);
+        } else {
+          const hurtHeavy = units.find((a) => a.type === 'heavy' && a.hp < a.maxHp * 0.85);
+          targetGrid = hurtHeavy ? colRowToGrid(hurtHeavy.x, hurtHeavy.y) : targetRelay.grid;
+          focus = myHq && myHq.hp < 700 ? 'hq' : 'heavy';
+        }
+        stance = 'evade';
+        retreatHp = 35;
+      } else if (u.type === 'drone') {
+        // Scout unrevealed areas or harass enemy repair
+        const enemyRepair = visibleEnemies.find((e) => e.type === 'repair');
+        if (enemyRepair) {
+          targetGrid = colRowToGrid(enemyRepair.x, enemyRepair.y);
+          focus = 'support';
+          stance = 'skirmish';
+        } else {
+          targetGrid = enemyHq && engine.getExploredRatio(team) < 0.72 ? colRowToGrid(enemyHq.x, enemyHq.y) : targetRelay.grid;
+          stance = inStatic ? 'evade' : 'skirmish';
+          focus = 'support';
+        }
+        retreatHp = 25;
+      } else if (u.type === 'heavy') {
+        if (inRain || inStatic) {
+          stance = 'evade';
+          const safeSlot = engine.map.slots[team][0].grid;
+          targetGrid = safeSlot;
+          notes.push(`重裝 ${u.id} 避開惡劣天氣區`);
+        } else if (
+          intactBridge &&
+          targetRelay.owner === team &&
+          visibleEnemies.length > 0 &&
+          dist(u.x, u.y, intactBridge.x, intactBridge.y) < 3.0
+        ) {
+          targetGrid = intactBridge.grid;
+          focus = 'bridge';
+          stance = 'hold';
+          notes.push(`重裝 ${u.id} 執行斷橋封鎖 ${intactBridge.grid}`);
+        } else {
+          targetGrid = targetRelay.owner === team && enemyHq ? colRowToGrid(enemyHq.x, enemyHq.y) : targetRelay.grid;
+          stance = visibleEnemies.length > 0 ? 'skirmish' : 'advance';
+          focus = staticActive ? 'heavy' : 'low_hp';
+        }
+        retreatHp = 25;
+      } else {
+        // dog
+        const enemySupport = visibleEnemies.find((e) => e.type === 'repair' || e.type === 'drone');
+        if (targetRelay.owner !== team) {
+          targetGrid = targetRelay.grid;
+          stance = 'advance';
+          focus = 'support';
+        } else if (enemySupport) {
+          targetGrid = colRowToGrid(enemySupport.x, enemySupport.y);
+          stance = 'advance';
+          focus = 'support';
+        } else {
+          targetGrid = enemyHq ? colRowToGrid(enemyHq.x, enemyHq.y) : targetRelay.grid;
+          stance = 'skirmish';
+          focus = 'low_hp';
+        }
+        retreatHp = 28;
+      }
+    }
+
+    commands.push({
+      id: u.id,
+      target_grid: targetGrid,
+      stance,
+      focus,
+      retreat_hp: retreatHp,
+    });
+  }
+
+  let hqMode = 'focus_fire';
+  let radarGrid = targetRelay.grid;
+  if (level >= 3) {
+    if (myHq && myHq.hp < myHq.maxHp * 0.7 && visibleEnemies.some((e) => dist(e.x, e.y, myHq.x, myHq.y) <= 3.2)) {
+      hqMode = 'focus_fire';
+    } else if (engine.getExploredRatio(team) < 0.75) {
+      hqMode = 'radar_pulse';
+      radarGrid = targetRelay.grid;
+    } else {
+      hqMode = 'repair_aura';
+    }
+  }
+
+  const thought =
+    notes.length > 0
+      ? `Lv.${level}: ${notes.join('；')}`
+      : `Lv.${level}: 目標鎖定 ${targetRelay.grid}，動態調整陣型與集火優先級`;
+
+  return {
+    thought,
+    hq: { mode: hqMode, radar_grid: radarGrid },
+    units: commands,
+  };
+}
+
+
+// === src/scoring.js ===
+/**
+ * V3.0 Tactical Match Scoring Module (Spectator / Post-Match Analytics ONLY).
+ * NOTE: Scores are strictly for spectator display & post-match review — do NOT feed directly
+ * as RL/Agent reward without re-weighting outcome & HQ damage.
+ */
+
+const SCORE_WEIGHTS = {
+  outcome: 25,
+  hqDamage: 25,
+  combatElim: 20,
+  mapControl: 15,
+  survival: 10,
+  tacticalBonus: 5,
+};
+
+// Empirically calibrated from 200 deterministic PC vs PC matches (p90=90, p75=76, p50=56, p25=29)
+const GRADE_THRESHOLDS = {
+  SPlus: 90,
+  S: 76,
+  A: 60,
+  B: 45,
+  C: 28,
+};
+
+function costOfUnit(u) {
+  if (!u) return 10;
+  return UNIT_SPECS[u.type]?.cost ?? u.cost ?? 10;
+}
+
+function getScoreGrade(score) {
+  const s = Number(score) || 0;
+  if (s >= GRADE_THRESHOLDS.SPlus) return { grade: 'S+', color: '#fde047' };
+  if (s >= GRADE_THRESHOLDS.S) return { grade: 'S', color: '#fbbf24' };
+  if (s >= GRADE_THRESHOLDS.A) return { grade: 'A', color: '#38bdf8' };
+  if (s >= GRADE_THRESHOLDS.B) return { grade: 'B', color: '#34d399' };
+  if (s >= GRADE_THRESHOLDS.C) return { grade: 'C', color: '#cbd5e1' };
+  return { grade: 'D', color: '#f87171' };
+}
+
+function createScoreTracker() {
+  return {
+    relayHoldTicks: { blue: 0, red: 0 },
+    brokenBridges: { blue: 0, red: 0 },
+    rapidKills: { blue: 0, red: 0 },
+    lastMobileKill: { blue: false, red: false },
+    recentKills: { blue: [], red: [] },
+    lowHqTicks: { blue: 0, red: 0 },
+    underdogTicks: { blue: 0, red: 0 },
+    combatKilledIds: { blue: new Set(), red: new Set() },
+    envDeadIds: new Set(),
+  };
+}
+
+function cloneScoreTracker(t) {
+  return {
+    relayHoldTicks: { ...t.relayHoldTicks },
+    brokenBridges: { ...t.brokenBridges },
+    rapidKills: { ...t.rapidKills },
+    lastMobileKill: { ...t.lastMobileKill },
+    recentKills: { blue: [...t.recentKills.blue], red: [...t.recentKills.red] },
+    lowHqTicks: { ...t.lowHqTicks },
+    underdogTicks: { ...t.underdogTicks },
+    combatKilledIds: { blue: new Set(t.combatKilledIds.blue), red: new Set(t.combatKilledIds.red) },
+    envDeadIds: new Set(t.envDeadIds),
+  };
+}
+
+function snapshotForScoreTracker(engine) {
+  const aliveMap = new Map();
+  for (const u of engine.units) {
+    aliveMap.set(u.id, u.alive);
+  }
+  const bridgeBroken = new Map((engine.map?.bridges || []).map((b) => [b.id, b.broken]));
+  return { aliveMap, bridgeBroken };
+}
+
+function updateScoreTracker(tracker, engine, prevState) {
+  if (!tracker || !engine) return;
+
+  // Normalized relay hold ticks (owning 1/2 relays = 0.5/tick; prevents multi-relay double saturation)
+  const relays = engine.map?.relays || [];
+  if (relays.length > 0) {
+    let blueOwned = 0;
+    let redOwned = 0;
+    for (const r of relays) {
+      if (r.owner === 'blue') blueOwned += 1;
+      else if (r.owner === 'red') redOwned += 1;
+    }
+    tracker.relayHoldTicks.blue += blueOwned / relays.length;
+    tracker.relayHoldTicks.red += redOwned / relays.length;
+  }
+
+  // Kill attribution using engine metadata (environment deaths never credit enemy!)
+  if (prevState?.aliveMap) {
+    for (const u of engine.units) {
+      if (prevState.aliveMap.get(u.id) && !u.alive) {
+        const killerTeam = u.killedByTeam;
+        const cause = u.deathCause;
+        if ((killerTeam === 'blue' || killerTeam === 'red') && killerTeam !== u.team && cause !== 'environment') {
+          tracker.combatKilledIds[killerTeam].add(u.id);
+          const remMobile = engine.units.filter((x) => x.team === u.team && !x.isHq && x.alive).length;
+          if (!u.isHq && remMobile === 0) {
+            tracker.lastMobileKill[killerTeam] = true;
+          }
+          const rk = tracker.recentKills[killerTeam];
+          rk.push(engine.tick);
+          while (rk.length > 0 && engine.tick - rk[0] > 100) {
+            rk.shift();
+          }
+          if (rk.length >= 2) {
+            tracker.rapidKills[killerTeam] += 1;
+          }
+        } else {
+          tracker.envDeadIds.add(u.id);
+        }
+      }
+    }
+  }
+
+  // Bridge destruction attribution using engine brokenBy metadata only
+  if (prevState?.bridgeBroken) {
+    for (const b of engine.map?.bridges || []) {
+      if (!prevState.bridgeBroken.get(b.id) && b.broken) {
+        if (b.brokenBy === 'blue' || b.brokenBy === 'red') {
+          tracker.brokenBridges[b.brokenBy] += 1;
+        }
+      }
+    }
+  }
+
+  // Resilience: low HQ (< 30%) survival duration OR outnumbered mobile cost (< 50%) survival
+  for (const t of ['blue', 'red']) {
+    const hq = engine.units.find((u) => u.team === t && u.isHq);
+    if (hq?.alive && hq.maxHp > 0 && hq.hp / hq.maxHp < 0.3) {
+      tracker.lowHqTicks[t] += 1;
+    }
+  }
+  let blueAliveCost = 0;
+  let redAliveCost = 0;
+  for (const u of engine.units) {
+    if (!u.alive || u.isHq) continue;
+    if (u.team === 'blue') blueAliveCost += costOfUnit(u);
+    else if (u.team === 'red') redAliveCost += costOfUnit(u);
+  }
+  if (blueAliveCost > 0 && redAliveCost > 0) {
+    if (blueAliveCost / redAliveCost < 0.5) tracker.underdogTicks.blue += 1;
+    else if (redAliveCost / blueAliveCost < 0.5) tracker.underdogTicks.red += 1;
+  }
+}
+
+function computeTeamScore(engine, team, tracker) {
+  if (!tracker) {
+    throw new TypeError('computeTeamScore requires a valid scoreTracker');
+  }
+  const enemyTeam = team === 'blue' ? 'red' : 'blue';
+  const units = engine?.units || [];
+
+  const ownHq = units.find((u) => u.team === team && u.isHq);
+  const enemyHq = units.find((u) => u.team === enemyTeam && u.isHq);
+
+  // 1. Outcome (max 25, guaranteed 5 pt loser baseline, 15 pt draw including null winner when finished)
+  let outcome = 0;
+  if (engine?.finished) {
+    const isDraw = !engine.winner || engine.winner === 'draw';
+    outcome = isDraw ? 15 : engine.winner === team ? 25 : 5;
+  }
+
+  // 2. Enemy HQ damage (max 25)
+  const enemyHqDmgRatio = enemyHq && enemyHq.maxHp > 0 ? clamp((enemyHq.maxHp - enemyHq.hp) / enemyHq.maxHp, 0, 1) : 0;
+  const hqDamage = Math.round(25 * enemyHqDmgRatio);
+
+  // 3. Enemy mobile unit attrition (max 20) — reads UNIT_SPECS cost, excludes env deaths, weighted for underdog budget
+  const enemyMobiles = units.filter((u) => u.team === enemyTeam && !u.isHq);
+  const ownB = Math.max(15, engine?.budgets?.[team] || 100);
+  const enemyB = Math.max(15, engine?.budgets?.[enemyTeam] || 100);
+  const underdogMult = ownB < enemyB ? Math.min(1.25, enemyB / ownB) : 1.0;
+
+  let combatElim = 0;
+  if (enemyMobiles.length > 0) {
+    const totalCost = enemyMobiles.reduce((s, u) => s + costOfUnit(u), 0) || 1;
+    const deadCost = enemyMobiles
+      .filter((u) => !u.alive && tracker.combatKilledIds[team].has(u.id))
+      .reduce((s, u) => s + costOfUnit(u), 0);
+    const totalHp = enemyMobiles.reduce((s, u) => s + (u.maxHp || 1), 0) || 1;
+    const lostHp = enemyMobiles.reduce((s, u) => {
+      if (u.alive) return s + Math.max(0, (u.maxHp || 0) - u.hp);
+      return s + (tracker.combatKilledIds[team].has(u.id) ? u.maxHp || 0 : 0);
+    }, 0);
+    combatElim = Math.round(clamp(((deadCost / totalCost) * 14 + (lostHp / totalHp) * 6) * underdogMult, 0, 20));
+  }
+
+  // 4. Map & Relay control (max 15; relay requires 60s full normalized hold)
+  const explored = typeof engine?.getExploredRatio === 'function' ? engine.getExploredRatio(team) : 0;
+  const explorePts = Math.round(clamp(explored * 7, 0, 7));
+  const relayPts = Math.round(clamp((tracker.relayHoldTicks[team] / (60 * TICK_RATE)) * 8, 0, 8));
+  const mapControl = Math.min(15, explorePts + relayPts);
+
+  // 5. Survival & Resilience (max 10; low-HQ or outnumbered persistence — never penalizes fast wins)
+  const ownHqRatio = ownHq && ownHq.maxHp > 0 && ownHq.alive ? clamp(ownHq.hp / ownHq.maxHp, 0, 1) : 0;
+  const ownMobiles = units.filter((u) => u.team === team && !u.isHq);
+  const ownMobRatio =
+    ownMobiles.length > 0
+      ? ownMobiles.reduce((s, u) => s + (u.alive ? Math.max(0, u.hp) : 0), 0) /
+        (ownMobiles.reduce((s, u) => s + (u.maxHp || 1), 0) || 1)
+      : 0;
+  const resilience = clamp(
+    Math.max(
+      tracker.lowHqTicks[team] / (30 * TICK_RATE),
+      tracker.underdogTicks[team] / (45 * TICK_RATE)
+    ),
+    0,
+    1
+  );
+  const survival = Math.round(clamp(ownHqRatio * 4 + ownMobRatio * 3 + resilience * 3, 0, 10));
+
+  // 6. Tactical Bonus (max 5)
+  const lastKillPts = tracker.lastMobileKill[team] ? 3 : 0;
+  const rapidPts = Math.min(2, tracker.rapidKills[team] * 2);
+  const bridgePts = Math.min(2, tracker.brokenBridges[team] * 2);
+  const tacticalBonus = Math.min(5, lastKillPts + rapidPts + bridgePts);
+
+  const total = Math.min(100, outcome + hqDamage + combatElim + mapControl + survival + tacticalBonus);
+  const provisional = !engine?.finished;
+  const gradeScore = provisional ? Math.round((total / 75) * 100) : total;
+  const { grade, color } = getScoreGrade(gradeScore);
+
+  const avgB = (ownB + enemyB) / 2;
+  const efficiency = Number((total / Math.max(0.5, ownB / avgB)).toFixed(1));
+
+  return {
+    team,
+    total,
+    provisional,
+    efficiency,
+    grade,
+    color,
+    breakdown: {
+      outcome,
+      hqDamage,
+      combatElim,
+      mapControl,
+      survival,
+      tacticalBonus,
+    },
+  };
+}
+
+function computeMatchScores(engine, tracker) {
+  return {
+    blue: computeTeamScore(engine, 'blue', tracker),
+    red: computeTeamScore(engine, 'red', tracker),
+  };
+}
+
+
+// === public/renderer-v2.js ===
+const CANVAS_W = 1088;
+const CANVAS_H = 640;
+const GRID_X = 24;
+const GRID_Y = 84;
+const TILE = 48;
+const GRID_W = COLS * TILE; // 768
+const GRID_H = ROWS * TILE; // 480
+const HUD_X = GRID_X + GRID_W; // 792
+const HUD_W = CANVAS_W - HUD_X; // 296
+
+function hash2d(c, r, seed) {
+  let h = (c * 374761393 + r * 668265263 + (seed || 1) * 1442695041) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
+class TacticalRendererV2 {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.canvas.width = CANVAS_W;
+    this.canvas.height = CANVAS_H;
+
+    this.terrainCache = null;
+    this.terrainCacheKey = '';
+
+    if (typeof document !== 'undefined') {
+      this.terrainCache = document.createElement('canvas');
+      this.terrainCache.width = GRID_W;
+      this.terrainCache.height = GRID_H;
+      this.terrainCtx = this.terrainCache.getContext('2d');
+
+      this.captureCanvas = document.createElement('canvas');
+      this.captureCanvas.width = 816;
+      this.captureCanvas.height = 480;
+      this.captureCtx = this.captureCanvas.getContext('2d');
+
+      this.fullOffscreen = document.createElement('canvas');
+      this.fullOffscreen.width = CANVAS_W;
+      this.fullOffscreen.height = CANVAS_H;
+      this.fullOffscreenCtx = this.fullOffscreen.getContext('2d');
+    }
+  }
+
+  render(engine, viewMode = 'god') {
+    this._renderToCtx(this.ctx, engine, viewMode, false);
+  }
+
+  captureTeamFrame(engine, team) {
+    if (!this.fullOffscreenCtx || !this.captureCtx) {
+      return { base64: '', captureMs: 0, sizeKb: 0 };
+    }
+    const t0 = performance.now();
+    this._renderToCtx(this.fullOffscreenCtx, engine, team, true);
+    this.captureCtx.drawImage(this.fullOffscreen, 0, 0, 816, 480);
+    const dataUrl = this.captureCanvas.toDataURL('image/jpeg', 0.8);
+    const base64 = dataUrl.split(',')[1] || '';
+    const captureMs = Number((performance.now() - t0).toFixed(1));
+    const sizeKb = Number(((base64.length * 0.75) / 1024).toFixed(1));
+    return { base64, captureMs, sizeKb };
+  }
+
+  _ensureTerrainBaked(engine) {
+    if (!this.terrainCtx) return;
+    const key = `${engine.mapId}:${engine.seed}`;
+    if (this.terrainCacheKey === key) return;
+    this.terrainCacheKey = key;
+
+    const ctx = this.terrainCtx;
+    const grid = engine.map.grid;
+    const seed = engine.seed;
+
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = grid[r][c];
+        const px = c * TILE;
+        const py = r * TILE;
+        const n = hash2d(c, r, seed);
+
+        if (cell.terrain === 'river' || cell.terrain === 'bridge') {
+          // Sandy bank perimeter + deep azure river bed
+          ctx.fillStyle = '#8b7e59';
+          ctx.fillRect(px, py, TILE, TILE);
+          const padTop = r > 0 && grid[r - 1][c].terrain !== 'river' && grid[r - 1][c].terrain !== 'bridge' ? 5 : 0;
+          const padBot = r < ROWS - 1 && grid[r + 1][c].terrain !== 'river' && grid[r + 1][c].terrain !== 'bridge' ? 5 : 0;
+          const padL = c > 0 && grid[r][c - 1].terrain !== 'river' && grid[r][c - 1].terrain !== 'bridge' ? 5 : 0;
+          const padR = c < COLS - 1 && grid[r][c + 1].terrain !== 'river' && grid[r][c + 1].terrain !== 'bridge' ? 5 : 0;
+
+          const grad = ctx.createLinearGradient(px, py, px + TILE, py + TILE);
+          grad.addColorStop(0, '#1e6896');
+          grad.addColorStop(1, '#12466a');
+          ctx.fillStyle = grad;
+          ctx.fillRect(px + padL, py + padTop, TILE - padL - padR, TILE - padTop - padBot);
+
+          // Shoreline foam rim
+          ctx.strokeStyle = 'rgba(186, 230, 253, 0.35)';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(px + padL + 1, py + padTop + 1, TILE - padL - padR - 2, TILE - padTop - padBot - 2);
+          continue;
+        }
+
+        if (cell.terrain === 'high' || cell.terrain === 'turret') {
+          const grad = ctx.createLinearGradient(px, py, px + TILE, py + TILE);
+          grad.addColorStop(0, '#b5a36b');
+          grad.addColorStop(1, '#948451');
+          ctx.fillStyle = grad;
+          ctx.fillRect(px, py, TILE, TILE);
+
+          // 3D beveled cliff edges where adjacent tile is lower
+          const isElev = (cc, rr) => {
+            if (cc < 0 || cc >= COLS || rr < 0 || rr >= ROWS) return true;
+            const t = grid[rr][cc].terrain;
+            return t === 'high' || t === 'turret' || t === 'mountain';
+          };
+          if (!isElev(c, r + 1)) {
+            ctx.fillStyle = '#5c4e2d';
+            ctx.fillRect(px, py + TILE - 6, TILE, 6);
+            ctx.fillStyle = 'rgba(0,0,0,0.28)';
+            ctx.fillRect(px, py + TILE - 2, TILE, 2);
+          }
+          if (!isElev(c + 1, r)) {
+            ctx.fillStyle = '#6b5b36';
+            ctx.fillRect(px + TILE - 5, py, 5, TILE);
+          }
+          if (!isElev(c, r - 1)) {
+            ctx.fillStyle = '#d6c68e';
+            ctx.fillRect(px, py, TILE, 3);
+          }
+          if (!isElev(c - 1, r)) {
+            ctx.fillStyle = '#cbb97e';
+            ctx.fillRect(px, py, 3, TILE);
+          }
+
+          if (cell.terrain === 'high') {
+            ctx.strokeStyle = 'rgba(254, 249, 195, 0.28)';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(px + 6, py + 6, TILE - 12, TILE - 12);
+            ctx.fillStyle = 'rgba(69, 58, 28, 0.85)';
+            ctx.font = 'bold 10px sans-serif';
+            ctx.fillText('▲高地', px + 9, py + 29);
+          } else {
+            // Reinforced octagonal bunker pad
+            const cx = px + TILE / 2;
+            const cy = py + TILE / 2;
+            ctx.fillStyle = '#475569';
+            ctx.beginPath();
+            for (let i = 0; i < 8; i++) {
+              const a = (i * Math.PI) / 4 + Math.PI / 8;
+              const vx = cx + Math.cos(a) * 18;
+              const vy = cy + Math.sin(a) * 18;
+              if (i === 0) ctx.moveTo(vx, vy);
+              else ctx.lineTo(vx, vy);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#eab308';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fef08a';
+            ctx.font = 'bold 9px sans-serif';
+            ctx.fillText('砲台位', px + 10, py + 44);
+          }
+          continue;
+        }
+
+        // Plain / Cover / Mountain grass base
+        const g1 = n > 0.5 ? '#5b7e43' : '#53743d';
+        const g2 = n > 0.5 ? '#4f6f3a' : '#4a6836';
+        const grassGrad = ctx.createLinearGradient(px, py, px + TILE, py + TILE);
+        grassGrad.addColorStop(0, g1);
+        grassGrad.addColorStop(1, g2);
+        ctx.fillStyle = grassGrad;
+        ctx.fillRect(px, py, TILE, TILE);
+
+        // Subtle dirt/grass texture tufts (deterministic)
+        ctx.fillStyle = 'rgba(139, 118, 72, 0.18)';
+        ctx.beginPath();
+        ctx.ellipse(px + 12 + n * 20, py + 16 + ((n * 17) % 18), 8, 5, n * 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(163, 217, 119, 0.35)';
+        ctx.lineWidth = 1;
+        for (let k = 0; k < 3; k++) {
+          const gx = px + 8 + ((hash2d(c + k, r, seed) * 30) | 0);
+          const gy = py + 14 + ((hash2d(c, r + k, seed) * 24) | 0);
+          ctx.beginPath();
+          ctx.moveTo(gx, gy);
+          ctx.lineTo(gx - 2, gy - 4);
+          ctx.moveTo(gx, gy);
+          ctx.lineTo(gx + 2, gy - 4);
+          ctx.stroke();
+        }
+
+        if (cell.terrain === 'cover') {
+          // 3D extruded concrete ruin blocks with shadows
+          const drawBlock = (bx, by, bw, bh) => {
+            ctx.fillStyle = 'rgba(0,0,0,0.42)';
+            ctx.fillRect(bx + 3, by + 3, bw, bh);
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(bx, by, bw, bh);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(bx, by, bw, 3);
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(bx, by + bh - 3, bw, 3);
+          };
+          drawBlock(px + 7, py + 10, 14, 11);
+          drawBlock(px + 25, py + 18, 15, 12);
+          drawBlock(px + 11, py + 30, 13, 10);
+        } else if (cell.terrain === 'mountain') {
+          // Multi-peak rocky crags with cast shadow & lit ridges
+          ctx.fillStyle = 'rgba(0,0,0,0.45)';
+          ctx.beginPath();
+          ctx.ellipse(px + 27, py + 38, 18, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Left sunlit face
+          ctx.fillStyle = '#8c8378';
+          ctx.beginPath();
+          ctx.moveTo(px + 6, py + 40);
+          ctx.lineTo(px + 22, py + 8);
+          ctx.lineTo(px + 25, py + 40);
+          ctx.closePath();
+          ctx.fill();
+
+          // Right shaded face
+          ctx.fillStyle = '#44403c';
+          ctx.beginPath();
+          ctx.moveTo(px + 22, py + 8);
+          ctx.lineTo(px + 42, py + 40);
+          ctx.lineTo(px + 25, py + 40);
+          ctx.closePath();
+          ctx.fill();
+
+          // Secondary peak
+          ctx.fillStyle = '#78716c';
+          ctx.beginPath();
+          ctx.moveTo(px + 24, py + 40);
+          ctx.lineTo(px + 34, py + 18);
+          ctx.lineTo(px + 44, py + 40);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#fef3c7';
+          ctx.font = 'bold 9px sans-serif';
+          ctx.fillText('絕壁', px + 15, py + 45);
+        }
+      }
+    }
+  }
+
+  _renderToCtx(ctx, engine, viewMode, forVlm) {
+    this._ensureTerrainBaked(engine);
+    ctx.save();
+    ctx.fillStyle = '#0f1722';
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+    this._drawTopBanner(ctx, engine, viewMode);
+    this._drawGridAxis(ctx);
+
+    if (this.terrainCache) {
+      ctx.drawImage(this.terrainCache, GRID_X, GRID_Y);
+    }
+
+    this._drawRiverFlow(ctx, engine);
+    if (!forVlm) this._drawWrecks(ctx, engine, viewMode);
+    this._drawRelays(ctx, engine);
+    this._drawBridges(ctx, engine);
+    this._drawSlots(ctx, engine, viewMode);
+    this._drawWeather(ctx, engine, forVlm);
+    this._drawUnits(ctx, engine, viewMode);
+    this._drawFx(ctx, engine, viewMode, forVlm);
+    this._drawFog(ctx, engine, viewMode);
+    this._drawGridOverlay(ctx);
+    this._drawBottomLegend(ctx);
+    this._drawRightHud(ctx, engine, viewMode);
+
+    if (engine.finished) {
+      this._drawVictoryOverlay(ctx, engine);
+    }
+    ctx.restore();
+  }
+
+  _drawTopBanner(ctx, engine, viewMode) {
+    ctx.fillStyle = '#131d2c';
+    ctx.fillRect(0, 0, CANVAS_W, 64);
+    ctx.strokeStyle = '#2a3a52';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0, 0, CANVAS_W, 64);
+
+    const blueHq = engine.units.find((u) => u.team === 'blue' && u.isHq);
+    const redHq = engine.units.find((u) => u.team === 'red' && u.isHq);
+    const elapsedSec = Math.floor(engine.tick / TICK_RATE);
+    const remSec = Math.max(0, MATCH_DURATION_SEC - elapsedSec);
+    const mm = String(Math.floor(remSec / 60)).padStart(2, '0');
+    const ss = String(remSec % 60).padStart(2, '0');
+
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = 'bold 14px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(`${engine.map.nameZh} V2`, 12, 22);
+
+    ctx.fillStyle = remSec <= 30 ? '#f87171' : '#38bdf8';
+    ctx.font = 'bold 18px ui-monospace, Consolas, monospace';
+    ctx.fillText(`T-${mm}:${ss}`, 12, 46);
+
+    this._drawHqBar(ctx, 130, 12, 165, '藍方主營', blueHq?.hp ?? 0, blueHq?.maxHp ?? 2400, '#38bdf8');
+    this._drawHqBar(ctx, 310, 12, 165, '紅方主營', redHq?.hp ?? 0, redHq?.maxHp ?? 2400, '#fb7185');
+
+    const bx = 490;
+    const bw = 586;
+    ctx.fillStyle = engine.activeWeather.length > 0 ? '#362008' : '#162336';
+    ctx.fillRect(bx, 8, bw, 48);
+    ctx.strokeStyle = engine.activeWeather.length > 0 ? '#f59e0b' : '#324663';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(bx, 8, bw, 48);
+
+    if (engine.activeWeather.length > 0) {
+      const w = engine.activeWeather[0];
+      const wRem = Math.max(0, Math.ceil((w.endTick - engine.tick) / TICK_RATE));
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 13px "Segoe UI", system-ui, sans-serif';
+      ctx.fillText(`⚠ 天候事件：${w.nameZh} [${w.zoneLabel}] (剩 ${wRem}s)`, bx + 10, 26);
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = '12px "Segoe UI", system-ui, sans-serif';
+      ctx.fillText(w.summaryZh, bx + 10, 46);
+    } else {
+      const viewLabel =
+        viewMode === 'blue' ? '藍方迷霧視角' : viewMode === 'red' ? '紅方迷霧視角' : '上帝全開視角';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = 'bold 12px "Segoe UI", system-ui, sans-serif';
+      ctx.fillText(`戰場天候穩定 | 視角：${viewLabel}`, bx + 10, 26);
+      const latest = engine.eventLog[0]?.text || '高地減傷增程｜河川藍箭頭順流加速｜重裝拆橋、工蜂8s修橋';
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '12px "Segoe UI", system-ui, sans-serif';
+      ctx.fillText(latest.slice(0, 56), bx + 10, 46);
+    }
+  }
+
+  _drawHqBar(ctx, x, y, w, label, hp, maxHp, color) {
+    const pct = Math.max(0, Math.min(1, hp / maxHp));
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = 'bold 12px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(`${label}: ${Math.round(hp)}/${maxHp}`, x, y + 12);
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(x, y + 18, w, 14);
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y + 18, w * pct, 14);
+    ctx.strokeStyle = '#475569';
+    ctx.strokeRect(x, y + 18, w, 14);
+  }
+
+  _drawGridAxis(ctx) {
+    ctx.fillStyle = '#121b29';
+    ctx.fillRect(0, 64, GRID_X + GRID_W, 20);
+    ctx.fillRect(0, 64, GRID_X, GRID_H + 20);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = 'bold 11px ui-monospace, Consolas, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let c = 0; c < COLS; c++) {
+      ctx.fillText(String.fromCharCode(65 + c), GRID_X + c * TILE + TILE / 2, 74);
+    }
+    for (let r = 0; r < ROWS; r++) {
+      ctx.fillText(String(r + 1), GRID_X / 2, GRID_Y + r * TILE + TILE / 2);
+    }
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+  }
+
+  _drawRiverFlow(ctx, engine) {
+    const tSec = engine.tick / TICK_RATE;
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = engine.map.grid[r][c];
+        if (cell.terrain !== 'river' && cell.terrain !== 'bridge') continue;
+        const cx = GRID_X + c * TILE + TILE / 2;
+        const cy = GRID_Y + r * TILE + TILE / 2;
+        const ang = Math.atan2(cell.fy, cell.fx);
+        const shift = ((tSec * 14) % 16) - 8;
+
+        ctx.save();
+        ctx.translate(cx + cell.fx * shift, cy + cell.fy * shift);
+        ctx.rotate(ang);
+        ctx.strokeStyle = 'rgba(224, 242, 254, 0.85)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-10, 0);
+        ctx.lineTo(10, 0);
+        ctx.lineTo(4, -5);
+        ctx.moveTo(10, 0);
+        ctx.lineTo(4, 5);
+        ctx.stroke();
+
+        // Subtle secondary wave ripple
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.35)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(-14, -11);
+        ctx.lineTo(-4, -11);
+        ctx.moveTo(-14, 11);
+        ctx.lineTo(-4, 11);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+
+  _drawWrecks(ctx, engine, viewMode) {
+    if (!engine.wrecks) return;
+    for (const w of engine.wrecks) {
+      if (viewMode !== 'god' && !engine.isCellRevealed(viewMode, w.x, w.y)) continue;
+      const cx = GRID_X + w.x * TILE;
+      const cy = GRID_Y + w.y * TILE;
+      ctx.save();
+      ctx.globalAlpha = Math.min(0.65, w.ttl / 6);
+      ctx.fillStyle = '#1c1917';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 13, 9, w.heading, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#78716c';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx - 7, cy - 4);
+      ctx.lineTo(cx + 8, cy + 5);
+      ctx.moveTo(cx - 6, cy + 5);
+      ctx.lineTo(cx + 6, cy - 5);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  _drawBridges(ctx, engine) {
+    for (const br of engine.map.bridges) {
+      const px = GRID_X + br.c * TILE;
+      const py = GRID_Y + br.r * TILE;
+      if (br.broken) {
+        ctx.fillStyle = 'rgba(127, 29, 29, 0.62)';
+        ctx.fillRect(px + 5, py + 5, TILE - 10, TILE - 10);
+        // Jagged broken girders
+        ctx.strokeStyle = '#78350f';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(px + 8, py + 8);
+        ctx.lineTo(px + 18, py + 19);
+        ctx.moveTo(px + TILE - 8, py + TILE - 8);
+        ctx.lineTo(px + TILE - 18, py + TILE - 19);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(px + 11, py + 11);
+        ctx.lineTo(px + TILE - 11, py + TILE - 11);
+        ctx.moveTo(px + TILE - 11, py + 11);
+        ctx.lineTo(px + 11, py + TILE - 11);
+        ctx.stroke();
+
+        ctx.fillStyle = '#fecaca';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.fillText(`斷橋 ${Math.round((br.repairProgress / 8) * 100)}%`, px + 4, py + 44);
+      } else {
+        // Drop shadow in water
+        ctx.fillStyle = 'rgba(0,0,0,0.4)';
+        ctx.fillRect(px + 8, py + 11, TILE - 12, TILE - 15);
+        // Steel deck
+        ctx.fillStyle = '#92400e';
+        ctx.fillRect(px + 6, py + 8, TILE - 12, TILE - 16);
+        // Deck planks
+        ctx.strokeStyle = '#b45309';
+        ctx.lineWidth = 1;
+        for (let k = 12; k < TILE - 10; k += 6) {
+          ctx.beginPath();
+          ctx.moveTo(px + 7, py + k);
+          ctx.lineTo(px + TILE - 7, py + k);
+          ctx.stroke();
+        }
+        // Guardrails
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(px + 6, py + 8, TILE - 12, TILE - 16);
+
+        const pct = Math.max(0, br.hp / br.maxHp);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(px + 8, py + 35, TILE - 16, 4);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillRect(px + 8, py + 35, (TILE - 16) * pct, 4);
+        ctx.fillStyle = '#fef3c7';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.fillText(br.nameZh, px + 14, py + 23);
+      }
+    }
+  }
+
+  _drawRelays(ctx, engine) {
+    for (const r of engine.map.relays) {
+      const cx = GRID_X + r.x * TILE;
+      const cy = GRID_Y + r.y * TILE;
+      const rad = RELAY_RADIUS * TILE;
+      const ownerColor =
+        r.owner === 'blue' ? '#38bdf8' : r.owner === 'red' ? '#fb7185' : '#facc15';
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      ctx.fillStyle =
+        r.owner === 'blue'
+          ? 'rgba(56, 189, 248, 0.2)'
+          : r.owner === 'red'
+          ? 'rgba(251, 113, 133, 0.2)'
+          : 'rgba(250, 204, 21, 0.16)';
+      ctx.fill();
+      ctx.strokeStyle = ownerColor;
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([6, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (r.progress > 0 && r.capturingTeam) {
+        const pct = Math.min(1, r.progress / 10);
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad - 5, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2);
+        ctx.strokeStyle = r.capturingTeam === 'blue' ? '#0284c7' : '#e11d48';
+        ctx.lineWidth = 5;
+        ctx.stroke();
+      }
+
+      // Beacon dish base
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath();
+      ctx.arc(cx + 2, cy + 2, 12, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = ownerColor;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 12);
+      ctx.lineTo(cx + 12, cy);
+      ctx.lineTo(cx, cy + 12);
+      ctx.lineTo(cx - 12, cy);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = ownerColor;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = 'rgba(0,0,0,0.75)';
+      ctx.lineWidth = 2.5;
+      ctx.font = 'bold 10px sans-serif';
+      ctx.textAlign = 'center';
+      const label = r.contested ? '爭奪中' : r.owner ? (r.owner === 'blue' ? '藍方中繼' : '紅方中繼') : '中繼點';
+      ctx.strokeText(label, cx, cy + 24);
+      ctx.fillText(label, cx, cy + 24);
+      ctx.restore();
+    }
+  }
+
+  _drawSlots(ctx, engine, viewMode) {
+    const teamsToShow = viewMode === 'red' ? ['red'] : viewMode === 'blue' ? ['blue'] : ['blue', 'red'];
+    for (const team of teamsToShow) {
+      for (const s of engine.map.slots[team]) {
+        const cr = gridToColRow(s.grid);
+        if (!cr) continue;
+        const px = GRID_X + cr.c * TILE;
+        const py = GRID_Y + cr.r * TILE;
+        ctx.fillStyle = team === 'blue' ? '#e0f2fe' : '#ffe4e6';
+        ctx.strokeStyle = 'rgba(0,0,0,0.65)';
+        ctx.lineWidth = 2;
+        ctx.font = 'bold 9px ui-monospace, monospace';
+        ctx.strokeText(s.id, px + TILE - 16, py + 11);
+        ctx.fillText(s.id, px + TILE - 16, py + 11);
+      }
+    }
+  }
+
+  _drawWeather(ctx, engine, forVlm) {
+    const tSec = engine.tick / TICK_RATE;
+    for (const w of engine.activeWeather) {
+      const x = GRID_X + w.c0 * TILE;
+      const y = GRID_Y + w.r0 * TILE;
+      const ww = (w.c1 - w.c0 + 1) * TILE;
+      const hh = (w.r1 - w.r0 + 1) * TILE;
+
+      ctx.save();
+      if (w.type === 'rain') {
+        ctx.fillStyle = 'rgba(29, 78, 216, 0.24)';
+        ctx.fillRect(x, y, ww, hh);
+        ctx.strokeStyle = '#60a5fa';
+        ctx.lineWidth = 2.2;
+        ctx.strokeRect(x, y, ww, hh);
+        if (!forVlm) {
+          ctx.strokeStyle = 'rgba(191, 219, 254, 0.55)';
+          ctx.lineWidth = 1.2;
+          const off = (tSec * 90) % 24;
+          for (let rx = x + 8; rx < x + ww - 8; rx += 22) {
+            for (let ry = y + 8; ry < y + hh - 8; ry += 24) {
+              ctx.beginPath();
+              ctx.moveTo(rx - off * 0.3, ry + off * 0.6);
+              ctx.lineTo(rx - off * 0.3 - 5, ry + off * 0.6 + 10);
+              ctx.stroke();
+            }
+          }
+        }
+      } else if (w.type === 'static') {
+        ctx.fillStyle = 'rgba(147, 51, 234, 0.24)';
+        ctx.fillRect(x, y, ww, hh);
+        ctx.strokeStyle = '#c084fc';
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([6, 4]);
+        ctx.strokeRect(x, y, ww, hh);
+        if (!forVlm) {
+          ctx.setLineDash([]);
+          ctx.strokeStyle = 'rgba(233, 213, 255, 0.75)';
+          ctx.lineWidth = 1.5;
+          const pulse = Math.floor(tSec * 8) % 3;
+          const bx = x + ((pulse + 1) * ww) / 4;
+          const by = y + hh * 0.4;
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + 9, by + 12);
+          ctx.lineTo(bx + 2, by + 14);
+          ctx.lineTo(bx + 11, by + 26);
+          ctx.stroke();
+        }
+      } else if (w.type === 'sandstorm') {
+        ctx.fillStyle = 'rgba(217, 119, 6, 0.2)';
+        ctx.fillRect(x, y, ww, hh);
+      } else if (w.type === 'refog') {
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+        ctx.strokeRect(x, y, ww, hh);
+      }
+
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#fef08a';
+      ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+      ctx.lineWidth = 2.5;
+      ctx.font = 'bold 11px sans-serif';
+      ctx.strokeText(w.nameZh, x + 6, y + 16);
+      ctx.fillText(w.nameZh, x + 6, y + 16);
+      ctx.restore();
+    }
+  }
+
+  _drawUnits(ctx, engine, viewMode) {
+    for (const u of engine.units) {
+      if (!u.alive) continue;
+      if (viewMode !== 'god' && u.team !== viewMode && !engine.isCellRevealed(viewMode, u.x, u.y)) {
+        continue;
+      }
+
+      const cx = GRID_X + u.x * TILE;
+      const cy = GRID_Y + u.y * TILE;
+      const isBlue = u.team === 'blue';
+      const primary = isBlue ? '#38bdf8' : '#fb7185';
+      const trim = isBlue ? '#0284c7' : '#e11d48';
+      const steelLight = '#cbd5e1';
+      const steelDark = '#334155';
+      const heading = u.heading ?? (isBlue ? -Math.PI / 2 : Math.PI / 2);
+      const turret = u.turretAngle ?? heading;
+      const phase = u.animPhase || 0;
+
+      ctx.save();
+      // Target waypoint line
+      if (!u.isHq && (viewMode === 'god' || u.team === viewMode) && u.targetGrid) {
+        const tcr = gridToColRow(u.targetGrid);
+        if (tcr) {
+          ctx.strokeStyle = isBlue ? 'rgba(56,189,248,0.4)' : 'rgba(251,113,133,0.4)';
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(GRID_X + (tcr.c + 0.5) * TILE, GRID_Y + (tcr.r + 0.5) * TILE);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+
+      // Ground shadow (offset further for flying drone)
+      const shadowOffset = u.type === 'drone' ? 9 : u.type === 'repair' ? 5 : 3;
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+      ctx.beginPath();
+      ctx.ellipse(
+        cx + shadowOffset,
+        cy + shadowOffset + 2,
+        u.isHq ? 19 : u.type === 'heavy' ? 15 : 11,
+        u.isHq ? 19 : u.type === 'heavy' ? 12 : 9,
+        u.isHq ? 0 : heading,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+
+      if (u.type === 'hq') {
+        // Armored octagonal command fortress
+        ctx.fillStyle = steelDark;
+        ctx.strokeStyle = primary;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const a = (i * Math.PI) / 4 + Math.PI / 8;
+          const vx = cx + Math.cos(a) * 19;
+          const vy = cy + Math.sin(a) * 19;
+          if (i === 0) ctx.moveTo(vx, vy);
+          else ctx.lineTo(vx, vy);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Inner metallic roof
+        ctx.fillStyle = trim;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rotating radar dish + turret barrel
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(phase * 0.45);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-7, 0);
+        ctx.lineTo(7, 0);
+        ctx.arc(7, 0, 4, -Math.PI / 2, Math.PI / 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Twin defense gun
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(turret);
+        ctx.fillStyle = steelLight;
+        ctx.fillRect(2, -4, 15, 2.5);
+        ctx.fillRect(2, 1.5, 15, 2.5);
+        ctx.restore();
+
+        if (engine.hqState[u.team].mode === 'repair_aura') {
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.arc(cx, cy, 24 + Math.sin(phase) * 2, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      } else if (u.type === 'heavy') {
+        // Dual-tread metallic mech tank
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(heading);
+        // Treads
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(-13, -12, 26, 5);
+        ctx.fillRect(-13, 7, 26, 5);
+        // Hull
+        const hullGrad = ctx.createLinearGradient(-11, -8, 11, 8);
+        hullGrad.addColorStop(0, steelLight);
+        hullGrad.addColorStop(1, steelDark);
+        ctx.fillStyle = hullGrad;
+        ctx.strokeStyle = primary;
+        ctx.lineWidth = 2;
+        ctx.fillRect(-11, -8, 22, 16);
+        ctx.strokeRect(-11, -8, 22, 16);
+        // Team stripe
+        ctx.fillStyle = trim;
+        ctx.fillRect(-8, -5, 6, 10);
+        ctx.restore();
+
+        // Independent rotating twin cannon turret
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(turret);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(2, -3.5, 15, 2.4);
+        ctx.fillRect(2, 1.1, 15, 2.4);
+        ctx.fillStyle = trim;
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Crackling purple EMP indicator when armor is zeroed in static storm
+        if (u.shieldBroken) {
+          ctx.strokeStyle = '#d8b4fe';
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.arc(cx, cy, 17, phase, phase + Math.PI * 1.6);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      } else if (u.type === 'dog') {
+        // Quadruped sleek assault mech
+        const stride = Math.sin(phase) * 3;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(heading);
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(4 + stride, -5);
+        ctx.lineTo(8 + stride, -10);
+        ctx.moveTo(4 - stride, 5);
+        ctx.lineTo(8 - stride, 10);
+        ctx.moveTo(-4 - stride, -5);
+        ctx.lineTo(-8 - stride, -10);
+        ctx.moveTo(-4 + stride, 5);
+        ctx.lineTo(-8 + stride, 10);
+        ctx.stroke();
+
+        ctx.fillStyle = steelDark;
+        ctx.strokeStyle = primary;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(12, 0);
+        ctx.lineTo(2, -7);
+        ctx.lineTo(-10, -5);
+        ctx.lineTo(-10, 5);
+        ctx.lineTo(2, 7);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Optic visor
+        ctx.fillStyle = primary;
+        ctx.fillRect(5, -2.5, 4, 5);
+        ctx.restore();
+      } else if (u.type === 'drone') {
+        // Quad-rotor airborne recon craft
+        const bob = Math.sin(phase * 0.35) * 1.5;
+        ctx.save();
+        ctx.translate(cx, cy + bob);
+        ctx.rotate(heading);
+
+        // X-frame arms
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-9, -9);
+        ctx.lineTo(9, 9);
+        ctx.moveTo(9, -9);
+        ctx.lineTo(-9, 9);
+        ctx.stroke();
+
+        // 4 spinning rotor discs
+        const rotors = [[-9, -9], [9, -9], [9, 9], [-9, 9]];
+        for (const [rx, ry] of rotors) {
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.32)';
+          ctx.strokeStyle = primary;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(rx, ry, 4.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(rx + Math.cos(phase) * 4.5, ry + Math.sin(phase) * 4.5);
+          ctx.lineTo(rx - Math.cos(phase) * 4.5, ry - Math.sin(phase) * 4.5);
+          ctx.stroke();
+        }
+
+        // Fuselage
+        ctx.fillStyle = trim;
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(8, 0);
+        ctx.lineTo(-5, -4.5);
+        ctx.lineTo(-5, 4.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        // Hovering medical/engineering Repair Bee
+        const bob = Math.sin(phase) * 2;
+        ctx.save();
+        ctx.translate(cx, cy + bob);
+        ctx.fillStyle = '#1e293b';
+        ctx.strokeStyle = primary;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Medical cross
+        ctx.fillStyle = '#34d399';
+        ctx.fillRect(-5, -1.8, 10, 3.6);
+        ctx.fillRect(-1.8, -5, 3.6, 10);
+        ctx.restore();
+      }
+
+      // ID label with dark halo for crisp contrast on bright grass/high ground
+      ctx.font = 'bold 10px ui-monospace, Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
+      ctx.lineWidth = 2.6;
+      ctx.strokeText(u.id, cx, cy - 16);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(u.id, cx, cy - 16);
+
+      // HP bar
+      const bw = u.isHq ? 36 : 26;
+      const pct = Math.max(0, u.hp / u.maxHp);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(cx - bw / 2, cy + 15, bw, 4.5);
+      ctx.fillStyle = pct > 0.4 ? primary : '#f59e0b';
+      ctx.fillRect(cx - bw / 2, cy + 15, bw * pct, 4.5);
+      ctx.strokeStyle = 'rgba(0,0,0,0.6)';
+      ctx.lineWidth = 0.8;
+      ctx.strokeRect(cx - bw / 2, cy + 15, bw, 4.5);
+
+      ctx.restore();
+    }
+  }
+
+  _drawFx(ctx, engine, viewMode, forVlm) {
+    for (const f of engine.fx) {
+      if (forVlm && (f.type === 'debris' || f.type === 'spark' || f.type === 'muzzle')) {
+        continue;
+      }
+      if (f.type === 'beam' || f.type === 'heal' || f.type === 'orbital') {
+        if (
+          viewMode !== 'god' &&
+          !engine.isCellRevealed(viewMode, f.x1, f.y1) &&
+          !engine.isCellRevealed(viewMode, f.x2, f.y2)
+        ) {
+          continue;
+        }
+        ctx.save();
+        ctx.strokeStyle = f.color;
+        ctx.lineWidth = f.type === 'orbital' ? 4.5 : 2.2;
+        ctx.beginPath();
+        ctx.moveTo(GRID_X + f.x1 * TILE, GRID_Y + f.y1 * TILE);
+        ctx.lineTo(GRID_X + f.x2 * TILE, GRID_Y + f.y2 * TILE);
+        ctx.stroke();
+        ctx.restore();
+      } else if (f.type === 'muzzle') {
+        if (viewMode !== 'god' && !engine.isCellRevealed(viewMode, f.x, f.y)) continue;
+        ctx.save();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(GRID_X + f.x * TILE, GRID_Y + f.y * TILE, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (f.type === 'shockwave') {
+        if (viewMode !== 'god' && !engine.isCellRevealed(viewMode, f.x, f.y)) continue;
+        ctx.save();
+        const prog = 1 - f.ttl / 0.4;
+        ctx.strokeStyle = f.color;
+        ctx.globalAlpha = Math.max(0.1, f.ttl / 0.4);
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(GRID_X + f.x * TILE, GRID_Y + f.y * TILE, prog * f.maxR * TILE, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else if (f.type === 'debris' || f.type === 'spark') {
+        if (viewMode !== 'god' && !engine.isCellRevealed(viewMode, f.x, f.y)) continue;
+        ctx.save();
+        ctx.fillStyle = f.color;
+        ctx.fillRect(GRID_X + f.x * TILE - 2, GRID_Y + f.y * TILE - 2, 4, 4);
+        ctx.restore();
+      } else if (f.type === 'explosion') {
+        if (viewMode !== 'god' && !engine.isCellRevealed(viewMode, f.x, f.y)) continue;
+        ctx.save();
+        ctx.fillStyle = 'rgba(251, 146, 60, 0.45)';
+        ctx.strokeStyle = f.color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(GRID_X + f.x * TILE, GRID_Y + f.y * TILE, (0.5 - f.ttl) * 34 + 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      } else if (f.type === 'radar') {
+        ctx.save();
+        ctx.strokeStyle = f.color;
+        ctx.lineWidth = 1.8;
+        ctx.globalAlpha = Math.max(0.2, f.ttl);
+        ctx.beginPath();
+        ctx.arc(GRID_X + f.x * TILE, GRID_Y + f.y * TILE, f.r * TILE, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+
+  _drawFog(ctx, engine, viewMode) {
+    if (viewMode === 'god') return;
+    const fogArr = engine.fog[viewMode];
+    const subW = TILE / FOG_SUB;
+    ctx.fillStyle = 'rgba(8, 13, 22, 0.84)';
+    for (let fr = 0; fr < FOG_H; fr++) {
+      for (let fc = 0; fc < FOG_W; fc++) {
+        if (fogArr[fr * FOG_W + fc] === 0) {
+          ctx.fillRect(GRID_X + fc * subW, GRID_Y + fr * subW, subW + 0.5, subW + 0.5);
+        }
+      }
+    }
+  }
+
+  _drawGridOverlay(ctx) {
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
+    ctx.lineWidth = 1;
+    for (let c = 0; c <= COLS; c++) {
+      const x = GRID_X + c * TILE;
+      ctx.beginPath();
+      ctx.moveTo(x, GRID_Y);
+      ctx.lineTo(x, GRID_Y + GRID_H);
+      ctx.stroke();
+    }
+    for (let r = 0; r <= ROWS; r++) {
+      const y = GRID_Y + r * TILE;
+      ctx.beginPath();
+      ctx.moveTo(GRID_X, y);
+      ctx.lineTo(GRID_X + GRID_W, y);
+      ctx.stroke();
+    }
+
+    ctx.font = 'bold 9px ui-monospace, Consolas, monospace';
+    ctx.fillStyle = 'rgba(248, 250, 252, 0.52)';
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        ctx.fillText(colRowToGrid(c, r), GRID_X + c * TILE + 3, GRID_Y + r * TILE + 11);
+      }
+    }
+  }
+
+  _drawBottomLegend(ctx) {
+    const y = GRID_Y + GRID_H;
+    ctx.fillStyle = '#121b29';
+    ctx.fillRect(0, y, HUD_X, CANVAS_H - y);
+    ctx.strokeStyle = '#26354d';
+    ctx.strokeRect(0, y, HUD_X, CANVAS_H - y);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = 'bold 11px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText('單位圖例：八角要塞=主營 | 履帶雙砲=重裝(35,拆橋) | 四足=機器狗(20,突襲) | 四軸=無人機(15,開圖) | 十字=工蜂(15,修橋/補血)', 12, y + 24);
+    ctx.fillText('地形規則：高地(射程+20%減傷) | 掩體(減傷30%) | 河川箭頭(順流+25% 逆流-45%) | 斷橋需工蜂修8s | 佔領中繼點10s打擊敵主營', 12, y + 48);
+  }
+
+  _drawRightHud(ctx, engine, viewMode) {
+    ctx.fillStyle = '#121b29';
+    ctx.fillRect(HUD_X, 64, HUD_W, CANVAS_H - 64);
+    ctx.strokeStyle = '#26354d';
+    ctx.strokeRect(HUD_X, 64, HUD_W, CANVAS_H - 64);
+
+    const hudTeam = viewMode === 'red' ? 'red' : 'blue';
+    const lock = engine.lockRemaining[hudTeam];
+    const inCombat = engine.inCombat[hudTeam];
+    const explored = Math.round(engine.getExploredRatio(hudTeam) * 100);
+
+    let cy = 84;
+    ctx.fillStyle = hudTeam === 'blue' ? '#38bdf8' : '#fb7185';
+    ctx.font = 'bold 14px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(`${hudTeam === 'blue' ? '藍方' : '紅方'} 戰術 HUD（開圖 ${explored}%）`, HUD_X + 12, cy);
+    cy += 20;
+
+    const isLocked = lock > 0.01;
+    ctx.fillStyle = isLocked ? '#3b1518' : '#0b2f24';
+    ctx.fillRect(HUD_X + 12, cy, HUD_W - 24, 34);
+    ctx.strokeStyle = isLocked ? '#f87171' : '#34d399';
+    ctx.strokeRect(HUD_X + 12, cy, HUD_W - 24, 34);
+    ctx.fillStyle = isLocked ? '#fca5a5' : '#6ee7b7';
+    ctx.font = 'bold 12px ui-monospace, Consolas, monospace';
+    ctx.fillText(
+      isLocked
+        ? `LOCKED ${lock.toFixed(1)}s (${inCombat ? '交戰10s' : '平時3s'})`
+        : `READY 接收指令 (${inCombat ? '遭遇戰10s' : '平時3s'})`,
+      HUD_X + 20,
+      cy + 21
+    );
+    cy += 48;
+
+    const hqState = engine.hqState[hudTeam];
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '12px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(
+      `主營模式：${HQ_MODE_LABELS[hqState.mode] || hqState.mode} (${hqState.radarGrid})`,
+      HUD_X + 12,
+      cy
+    );
+    cy += 18;
+
+    const units = engine.units.filter((u) => u.team === hudTeam && !u.isHq);
+    for (const u of units) {
+      const spec = UNIT_SPECS[u.type];
+      const gridStr = colRowToGrid(Math.floor(u.x), Math.floor(u.y));
+      ctx.fillStyle = u.alive ? '#18263b' : '#1e161d';
+      ctx.fillRect(HUD_X + 12, cy, HUD_W - 24, 58);
+      ctx.strokeStyle = u.alive ? '#2f4566' : '#4a222d';
+      ctx.strokeRect(HUD_X + 12, cy, HUD_W - 24, 58);
+
+      ctx.fillStyle = u.alive ? '#f8fafc' : '#64748b';
+      ctx.font = 'bold 12px ui-monospace, Consolas, monospace';
+      ctx.fillText(
+        `${u.id} ${spec.shortZh}  [${gridStr} -> ${u.targetGrid}]`,
+        HUD_X + 20,
+        cy + 18
+      );
+
+      ctx.fillStyle = u.alive ? '#cbd5e1' : '#ef4444';
+      ctx.font = '11px "Segoe UI", system-ui, sans-serif';
+      ctx.fillText(
+        u.alive
+          ? `HP ${Math.round(u.hp)}/${u.maxHp} | ${STANCE_LABELS[u.stance]}/${FOCUS_LABELS[u.focus]} | 撤<${u.retreatHp}%`
+          : '已陣亡',
+        HUD_X + 20,
+        cy + 36
+      );
+
+      if (u.alive) {
+        const pct = Math.max(0, u.hp / u.maxHp);
+        ctx.fillStyle = '#090e16';
+        ctx.fillRect(HUD_X + 20, cy + 44, HUD_W - 40, 5);
+        ctx.fillStyle = hudTeam === 'blue' ? '#38bdf8' : '#fb7185';
+        ctx.fillRect(HUD_X + 20, cy + 44, (HUD_W - 40) * pct, 5);
+      }
+      cy += 64;
+    }
+
+    cy = Math.max(cy + 6, 560);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = 'bold 11px sans-serif';
+    for (const r of engine.map.relays) {
+      const status = r.owner ? (r.owner === 'blue' ? '藍方持有' : '紅方持有') : '中立';
+      ctx.fillText(`${r.nameZh} (${r.grid}): ${status}`, HUD_X + 12, cy);
+      cy += 16;
+    }
+  }
+
+  _drawVictoryOverlay(ctx, engine) {
+    ctx.fillStyle = 'rgba(5, 8, 15, 0.72)';
+    ctx.fillRect(GRID_X, GRID_Y, GRID_W, GRID_H);
+
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(GRID_X + 174, GRID_Y + 170, 420, 130);
+    ctx.strokeStyle = engine.winner === 'blue' ? '#38bdf8' : engine.winner === 'red' ? '#fb7185' : '#eab308';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(GRID_X + 174, GRID_Y + 170, 420, 130);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 26px "Segoe UI", system-ui, sans-serif';
+    const title =
+      engine.winner === 'blue' ? '藍方勝利！' : engine.winner === 'red' ? '紅方勝利！' : '雙方平手！';
+    ctx.fillText(title, GRID_X + GRID_W / 2, GRID_Y + 220);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '14px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(engine.winReason, GRID_X + GRID_W / 2, GRID_Y + 258);
+    ctx.textAlign = 'left';
+  }
+}
+
+
+// === public/aiClient.js ===
+function extractJsonFromText(text) {
+  if (!text || typeof text !== 'string') return null;
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const candidate = fenced ? fenced[1].trim() : text.trim();
+  const firstBrace = candidate.indexOf('{');
+  const lastBrace = candidate.lastIndexOf('}');
+  if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) return null;
+  try {
+    return JSON.parse(candidate.slice(firstBrace, lastBrace + 1));
+  } catch {
+    return null;
+  }
+}
+
+function buildPreMatchPrompt(mapDef, team, budget) {
+  const slots = mapDef.slots[team].map((s) => `${s.id}(${s.label}:${s.grid})`).join(', ');
+  return `你是戰術沙盤指揮官（操縱 ${team === 'blue' ? '藍方' : '紅方'}）。
+請觀察這張開局戰場圖（含 A1-P10 網格、寫實地形圖示、坑位 P1-P6），並在預算 ${budget} 點內完成配兵（最多 6 隻機動單位）與開局第一道指令。
+
+【單位價格與定位】
+- heavy (35點): 重裝兵｜履帶雙砲重甲遠程、唯一能拆橋、怕暴雨減速與靜電風暴破甲(破甲時外框發紫光)
+- dog (20點): 機器狗｜四足高機動近戰突襲、擅長抓工蜂與搶中繼點、對輕甲傷害+25%
+- repair (15點): 維修工蜂｜懸浮醫療、可治療友軍/主營、且唯一能花8秒修復斷橋
+- drone (15點): 無人機｜四軸高空偵察、可飛越山脈河川、視野最大(3.6格)開圖主力、無法單獨佔領中繼點
+
+【己方預設戰術點位】${slots}
+【可用 stance】${STANCES.join(', ')}
+【可用 focus】${FOCUSES.join(', ')}
+【可用 hq.mode】${HQ_MODES.join(', ')}
+
+請只輸出純 JSON，格式如下：
+{
+  "thought": "簡短戰術思路(50字內)",
+  "hq": { "mode": "focus_fire", "radar_grid": "H6" },
+  "units": [
+    { "type": "heavy", "target_grid": "P1", "stance": "hold", "focus": "heavy", "retreat_hp": 25 }
+  ]
+}`;
+}
+
+function buildInMatchPrompt(team, snapshot) {
+  const unitLines = snapshot.units
+    .filter((u) => u.type !== 'hq')
+    .map((u) => `${u.id}(${u.type})@${u.grid} HP:${u.hp}/${u.maxHp} ->${u.targetGrid} [${u.stance}/${u.focus}]`)
+    .join('\n');
+
+  return `你是戰術沙盤指揮官（${team === 'blue' ? '藍方' : '紅方'}），目前 t=${snapshot.seconds}s。
+請「仔細閱讀戰場截圖」：
+1. 查看頂部天候文字公告（若有暴雨/靜電風暴/沙塵暴/濃霧）與地圖色塊範圍。
+2. 觀察敵軍動向、迷霧邊界、斷橋狀態與中繼點佔領進度條。
+3. 回傳需要調整參數的己方單位（送出後平時鎖定 3 秒、遭遇戰鎖定 10 秒）。
+
+【己方單位現況】
+${unitLines}
+
+請只輸出純 JSON：
+{
+  "thought": "看圖判斷與調整原因(60字內)",
+  "hq": { "mode": "focus_fire|radar_pulse|repair_aura", "radar_grid": "A1..P10" },
+  "units": [
+    { "id": "B1", "target_grid": "A1..P10或P1..P6", "stance": "advance|skirmish|hold|evade", "focus": "nearest|low_hp|heavy|support|bridge|hq", "retreat_hp": 25 }
+  ]
+}`;
+}
+
+async function callDirectVlm({ provider, endpoint, apiKey, model, prompt, imageBase64 }) {
+  if (!apiKey && provider !== 'ollama') {
+    throw new Error('請先填入 VLM API Key');
+  }
+
+  const t0 = performance.now();
+
+  if (provider === 'gemini') {
+    const cleanModel = (model || 'gemini-2.5-flash').trim();
+    const url =
+      endpoint?.trim() ||
+      `https://generativelanguage.googleapis.com/v1beta/models/${cleanModel}:generateContent?key=${encodeURIComponent(apiKey.trim())}`;
+
+    const parts = [{ text: prompt }];
+    if (imageBase64) {
+      parts.push({ inline_data: { mime_type: 'image/jpeg', data: imageBase64 } });
+    }
+
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts }],
+        generationConfig: {
+          temperature: 0.25,
+          responseMimeType: 'application/json',
+        },
+      }),
+    });
+    if (!res.ok) {
+      const errTxt = await res.text();
+      throw new Error(`Gemini API 錯誤 (${res.status}): ${errTxt.slice(0, 180)}`);
+    }
+    const data = await res.json();
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const parsed = extractJsonFromText(text);
+    if (!parsed) throw new Error(`無法解析 Gemini JSON 回應: ${text.slice(0, 120)}`);
+
+    const um = data.usageMetadata || {};
+    return {
+      data: parsed,
+      telemetry: {
+        latencyMs: Math.round(performance.now() - t0),
+        promptTokens: um.promptTokenCount || 0,
+        completionTokens: um.candidatesTokenCount || 0,
+        totalTokens: um.totalTokenCount || (um.promptTokenCount || 0) + (um.candidatesTokenCount || 0),
+      },
+    };
+  }
+
+  const url =
+    endpoint?.trim() ||
+    (provider === 'ollama'
+      ? 'http://localhost:11434/v1/chat/completions'
+      : 'https://api.openai.com/v1/chat/completions');
+
+  const content = [{ type: 'text', text: prompt }];
+  if (imageBase64) {
+    content.push({
+      type: 'image_url',
+      image_url: { url: `data:image/jpeg;base64,${imageBase64}` },
+    });
+  }
+
+  const headers = { 'Content-Type': 'application/json' };
+  if (apiKey?.trim()) headers.Authorization = `Bearer ${apiKey.trim()}`;
+
+  const res = await fetch(url, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      model: model || 'gpt-4o-mini',
+      temperature: 0.25,
+      messages: [{ role: 'user', content }],
+    }),
+  });
+  if (!res.ok) {
+    const errTxt = await res.text();
+    throw new Error(`OpenAI API 錯誤 (${res.status}): ${errTxt.slice(0, 180)}`);
+  }
+  const data = await res.json();
+  const text = data.choices?.[0]?.message?.content || '';
+  const parsed = extractJsonFromText(text);
+  if (!parsed) throw new Error(`無法解析 VLM JSON 回應: ${text.slice(0, 120)}`);
+
+  const u = data.usage || {};
+  return {
+    data: parsed,
+    telemetry: {
+      latencyMs: Math.round(performance.now() - t0),
+      promptTokens: u.prompt_tokens || 0,
+      completionTokens: u.completion_tokens || 0,
+      totalTokens: u.total_tokens || (u.prompt_tokens || 0) + (u.completion_tokens || 0),
+    },
+  };
+}
+
+class WsHostBridge {
+  constructor(onAgentMessage, onStatusChange) {
+    this.onAgentMessage = onAgentMessage;
+    this.onStatusChange = onStatusChange;
+    this.ws = null;
+    this.agents = { blue: false, red: false };
+    this.connected = false;
+  }
+
+  connect() {
+    if (typeof window === 'undefined' || this.ws) return;
+    if (window.location.protocol === 'file:') {
+      this.connected = false;
+      this.onStatusChange?.({ connected: false, offline: true, agents: { blue: false, red: false } });
+      return;
+    }
+    const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const url = `${proto}//${window.location.host}/ws?role=host`;
+    const ws = new WebSocket(url);
+    this.ws = ws;
+
+    ws.onopen = () => {
+      this.connected = true;
+      this.onStatusChange?.({ connected: true, agents: { ...this.agents } });
+    };
+
+    ws.onclose = () => {
+      this.connected = false;
+      this.ws = null;
+      this.agents = { blue: false, red: false };
+      this.onStatusChange?.({ connected: false, agents: { ...this.agents } });
+      setTimeout(() => this.connect(), 2500);
+    };
+
+    ws.onmessage = (ev) => {
+      try {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === 'agent_status') {
+          this.agents = { blue: Boolean(msg.blue), red: Boolean(msg.red) };
+          this.onStatusChange?.({ connected: this.connected, agents: { ...this.agents } });
+        } else {
+          this.onAgentMessage?.(msg);
+        }
+      } catch {
+        // ignore malformed packets
+      }
+    };
+  }
+
+  sendToAgent(team, payload) {
+    if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return false;
+    this.ws.send(JSON.stringify({ targetTeam: team, ...payload }));
+    return true;
+  }
+}
+
+
+// === public/app.js ===
+const canvas = document.getElementById('arenaCanvas');
+const renderer = new TacticalRendererV2(canvas);
+
+const mapSelect = document.getElementById('mapSelect');
+const blueBudgetInput = document.getElementById('blueBudget');
+const redBudgetInput = document.getElementById('redBudget');
+const blueBudgetUsage = document.getElementById('blueBudgetUsage');
+const blueControllerSelect = document.getElementById('blueController');
+const redControllerSelect = document.getElementById('redController');
+
+const btnStart = document.getElementById('btnStartMatch');
+const btnPause = document.getElementById('btnPauseMatch');
+const btnReset = document.getElementById('btnResetMatch');
+const btnSendManual = document.getElementById('btnSendManualCmd');
+const manualHqMode = document.getElementById('manualHqMode');
+const manualRadarGrid = document.getElementById('manualRadarGrid');
+const hqModeHint = document.getElementById('hqModeHint');
+const manualRosterBar = document.getElementById('manualRosterBar');
+const btnResetRoster = document.getElementById('btnResetRoster');
+const manualUnitsList = document.getElementById('manualUnitsList');
+const manualLockBadge = document.getElementById('manualLockBadge');
+const thoughtFeed = document.getElementById('thoughtFeed');
+const matchSummaryLabel = document.getElementById('matchSummaryLabel');
+const matchScoreBar = document.getElementById('matchScoreBar');
+const vlmTelemetryBar = document.getElementById('vlmTelemetryBar');
+
+const btnReplayToggle = document.getElementById('btnReplayToggle');
+const replaySpeedSelect = document.getElementById('replaySpeed');
+const replaySlider = document.getElementById('replaySlider');
+const replayTimeText = document.getElementById('replayTimeText');
+const btnExportReplay = document.getElementById('btnExportReplay');
+const inputImportReplay = document.getElementById('inputImportReplay');
+
+const vlmProviderInput = document.getElementById('vlmProvider');
+const vlmModelInput = document.getElementById('vlmModel');
+const vlmEndpointInput = document.getElementById('vlmEndpoint');
+const vlmApiKeyInput = document.getElementById('vlmApiKey');
+
+const wsStatusBadge = document.getElementById('wsStatusBadge');
+const agentBlueBadge = document.getElementById('agentBlueBadge');
+const agentRedBadge = document.getElementById('agentRedBadge');
+
+let engine = new GameEngine({ mapId: 'fortress', budgets: { blue: 100, red: 120 } });
+let viewMode = 'god';
+let running = false;
+let paused = false;
+let replayMode = false;
+let replayData = null;
+let replayPlaying = false;
+let rafId = null;
+let lastFrameTime = 0;
+let simAccumulator = 0;
+
+const vlmPending = { blue: false, red: false };
+const vlmLastTick = { blue: -999, red: -999 };
+const wsPendingPre = { blue: null, red: null };
+let lastLoggedEventCount = 0;
+let manualRosterCustomized = false;
+let manualPreMatch = getDefaultPreMatch('fortress', 'blue', 100, 2);
+let scoreTracker = createScoreTracker();
+let replayCmdIdx = 0;
+let lastScoreText = '';
+let lastScoreTick = -999;
+
+function updateScoreBar(force = false) {
+  if (!matchScoreBar || !engine) return;
+  if (!force && Math.abs(engine.tick - lastScoreTick) < 10 && !engine.finished) return;
+  lastScoreTick = engine.tick;
+
+  const sc = computeMatchScores(engine, scoreTracker);
+  const bd = sc.blue.breakdown;
+  const rd = sc.red.breakdown;
+  const tag = sc.blue.provisional ? ' 暫定' : '';
+  const asym = (engine.budgets?.blue || 100) !== (engine.budgets?.red || 100);
+  const effB = asym ? ` 效${sc.blue.efficiency}` : '';
+  const effR = asym ? ` 效${sc.red.efficiency}` : '';
+  const txt =
+    `戰局評分｜藍 ${sc.blue.total}分[${sc.blue.grade}${tag}]${effB} (營${bd.hqDamage}/殲${bd.combatElim}/控${bd.mapControl}/存${bd.survival}/賞${bd.tacticalBonus}/勝${bd.outcome}) ` +
+    `vs 紅 ${sc.red.total}分[${sc.red.grade}${tag}]${effR} (營${rd.hqDamage}/殲${rd.combatElim}/控${rd.mapControl}/存${rd.survival}/賞${rd.tacticalBonus}/勝${rd.outcome})`;
+  if (txt !== lastScoreText) {
+    lastScoreText = txt;
+    matchScoreBar.textContent = txt;
+  }
+}
+
+function stepEngineWithScore() {
+  const prev = snapshotForScoreTracker(engine);
+  engine.step();
+  updateScoreTracker(scoreTracker, engine, prev);
+}
+
+function seekArenaReplayWithScore(targetTick) {
+  if (!replayData) return;
+  const target = Math.max(0, Math.min(replayData.totalTicks || 0, targetTick));
+  const cmds = replayData.commands || [];
+
+  // Incremental forward seek when scrubbing ahead; clean reset only when rewinding
+  if (target < engine.tick || target === 0) {
+    engine = GameEngine.fromReplay(replayData);
+    scoreTracker = createScoreTracker();
+    replayCmdIdx = 0;
+  }
+
+  while (engine.tick < target && !engine.finished) {
+    while (replayCmdIdx < cmds.length && cmds[replayCmdIdx].tick === engine.tick) {
+      engine.submitCommand(cmds[replayCmdIdx].team, cmds[replayCmdIdx].payload, false);
+      replayCmdIdx++;
+    }
+    stepEngineWithScore();
+  }
+}
+
+const vlmStats = {
+  images: 0,
+  lastCaptureMs: 0,
+  lastSizeKb: 0,
+  totalApiMs: 0,
+  calls: 0,
+  promptTokens: 0,
+  completionTokens: 0,
+};
+
+function updateVlmTelemetryBar() {
+  const avgSec = vlmStats.calls > 0 ? (vlmStats.totalApiMs / vlmStats.calls / 1000).toFixed(2) : '--';
+  const capMs = vlmStats.images > 0 ? vlmStats.lastCaptureMs : '--';
+  const capKb = vlmStats.images > 0 ? vlmStats.lastSizeKb : '--';
+  vlmTelemetryBar.textContent =
+    `VLM 遙測｜讀圖: ${vlmStats.images} 張 | 截圖: ${capMs} ms (${capKb} KB) | API 平均: ${avgSec} s | Token: ${vlmStats.promptTokens} In / ${vlmStats.completionTokens} Out`;
+}
+
+function resetVlmStats() {
+  vlmStats.images = 0;
+  vlmStats.lastCaptureMs = 0;
+  vlmStats.lastSizeKb = 0;
+  vlmStats.totalApiMs = 0;
+  vlmStats.calls = 0;
+  vlmStats.promptTokens = 0;
+  vlmStats.completionTokens = 0;
+  updateVlmTelemetryBar();
+}
+
+function addFeed(kind, text) {
+  const item = document.createElement('div');
+  item.className = `feed-item ${kind}`;
+  item.textContent = text;
+  thoughtFeed.prepend(item);
+  while (thoughtFeed.children.length > 40) {
+    thoughtFeed.removeChild(thoughtFeed.lastChild);
+  }
+}
+
+const wsBridge = new WsHostBridge(
+  (msg) => {
+    const team = msg.team === 'red' ? 'red' : 'blue';
+    if (msg.type === 'pre_match_submit' && wsPendingPre[team]) {
+      const resolve = wsPendingPre[team];
+      wsPendingPre[team] = null;
+      resolve(msg.payload);
+    } else if (msg.type === 'command' && running && !replayMode) {
+      const ctrl = team === 'blue' ? blueControllerSelect.value : redControllerSelect.value;
+      if (ctrl !== 'ws') return;
+      const res = engine.submitCommand(team, msg.payload);
+      wsBridge.sendToAgent(team, { type: 'ack', ...res });
+      if (res.accepted && msg.payload?.thought) {
+        addFeed(team, `[WS ${team === 'blue' ? '藍' : '紅'}] ${msg.payload.thought}`);
+      }
+    }
+  },
+  (status) => {
+    if (status.offline) {
+      wsStatusBadge.textContent = '離線單檔模式';
+      wsStatusBadge.className = 'pill pill-muted';
+      agentBlueBadge.textContent = '離線模式不啟用 WS';
+      agentBlueBadge.className = 'pill pill-muted';
+      agentRedBadge.style.display = 'none';
+      return;
+    }
+    agentRedBadge.style.display = '';
+    wsStatusBadge.textContent = status.connected ? 'WS 主機: 已連線' : 'WS 主機: 離線';
+    wsStatusBadge.className = `pill ${status.connected ? 'pill-ok' : 'pill-muted'}`;
+    agentBlueBadge.textContent = `藍方 WS AI: ${status.agents.blue ? '在線' : '未連線'}`;
+    agentBlueBadge.className = `pill ${status.agents.blue ? 'pill-ok' : 'pill-muted'}`;
+    agentRedBadge.textContent = `紅方 WS AI: ${status.agents.red ? '在線' : '未連線'}`;
+    agentRedBadge.className = `pill ${status.agents.red ? 'pill-ok' : 'pill-muted'}`;
+  }
+);
+wsBridge.connect();
+
+function getVlmConfig() {
+  return {
+    provider: vlmProviderInput.value,
+    model: vlmModelInput.value,
+    endpoint: vlmEndpointInput.value,
+    apiKey: vlmApiKeyInput.value,
+  };
+}
+
+const HQ_MODE_HINTS = {
+  focus_fire: '主營防衛砲台傷害 +35%（雷達格僅在「雷達掃描」模式啟用）',
+  radar_pulse: '持續對右側輸入的網格（如 H6）掃描半徑 2.8 格，即時揭露迷霧',
+  repair_aura: '持續治療主營周圍 2.6 格內的己方受傷部隊（不需填雷達格）',
+};
+
+function syncHqRadarInputState() {
+  const isRadar = manualHqMode.value === 'radar_pulse';
+  manualRadarGrid.disabled = !isRadar;
+  hqModeHint.textContent = HQ_MODE_HINTS[manualHqMode.value] || '';
+  if (!running && !replayMode && manualPreMatch?.hq) {
+    manualPreMatch.hq.mode = manualHqMode.value;
+    manualPreMatch.hq.radar_grid = manualRadarGrid.value.trim().toUpperCase() || 'H6';
+  }
+}
+
+function getManualSpentPoints() {
+  return (manualPreMatch?.units || []).reduce((sum, u) => sum + (UNIT_SPECS[u.type]?.cost || 0), 0);
+}
+
+function updateBudgetDisplay() {
+  const blueBudget = Math.max(15, Number(blueBudgetInput.value) || 100);
+  const redBudget = Math.max(15, Number(redBudgetInput.value) || 100);
+  const isManual = blueControllerSelect.value === 'manual';
+
+  if (!isManual) {
+    const label = blueControllerSelect.options[blueControllerSelect.selectedIndex]?.text || blueControllerSelect.value;
+    blueBudgetUsage.textContent = `藍方由「${label}」自動配兵（藍 ${blueBudget} 點 vs 紅 ${redBudget} 點）`;
+    blueBudgetUsage.className = 'budget-status mono';
+    btnStart.disabled = false;
+    return;
+  }
+
+  const units = manualPreMatch?.units || [];
+  const spent = getManualSpentPoints();
+  const rem = blueBudget - spent;
+  const over = rem < 0;
+
+  if (over) {
+    blueBudgetUsage.textContent = `藍方已配：${spent} / ${blueBudget} 點（超出 ${-rem} 點！請移除單位或提高預算｜${units.length}/${MAX_MOBILE_UNITS} 隻）`;
+    blueBudgetUsage.className = 'budget-status mono over-budget';
+  } else {
+    blueBudgetUsage.textContent = `藍方已配：${spent} / ${blueBudget} 點（剩餘 ${rem} 點｜${units.length}/${MAX_MOBILE_UNITS} 隻）`;
+    blueBudgetUsage.className = 'budget-status mono';
+  }
+
+  const canEditRoster = !running && !replayMode && isManual;
+  manualRosterBar.style.display = canEditRoster ? 'flex' : 'none';
+  if (canEditRoster) {
+    manualRosterBar.querySelectorAll('[data-add-unit]').forEach((btn) => {
+      const cost = UNIT_SPECS[btn.dataset.addUnit]?.cost || 0;
+      btn.disabled = units.length >= MAX_MOBILE_UNITS || rem < cost;
+    });
+    btnStart.disabled = over || units.length === 0;
+  } else {
+    btnStart.disabled = false;
+  }
+}
+
+function buildPreviewWithCurrentPreMatch() {
+  const mapId = mapSelect.value;
+  const blueBudget = Math.max(15, Number(blueBudgetInput.value) || 100);
+  const redBudget = Math.max(15, Number(redBudgetInput.value) || 100);
+  const budgets = { blue: blueBudget, red: redBudget };
+  const preBlue =
+    blueControllerSelect.value === 'manual'
+      ? structuredClone(manualPreMatch)
+      : getDefaultPreMatch(mapId, 'blue', budgets.blue, 2);
+  const preRed = getDefaultPreMatch(mapId, 'red', budgets.red, 2);
+
+  engine = new GameEngine({
+    mapId,
+    seed: Date.now() & 0xfffffff,
+    budgets,
+    preMatch: { blue: preBlue, red: preRed },
+  });
+  renderer.render(engine, viewMode);
+  manualUnitsList.dataset.mode = 'refresh';
+  renderManualUnitControls();
+  updateBudgetDisplay();
+}
+
+function renderManualUnitControls() {
+  const isPreMatchEditable = !running && !replayMode && blueControllerSelect.value === 'manual';
+
+  if (isPreMatchEditable) {
+    if (manualUnitsList.dataset.mode !== 'prematch') {
+      manualUnitsList.innerHTML = '';
+      manualUnitsList.dataset.mode = 'prematch';
+      const units = manualPreMatch.units || [];
+      units.forEach((u, idx) => {
+        const row = document.createElement('div');
+        row.className = 'unit-row';
+        row.dataset.idx = String(idx);
+
+        const typeOpts = MOBILE_TYPES.map(
+          (t) =>
+            `<option value="${t}" ${u.type === t ? 'selected' : ''}>${UNIT_SPECS[t].shortZh} (${UNIT_SPECS[t].cost}點)</option>`
+        ).join('');
+        const stanceOpts = STANCES.map(
+          (s) => `<option value="${s}" ${u.stance === s ? 'selected' : ''}>${STANCE_LABELS[s]}</option>`
+        ).join('');
+        const focusOpts = FOCUSES.map(
+          (f) => `<option value="${f}" ${u.focus === f ? 'selected' : ''}>${FOCUS_LABELS[f]}</option>`
+        ).join('');
+
+        row.innerHTML = `
+          <div class="unit-row-top">
+            <div class="unit-row-title-left">
+              <span class="mono">B${idx + 1}</span>
+              <select class="input-sm u-type">${typeOpts}</select>
+            </div>
+            <button class="btn-remove-unit" type="button" title="移除此單位" ${units.length <= 1 ? 'disabled' : ''}>✕</button>
+          </div>
+          <div class="unit-row-controls">
+            <input class="input-sm u-grid" type="text" maxlength="3" value="${u.target_grid}" title="開局目標格 A1-P10 或 P1-P6" />
+            <select class="input-sm u-stance">${stanceOpts}</select>
+            <select class="input-sm u-focus">${focusOpts}</select>
+            <input class="input-sm u-retreat" type="number" min="0" max="70" step="5" value="${u.retreat_hp}" title="撤退血線%" />
+          </div>
+        `;
+
+        row.querySelector('.u-type').addEventListener('change', (e) => {
+          manualPreMatch.units[idx].type = e.target.value;
+          manualRosterCustomized = true;
+          buildPreviewWithCurrentPreMatch();
+        });
+        row.querySelector('.btn-remove-unit').addEventListener('click', () => {
+          if (manualPreMatch.units.length <= 1) return;
+          manualPreMatch.units.splice(idx, 1);
+          manualRosterCustomized = true;
+          buildPreviewWithCurrentPreMatch();
+        });
+        row.querySelector('.u-grid').addEventListener('input', (e) => {
+          manualPreMatch.units[idx].target_grid = e.target.value.trim().toUpperCase();
+        });
+        row.querySelector('.u-stance').addEventListener('change', (e) => {
+          manualPreMatch.units[idx].stance = e.target.value;
+        });
+        row.querySelector('.u-focus').addEventListener('change', (e) => {
+          manualPreMatch.units[idx].focus = e.target.value;
+        });
+        row.querySelector('.u-retreat').addEventListener('input', (e) => {
+          manualPreMatch.units[idx].retreat_hp = Number(e.target.value) || 0;
+        });
+
+        manualUnitsList.appendChild(row);
+      });
+    }
+    syncHqRadarInputState();
+    updateBudgetDisplay();
+  } else {
+    const units = engine.units.filter((u) => u.team === 'blue' && !u.isHq);
+    const existingRows = manualUnitsList.querySelectorAll('.unit-row');
+
+    if (
+      manualUnitsList.dataset.mode !== 'live' ||
+      existingRows.length !== units.length ||
+      manualUnitsList.dataset.seed !== String(engine.seed)
+    ) {
+      manualUnitsList.innerHTML = '';
+      manualUnitsList.dataset.mode = 'live';
+      manualUnitsList.dataset.seed = String(engine.seed);
+      for (const u of units) {
+        const row = document.createElement('div');
+        row.className = 'unit-row';
+        row.dataset.uid = u.id;
+
+        const stanceOpts = STANCES.map(
+          (s) => `<option value="${s}" ${u.stance === s ? 'selected' : ''}>${STANCE_LABELS[s]}</option>`
+        ).join('');
+        const focusOpts = FOCUSES.map(
+          (f) => `<option value="${f}" ${u.focus === f ? 'selected' : ''}>${FOCUS_LABELS[f]}</option>`
+        ).join('');
+
+        row.innerHTML = `
+          <div class="unit-row-top">
+            <span class="uid-label">${u.id} ${UNIT_SPECS[u.type].shortZh}</span>
+            <span class="hp-label mono">${Math.round(u.hp)}/${u.maxHp}</span>
+          </div>
+          <div class="unit-row-controls">
+            <input class="input-sm u-grid" type="text" maxlength="3" value="${u.targetGrid}" title="目標格 A1-P10 或 P1-P6" />
+            <select class="input-sm u-stance">${stanceOpts}</select>
+            <select class="input-sm u-focus">${focusOpts}</select>
+            <input class="input-sm u-retreat" type="number" min="0" max="70" step="5" value="${u.retreatHp}" title="撤退血線%" />
+          </div>
+        `;
+        manualUnitsList.appendChild(row);
+      }
+    } else {
+      for (const u of units) {
+        const row = manualUnitsList.querySelector(`[data-uid="${u.id}"]`);
+        if (!row) continue;
+        const hpEl = row.querySelector('.hp-label');
+        const gridStr = colRowToGrid(Math.floor(u.x), Math.floor(u.y));
+        hpEl.textContent = u.alive ? `@${gridStr} ${Math.round(u.hp)}/${u.maxHp}` : '已陣亡';
+      }
+    }
+    updateBudgetDisplay();
+  }
+
+  const lock = engine.lockRemaining.blue;
+  if (lock > 0.01) {
+    manualLockBadge.textContent = `LOCKED ${lock.toFixed(1)}s`;
+    manualLockBadge.className = 'pill pill-locked';
+    btnSendManual.disabled = true;
+  } else {
+    manualLockBadge.textContent = engine.inCombat.blue ? 'READY (交戰10s)' : 'READY (平時3s)';
+    manualLockBadge.className = 'pill pill-ok';
+    btnSendManual.disabled = !running || replayMode || blueControllerSelect.value !== 'manual';
+  }
+}
+
+function initPreviewArena(resetRoster = false) {
+  running = false;
+  paused = false;
+  replayMode = false;
+  const mapId = mapSelect.value;
+  const blueBudget = Math.max(15, Number(blueBudgetInput.value) || 100);
+  if (resetRoster || !manualRosterCustomized) {
+    manualPreMatch = getDefaultPreMatch(mapId, 'blue', blueBudget, 2);
+    manualHqMode.value = manualPreMatch.hq.mode;
+    manualRadarGrid.value = manualPreMatch.hq.radar_grid;
+  }
+  buildPreviewWithCurrentPreMatch();
+  scoreTracker = createScoreTracker();
+  updateScoreBar();
+  matchSummaryLabel.textContent = `${engine.map.nameZh}｜準備就緒`;
+  btnPause.disabled = true;
+  btnReplayToggle.disabled = true;
+  replaySlider.disabled = true;
+}
+
+function captureAndRecordFrame(team) {
+  const snap = renderer.captureTeamFrame(engine, team);
+  vlmStats.images += 1;
+  vlmStats.lastCaptureMs = snap.captureMs;
+  vlmStats.lastSizeKb = snap.sizeKb;
+  updateVlmTelemetryBar();
+  return snap.base64;
+}
+
+async function resolveTeamPreMatch(team, controller, budget) {
+  if (controller === 'manual') {
+    if (team === 'blue') {
+      manualPreMatch.hq = {
+        mode: manualHqMode.value,
+        radar_grid: manualRadarGrid.value.trim().toUpperCase() || 'H6',
+      };
+      return structuredClone(manualPreMatch);
+    }
+    return getDefaultPreMatch(mapSelect.value, team, budget, 2);
+  }
+  if (controller === 'pc1' || controller === 'pc2' || controller === 'pc3') {
+    const lvl = Number(controller.slice(2));
+    return getDefaultPreMatch(mapSelect.value, team, budget, lvl);
+  }
+  if (controller === 'vlm') {
+    addFeed(team, `[${team === 'blue' ? '藍' : '紅'} VLM] 正在讀取戰前地形圖並配兵...`);
+    const img = captureAndRecordFrame(team);
+    const prompt = buildPreMatchPrompt(engine.map, team, budget);
+    const { data, telemetry } = await callDirectVlm({ ...getVlmConfig(), prompt, imageBase64: img });
+    vlmStats.calls += 1;
+    vlmStats.totalApiMs += telemetry.latencyMs;
+    vlmStats.promptTokens += telemetry.promptTokens;
+    vlmStats.completionTokens += telemetry.completionTokens;
+    updateVlmTelemetryBar();
+    if (data.thought) addFeed(team, `[${team === 'blue' ? '藍' : '紅'} VLM 開局] ${data.thought}`);
+    return data;
+  }
+  if (controller === 'ws') {
+    addFeed(team, `[${team === 'blue' ? '藍' : '紅'} WS] 等待外部 Agent 提交開局配兵 (最多等 8s)...`);
+    const snap = renderer.captureTeamFrame(engine, team);
+    wsBridge.sendToAgent(team, {
+      type: 'pre_match',
+      mapId: mapSelect.value,
+      budget,
+      slots: engine.map.slots[team],
+      image_b64: snap.base64,
+    });
+    return await new Promise((resolve) => {
+      wsPendingPre[team] = resolve;
+      setTimeout(() => {
+        if (wsPendingPre[team]) {
+          wsPendingPre[team] = null;
+          addFeed('system', `WS ${team} 開局逾時，自動採用標準預設配兵`);
+          resolve(getDefaultPreMatch(mapSelect.value, team, budget, 2));
+        }
+      }, 8000);
+    });
+  }
+  return getDefaultPreMatch(mapSelect.value, team, budget, 2);
+}
+
+async function startMatch() {
+  btnStart.disabled = true;
+  replayMode = false;
+  replayPlaying = false;
+  thoughtFeed.innerHTML = '';
+  lastLoggedEventCount = 0;
+  resetVlmStats();
+
+  const mapId = mapSelect.value;
+  const budgets = {
+    blue: Number(blueBudgetInput.value) || 100,
+    red: Number(redBudgetInput.value) || 100,
+  };
+  const seed = Math.floor(Math.random() * 1000000) + 1;
+  engine = new GameEngine({ mapId, seed, budgets });
+  renderer.render(engine, viewMode);
+
+  try {
+    const [preBlue, preRed] = await Promise.all([
+      resolveTeamPreMatch('blue', blueControllerSelect.value, budgets.blue),
+      resolveTeamPreMatch('red', redControllerSelect.value, budgets.red),
+    ]);
+    engine = new GameEngine({
+      mapId,
+      seed,
+      budgets,
+      preMatch: { blue: preBlue, red: preRed },
+    });
+  } catch (err) {
+    addFeed('system', `開局配置失敗: ${err.message}`);
+    btnStart.disabled = false;
+    return;
+  }
+
+  running = true;
+  paused = false;
+  scoreTracker = createScoreTracker();
+  updateScoreBar();
+  vlmPending.blue = false;
+  vlmPending.red = false;
+  vlmLastTick.blue = -999;
+  vlmLastTick.red = -999;
+
+  btnStart.disabled = false;
+  btnPause.disabled = false;
+  btnPause.textContent = '暫停';
+  btnReplayToggle.disabled = true;
+  replaySlider.disabled = true;
+  addFeed('system', `對戰開始！地圖：${engine.map.nameZh} V2.0｜預算 ${budgets.blue} vs ${budgets.red}`);
+  renderManualUnitControls();
+  startLoop();
+}
+
+async function driveAiCommanders() {
+  for (const team of ['blue', 'red']) {
+    const ctrl = team === 'blue' ? blueControllerSelect.value : redControllerSelect.value;
+    if (ctrl === 'manual') continue;
+
+    if (ctrl.startsWith('pc')) {
+      if (engine.lockRemaining[team] <= 0.01 && engine.tick % 10 === 1) {
+        const lvl = Number(ctrl.slice(2));
+        const cmd = decidePcCommand(engine, team, lvl);
+        if (cmd) {
+          const res = engine.submitCommand(team, cmd);
+          if (res.accepted && engine.tick % 120 < 15) {
+            addFeed(team, `[PC ${team === 'blue' ? '藍' : '紅'}] ${cmd.thought}`);
+          }
+        }
+      }
+      continue;
+    }
+
+    if (ctrl === 'ws') {
+      const preTrigger = engine.consumePreCaptureFlag(team);
+      const periodicReady = engine.lockRemaining[team] <= 0.01 && engine.tick % 40 === 2;
+      if (preTrigger || periodicReady) {
+        const snap = renderer.captureTeamFrame(engine, team);
+        wsBridge.sendToAgent(team, {
+          type: 'frame',
+          tick: engine.tick,
+          seconds: Number((engine.tick / TICK_RATE).toFixed(1)),
+          lock_remaining: Number(engine.lockRemaining[team].toFixed(2)),
+          in_combat: engine.inCombat[team],
+          image_b64: snap.base64,
+        });
+      }
+      continue;
+    }
+
+    if (ctrl === 'vlm') {
+      const preTrigger = engine.consumePreCaptureFlag(team);
+      const readyTrigger =
+        engine.lockRemaining[team] <= 0.01 && engine.tick - vlmLastTick[team] >= 40;
+      if ((preTrigger || readyTrigger) && !vlmPending[team]) {
+        vlmPending[team] = true;
+        vlmLastTick[team] = engine.tick;
+        const img = captureAndRecordFrame(team);
+        const prompt = buildInMatchPrompt(team, engine.getTeamSnapshot(team));
+        callDirectVlm({ ...getVlmConfig(), prompt, imageBase64: img })
+          .then(({ data, telemetry }) => {
+            vlmStats.calls += 1;
+            vlmStats.totalApiMs += telemetry.latencyMs;
+            vlmStats.promptTokens += telemetry.promptTokens;
+            vlmStats.completionTokens += telemetry.completionTokens;
+            updateVlmTelemetryBar();
+            if (!running || engine.finished) return;
+            const res = engine.submitCommand(team, data);
+            if (res.accepted) {
+              addFeed(
+                team,
+                `[VLM ${team === 'blue' ? '藍' : '紅'} @${Math.round(engine.tick / TICK_RATE)}s (${telemetry.latencyMs}ms)] ${data.thought || '已調整參數'}`
+              );
+            }
+          })
+          .catch((err) => addFeed('system', `VLM 呼叫異常: ${err.message}`))
+          .finally(() => {
+            vlmPending[team] = false;
+          });
+      }
+    }
+  }
+}
+
+function enterReplayMode(replay) {
+  replayData = replay;
+  replayMode = true;
+  running = false;
+  replayPlaying = false;
+  seekArenaReplayWithScore(0);
+  replaySlider.max = String(Math.max(1, replay.totalTicks));
+  replaySlider.value = '0';
+  replaySlider.disabled = false;
+  btnReplayToggle.disabled = false;
+  btnReplayToggle.textContent = '▶ 播放回放';
+  updateReplayTimeDisplay();
+  updateScoreBar();
+  renderer.render(engine, viewMode);
+  renderManualUnitControls();
+}
+
+function updateReplayTimeDisplay() {
+  const cur = Math.floor(engine.tick / TICK_RATE);
+  const total = Math.floor((replayData?.totalTicks || engine.tick) / TICK_RATE);
+  const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  replayTimeText.textContent = `${fmt(cur)} / ${fmt(total)}`;
+}
+
+function startLoop() {
+  if (rafId) cancelAnimationFrame(rafId);
+  lastFrameTime = performance.now();
+  simAccumulator = 0;
+
+  const frame = (now) => {
+    const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
+    lastFrameTime = now;
+
+    if (running && !paused && !engine.finished) {
+      simAccumulator += dt;
+      while (simAccumulator >= 0.05 && !engine.finished) {
+        stepEngineWithScore();
+        driveAiCommanders();
+        simAccumulator -= 0.05;
+      }
+
+      if (engine.eventLog.length > lastLoggedEventCount) {
+        const diff = engine.eventLog.length - lastLoggedEventCount;
+        for (let i = diff - 1; i >= 0; i--) {
+          addFeed('system', `[戰場事件 t=${engine.eventLog[i].sec}s] ${engine.eventLog[i].text}`);
+        }
+        lastLoggedEventCount = engine.eventLog.length;
+      }
+
+      if (engine.finished) {
+        running = false;
+        btnPause.disabled = true;
+        const finalSc = computeMatchScores(engine, scoreTracker);
+        addFeed(
+          'system',
+          `對戰結束：${engine.winReason}｜評分 藍 ${finalSc.blue.total}分[${finalSc.blue.grade}] vs 紅 ${finalSc.red.total}分[${finalSc.red.grade}]`
+        );
+        wsBridge.sendToAgent('blue', { type: 'match_end', winner: engine.winner, winReason: engine.winReason });
+        wsBridge.sendToAgent('red', { type: 'match_end', winner: engine.winner, winReason: engine.winReason });
+        updateScoreBar(true);
+        replayData = engine.exportReplay();
+        replaySlider.max = String(Math.max(1, replayData.totalTicks));
+        replaySlider.value = String(replayData.totalTicks);
+        replaySlider.disabled = false;
+        btnReplayToggle.disabled = false;
+        replayMode = true;
+        updateReplayTimeDisplay();
+      }
+    } else if (replayMode && replayPlaying && replayData) {
+      const speed = Number(replaySpeedSelect.value) || 1;
+      simAccumulator += dt * speed;
+      const cmds = replayData.commands || [];
+      while (simAccumulator >= 0.05 && engine.tick < replayData.totalTicks && !engine.finished) {
+        while (replayCmdIdx < cmds.length && cmds[replayCmdIdx].tick === engine.tick) {
+          const c = cmds[replayCmdIdx];
+          engine.submitCommand(c.team, c.payload, false);
+          if (c.payload?.thought) {
+            addFeed(c.team, `[回放 ${Math.round(c.tick / TICK_RATE)}s] ${c.payload.thought}`);
+          }
+          replayCmdIdx++;
+        }
+        stepEngineWithScore();
+        simAccumulator -= 0.05;
+      }
+      replaySlider.value = String(engine.tick);
+      updateReplayTimeDisplay();
+      if (engine.tick >= replayData.totalTicks || engine.finished) {
+        replayPlaying = false;
+        btnReplayToggle.textContent = '▶ 播放回放';
+        updateScoreBar(true);
+      }
+    }
+
+    renderer.render(engine, viewMode);
+    renderManualUnitControls();
+    updateScoreBar(false);
+    matchSummaryLabel.textContent = `Tick ${engine.tick} | 藍開圖 ${Math.round(engine.getExploredRatio('blue') * 100)}%`;
+
+    rafId = requestAnimationFrame(frame);
+  };
+
+  rafId = requestAnimationFrame(frame);
+}
+
+// Event bindings
+document.querySelectorAll('.btn-tab').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.btn-tab').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    viewMode = btn.dataset.view;
+    renderer.render(engine, viewMode);
+  });
+});
+
+document.querySelectorAll('[data-preset]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const [b, r] = btn.dataset.preset.split('-');
+    blueBudgetInput.value = b;
+    redBudgetInput.value = r;
+    manualRosterCustomized = false;
+    initPreviewArena(true);
+  });
+});
+
+blueBudgetInput.addEventListener('input', () => {
+  if (!running && !replayMode) initPreviewArena(false);
+  else updateBudgetDisplay();
+});
+
+redBudgetInput.addEventListener('input', () => {
+  if (!running && !replayMode) initPreviewArena(false);
+  else updateBudgetDisplay();
+});
+
+blueControllerSelect.addEventListener('change', () => {
+  if (!running && !replayMode) {
+    manualUnitsList.dataset.mode = 'refresh';
+    renderManualUnitControls();
+  } else {
+    updateBudgetDisplay();
+  }
+});
+
+manualHqMode.addEventListener('change', syncHqRadarInputState);
+manualRadarGrid.addEventListener('input', syncHqRadarInputState);
+
+document.querySelectorAll('[data-add-unit]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (running || replayMode) return;
+    const type = btn.dataset.addUnit;
+    const slots = MAPS[mapSelect.value]?.slots?.blue || [];
+    const slotGrid = slots[manualPreMatch.units.length % Math.max(1, slots.length)]?.grid || 'H6';
+    manualPreMatch.units.push({
+      type,
+      target_grid: slotGrid,
+      stance: type === 'heavy' ? 'advance' : type === 'repair' ? 'evade' : 'skirmish',
+      focus: type === 'repair' ? 'heavy' : 'nearest',
+      retreat_hp: 25,
+    });
+    manualRosterCustomized = true;
+    buildPreviewWithCurrentPreMatch();
+  });
+});
+
+btnResetRoster.addEventListener('click', () => {
+  if (running || replayMode) return;
+  manualRosterCustomized = false;
+  initPreviewArena(true);
+});
+
+document.querySelectorAll('[data-weather]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    engine.spawnWeatherEvent(btn.dataset.weather);
+    renderer.render(engine, viewMode);
+  });
+});
+
+mapSelect.addEventListener('change', () => {
+  const def = MAPS[mapSelect.value];
+  blueBudgetInput.value = String(def.defaultBudgets.blue);
+  redBudgetInput.value = String(def.defaultBudgets.red);
+  manualRosterCustomized = false;
+  initPreviewArena(true);
+});
+
+btnStart.addEventListener('click', startMatch);
+
+btnPause.addEventListener('click', () => {
+  paused = !paused;
+  btnPause.textContent = paused ? '繼續' : '暫停';
+});
+
+btnReset.addEventListener('click', () => {
+  manualRosterCustomized = false;
+  initPreviewArena(true);
+});
+
+btnSendManual.addEventListener('click', () => {
+  const rows = manualUnitsList.querySelectorAll('.unit-row');
+  const units = [];
+  rows.forEach((row) => {
+    units.push({
+      id: row.dataset.uid,
+      target_grid: row.querySelector('.u-grid').value.trim().toUpperCase(),
+      stance: row.querySelector('.u-stance').value,
+      focus: row.querySelector('.u-focus').value,
+      retreat_hp: Number(row.querySelector('.u-retreat').value) || 25,
+    });
+  });
+
+  const res = engine.submitCommand('blue', {
+    thought: '手動指揮調參',
+    hq: {
+      mode: manualHqMode.value,
+      radar_grid: manualRadarGrid.value.trim().toUpperCase(),
+    },
+    units,
+  });
+
+  if (res.accepted) {
+    addFeed('blue', `[手動藍方] 指令生效！頻道鎖定 ${res.lockSeconds} 秒`);
+  } else {
+    addFeed('system', `指令被拒：${res.status} (剩餘 ${res.lockRemaining}s)`);
+  }
+  renderManualUnitControls();
+});
+
+btnReplayToggle.addEventListener('click', () => {
+  if (!replayData) return;
+  if (engine.tick >= replayData.totalTicks) {
+    seekArenaReplayWithScore(0);
+    updateScoreBar(true);
+  }
+  replayPlaying = !replayPlaying;
+  btnReplayToggle.textContent = replayPlaying ? '⏸ 暫停回放' : '▶ 播放回放';
+  startLoop();
+});
+
+replaySlider.addEventListener('input', () => {
+  if (!replayData) return;
+  replayPlaying = false;
+  btnReplayToggle.textContent = '▶ 播放回放';
+  seekArenaReplayWithScore(Number(replaySlider.value));
+  updateReplayTimeDisplay();
+  updateScoreBar(true);
+  renderer.render(engine, viewMode);
+});
+
+btnExportReplay.addEventListener('click', () => {
+  const data = replayData || engine.exportReplay();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `arena-v2-${data.mapId}-${data.seed}.replay.json`;
+  a.click();
+});
+
+inputImportReplay.addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const txt = await file.text();
+    const parsed = JSON.parse(txt);
+    enterReplayMode(parsed);
+    addFeed('system', `已載入回放檔 (${parsed.mapId}, ${parsed.totalTicks} ticks)`);
+    startLoop();
+  } catch (err) {
+    addFeed('system', `匯入回放失敗: ${err.message}`);
+  }
+});
+
+initPreviewArena(true);
+
+})();
+  </script>
+</body>
+</html>

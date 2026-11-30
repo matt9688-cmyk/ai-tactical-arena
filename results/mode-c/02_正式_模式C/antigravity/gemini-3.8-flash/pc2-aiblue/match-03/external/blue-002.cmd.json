@@ -1,0 +1,10 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有即將打擊；RL2(K7)敵方持有。2.敵軍R4/R5雙無人機擠在北橋H4隘口，R2狗在I2。B4工蜂(232血)健康後撤中。3.己方主營2340。4.主要目標：B4加速規避撤回B2主營醫療站；B1重裝與B3滿血狗前出G4扼守H4橋頭，集火轟擊擠在橋上的脆弱無人機；B2從I1回縮G4形成橋頭鐵壁。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "H4" },
+  "units": [
+    { "id": "B1", "target_grid": "G4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B2", "target_grid": "F3", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "G4", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B4", "target_grid": "B2", "stance": "evade", "focus": "support", "retreat_hp": 30 }
+  ]
+}

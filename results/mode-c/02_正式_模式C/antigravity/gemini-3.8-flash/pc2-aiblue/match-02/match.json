@@ -1,0 +1,266 @@
+{
+  "version": "V3.3.2_BOT-r1",
+  "mode": "C-lockstep",
+  "reportVersion": "bot-report-1",
+  "index": 2,
+  "map": "taiji",
+  "seed": 20261202,
+  "budgets": {
+    "blue": 100,
+    "red": 100
+  },
+  "intervalSec": 10,
+  "players": {
+    "blue": {
+      "spec": "external",
+      "kind": "external",
+      "name": "gemini-3.8-flash-antigravity"
+    },
+    "red": {
+      "spec": "pc2",
+      "kind": "pc",
+      "name": "PC2"
+    }
+  },
+  "aiTeams": [
+    "blue"
+  ],
+  "rules": {
+    "file": "BOT_RULES.md",
+    "sha": "3e72272dfb8c"
+  },
+  "strategy": {
+    "file": "BOT_STRATEGY_PROMPT.md",
+    "sha": "d7cea35ba983"
+  },
+  "winner": "red",
+  "winReason": "紅方摧毀藍方主營",
+  "ticks": 4410,
+  "seconds": 220.5,
+  "hqEnd": {
+    "blue": 0,
+    "red": 600
+  },
+  "rounds": 22,
+  "wallSec": 293.2,
+  "preMatch": {
+    "red": {
+      "hq": {
+        "mode": "focus_fire",
+        "radar_grid": "K7"
+      },
+      "units": [
+        {
+          "type": "heavy",
+          "target_grid": "J9",
+          "stance": "advance",
+          "focus": "heavy",
+          "retreat_hp": 20
+        },
+        {
+          "type": "dog",
+          "target_grid": "K7",
+          "stance": "advance",
+          "focus": "support",
+          "retreat_hp": 25
+        },
+        {
+          "type": "repair",
+          "target_grid": "J9",
+          "stance": "evade",
+          "focus": "heavy",
+          "retreat_hp": 35
+        },
+        {
+          "type": "drone",
+          "target_grid": "F4",
+          "stance": "skirmish",
+          "focus": "support",
+          "retreat_hp": 20
+        },
+        {
+          "type": "drone",
+          "target_grid": "F4",
+          "stance": "skirmish",
+          "focus": "support",
+          "retreat_hp": 20
+        }
+      ],
+      "thought": "PC 指揮官 Lv.2 戰前部陣完成（預算 100 點）"
+    },
+    "blue": {
+      "thought": "第2場太極雙環開局：延續第1場全勝配置(1重裝35+2機器狗40+1工蜂15=90點)。雙狗全速搶佔陰眼中繼點F4(P3)，重裝跟進固守F4要衝，工蜂置於掩護位E4提供持久修復，主營雷達掃描陽眼中繼點K7監視敵軍動向。",
+      "hq": {
+        "mode": "radar_pulse",
+        "radar_grid": "K7"
+      },
+      "units": [
+        {
+          "type": "heavy",
+          "target_grid": "P3",
+          "stance": "hold",
+          "focus": "low_hp",
+          "retreat_hp": 30
+        },
+        {
+          "type": "dog",
+          "target_grid": "P3",
+          "stance": "advance",
+          "focus": "support",
+          "retreat_hp": 25
+        },
+        {
+          "type": "dog",
+          "target_grid": "P3",
+          "stance": "advance",
+          "focus": "low_hp",
+          "retreat_hp": 25
+        },
+        {
+          "type": "repair",
+          "target_grid": "E4",
+          "stance": "evade",
+          "focus": "support",
+          "retreat_hp": 35
+        }
+      ]
+    }
+  },
+  "damage": {
+    "reproduced": true,
+    "recomputed": {
+      "winner": "red",
+      "winReason": "紅方摧毀藍方主營",
+      "ticks": 4410
+    },
+    "recorded": {
+      "winner": "red",
+      "winReason": "紅方摧毀藍方主營",
+      "ticks": 4410
+    },
+    "teams": {
+      "blue": {
+        "startHp": 2400,
+        "endHp": 0,
+        "netLoss": 2400,
+        "relayStrikes": 40,
+        "relayDamage": 2400,
+        "relayShareOfDamage": 1,
+        "otherDamageApprox": 0,
+        "healedApprox": 0,
+        "relayHoldSec": 176.9,
+        "unitsLost": 1
+      },
+      "red": {
+        "startHp": 2400,
+        "endHp": 600,
+        "netLoss": 1800,
+        "relayStrikes": 30,
+        "relayDamage": 1800,
+        "relayShareOfDamage": 1,
+        "otherDamageApprox": 0,
+        "healedApprox": 0,
+        "relayHoldSec": 235.9,
+        "unitsLost": 3
+      }
+    },
+    "relays": [
+      {
+        "id": "RL1",
+        "grid": "F4",
+        "name": "陰眼中繼點",
+        "flips": 3,
+        "firstCapture": {
+          "team": "blue",
+          "sec": 13.9
+        },
+        "finalOwner": "blue"
+      },
+      {
+        "id": "RL2",
+        "grid": "K7",
+        "name": "陽眼中繼點",
+        "flips": 1,
+        "firstCapture": {
+          "team": "red",
+          "sec": 14.3
+        },
+        "finalOwner": "red"
+      }
+    ],
+    "timeline": [
+      {
+        "sec": 0,
+        "blue": 2400,
+        "red": 2400
+      },
+      {
+        "sec": 30,
+        "blue": 2220,
+        "red": 2220
+      },
+      {
+        "sec": 60,
+        "blue": 1920,
+        "red": 1920
+      },
+      {
+        "sec": 90,
+        "blue": 1620,
+        "red": 1620
+      },
+      {
+        "sec": 120,
+        "blue": 1320,
+        "red": 1320
+      },
+      {
+        "sec": 150,
+        "blue": 1020,
+        "red": 1020
+      },
+      {
+        "sec": 180,
+        "blue": 660,
+        "red": 720
+      },
+      {
+        "sec": 210,
+        "blue": 120,
+        "red": 660
+      },
+      {
+        "sec": 221,
+        "blue": 0,
+        "red": 600
+      }
+    ]
+  },
+  "agentStats": {
+    "blue": {
+      "kind": "external",
+      "agent": "gemini-3.8-flash-antigravity",
+      "thinkingLevel": null,
+      "decisions": 22,
+      "valid": 22,
+      "invalid": 0,
+      "errors": 0,
+      "accepted": 22,
+      "deferred": 0,
+      "superseded": 0,
+      "truncated": 0,
+      "prematchFallback": false,
+      "avgLatencyMs": 12617,
+      "maxLatencyMs": 20077,
+      "promptTokens": 0,
+      "cachedTokens": 0,
+      "completionTokens": 0,
+      "thoughtTokens": 0,
+      "costUsd": null
+    },
+    "red": {
+      "kind": "pc",
+      "agent": "PC2"
+    }
+  }
+}

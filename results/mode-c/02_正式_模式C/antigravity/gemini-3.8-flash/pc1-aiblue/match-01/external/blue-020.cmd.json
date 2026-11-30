@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有爭奪中。2. 敵 R1 重裝血量已跌破半血至 506HP，敵方毫無增援。我方持續集火中。3. 己方主營 915。4. 本回合目標：保持陣型，全員持續輸出 R1 重裝，維持無陣亡領先優勢。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F5" },
+  "units": [
+    { "id": "B1", "target_grid": "F5", "stance": "advance", "focus": "heavy", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "heavy", "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "B2", "stance": "evade", "focus": "heavy", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "D4", "stance": "skirmish", "focus": "heavy", "retreat_hp": 25 }
+  ]
+}

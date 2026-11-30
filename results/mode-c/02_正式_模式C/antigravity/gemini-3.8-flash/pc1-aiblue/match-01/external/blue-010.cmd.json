@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有爭奪中，RL2(K7)紅方持有。2. 敵 R2 狗血量僅剩 88HP，即將倒下！後續低血量目標為 R4/R5 無人機。我方全員存活，B1 滿血 407HP，B2 613HP。3. 己方主營 1507。4. 本回合目標：消滅 R2 狗解除 F4 爭奪，並順勢轉火擊落敵方 R4 無人機；B3 進入 F4 治療 B2 重裝。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "G4" },
+  "units": [
+    { "id": "B1", "target_grid": "G5", "stance": "advance", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

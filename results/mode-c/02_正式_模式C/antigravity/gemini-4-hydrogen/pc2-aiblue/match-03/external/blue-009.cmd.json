@@ -1,0 +1,11 @@
+{
+  "thought": "1. 雙中繼點F4/K7皆為藍方持有 2. B5(97%)與B3(100%)已回滿，B4(31%)撤退回主營；B2(30%)安全守住K7 3. 主營1800(+0) 4. 目標：B5與B3回援F4協助B1，B4回B2在repair_aura下回血，B2續守K7",
+  "hq": { "mode": "repair_aura", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "B2", "stance": "evade",    "focus": "support", "retreat_hp": 45 },
+    { "id": "B5", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

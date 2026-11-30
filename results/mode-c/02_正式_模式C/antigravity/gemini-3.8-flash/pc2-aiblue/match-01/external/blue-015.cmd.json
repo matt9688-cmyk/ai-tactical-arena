@@ -1,0 +1,9 @@
+{
+  "thought": "1.雙中繼點持續牢牢掌控，RL1與RL2雙軌道砲轟敵主營狂削180血，敵主營僅剩900血。2.敵軍R1與R2在N8/N9不敢出主營。3.己方主營1130完全零承傷，優勢擴大至230血。4.主要目標：全軍在K7完美結陣hold固守中繼點，持續享受雙軌道重砲轟炸敵家，穩紮穩打邁向勝利。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "O9" },
+  "units": [
+    { "id": "B1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 15 },
+    { "id": "B3", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 15 }
+  ]
+}

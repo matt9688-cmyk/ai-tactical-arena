@@ -1,0 +1,11 @@
+{
+  "thought": "1. 雙中繼點F4/K7皆為紅方持有 2. 敵B5(71)@M9與B2狗(242)@M8進入我方主營射程！暴雨在K5-O8，R5(94%)@M7、R3(48%)@N9 3. 主營1752(+12) 4. 目標：主營切focus_fire配合R5秒殺B5(71)與B2，R2固守F4、R1/R4穩守K7、R3在O9回血",
+  "hq": { "mode": "focus_fire", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "O9", "stance": "evade",    "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "M8", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

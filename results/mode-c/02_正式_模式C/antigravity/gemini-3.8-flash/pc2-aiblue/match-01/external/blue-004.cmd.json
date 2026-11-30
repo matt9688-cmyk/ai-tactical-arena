@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持有且已解除爭奪，RL2(K7)敵方持有。2.敵方R3與R4已遭擊殺！敵軍僅剩R1(@H4)、R2(@E3)、R5無人機(@E3 206血)。己方B1滿血，B2與B3半血。3.己方主營2100。4.主要目標：B2自G3拉回F4避免遭敵重裝白打，與B1、B3在F4/E4夾擊殲滅突前的R5殘血無人機與R2狗；主營持續focus_fire支援。",
+  "hq": { "mode": "focus_fire", "radar_grid": "E3" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B3", "target_grid": "E4", "stance": "advance", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

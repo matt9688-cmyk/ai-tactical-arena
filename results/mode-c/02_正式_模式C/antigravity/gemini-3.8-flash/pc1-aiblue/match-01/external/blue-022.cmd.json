@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有爭奪中。遊戲剩餘最後 20 秒。2. 敵 R1 重裝 308HP，我方5隻單位全部存活。3. 己方主營 826。4. 本回合目標：進入終局收官階段，B1 狗(161HP)微撤至 E4 規避重裝反擊確保零陣亡；B2 重裝與 B5 無人機持續輸出敵重裝，全軍保全總造價優勢奠定勝局。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F5" },
+  "units": [
+    { "id": "B1", "target_grid": "E4", "stance": "evade", "focus": "heavy", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "heavy", "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "B2", "stance": "evade", "focus": "heavy", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "D4", "stance": "skirmish", "focus": "heavy", "retreat_hp": 25 }
+  ]
+}

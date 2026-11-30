@@ -1,0 +1,44 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有各受打擊；2.敵全軍在H5/I4/J5，B5殘血後撤，B2在H4接戰；3.主營-60來自RL2打擊；4.目標：B1重裝前推H4北橋扼守並擊殺殘血，B3跟進G4維修，B4守F4修復撤退之B5，B5全力規避回血",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "K7"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "H4",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "H4",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B3",
+      "target_grid": "G4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B5",
+      "target_grid": "F4",
+      "stance": "evade",
+      "focus": "low_hp",
+      "retreat_hp": 30
+    }
+  ]
+}

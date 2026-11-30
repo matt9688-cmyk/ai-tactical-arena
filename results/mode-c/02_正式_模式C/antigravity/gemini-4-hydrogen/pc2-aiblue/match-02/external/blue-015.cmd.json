@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持、RL2(K7)紅持，雙方主營血量接近(藍1020 vs 紅<=1200) 2. R2狗已陣亡！R4無人機僅剩26血@D5；靜電風暴剩6秒 3. 主營1020(-120) 4. 目標：穩守F4收掉26血R4無人機並讓雙工蜂拉回B2/B3血量，再伺機推進或搶K7",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "D4", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

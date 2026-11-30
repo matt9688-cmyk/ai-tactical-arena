@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有爭奪中。本局最後10秒。2. 敵僅存孤立殘血重裝(400HP)與工蜂。我方5隻單位全部存活(工蜂與雙無人機皆滿血)。3. 己方主營 970。4. 本回合目標：最終陣地防守，全員穩固點位，確保以主營血量與全存活總造價雙重優勢拿下第二場勝利。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F5" },
+  "units": [
+    { "id": "B1", "target_grid": "D4", "stance": "evade", "focus": "heavy", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "heavy", "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "D4", "stance": "skirmish", "focus": "heavy", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "D4", "stance": "skirmish", "focus": "heavy", "retreat_hp": 20 }
+  ]
+}

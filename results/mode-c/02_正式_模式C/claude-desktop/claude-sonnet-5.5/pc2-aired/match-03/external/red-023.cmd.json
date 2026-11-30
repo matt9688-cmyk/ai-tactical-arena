@@ -1,0 +1,1 @@
+{"thought":"230秒｜主營1020對敵≤600，剩10秒，維持現況到終局。R2守K7，R1(89血)繼續撤退保命。","hq":{"mode":"focus_fire","radar_grid":"F4"},"units":[{"id":"R1","target_grid":"O10","stance":"evade","focus":"support","retreat_hp":45},{"id":"R2","target_grid":"K7","stance":"hold","focus":"heavy","retreat_hp":15}]}

@@ -1,0 +1,11 @@
+{
+  "thought": "1.R2狗切入G4/F4開始搶佔RL1(1.4s)，RL2穩定持有，敵主營已降至1500。2.敵雙無人機殘血潰逃至敵家C2/D2，B1重裝在L6，B2在I5。3.己方主營2160。4.R2狗全力佔領F4陰眼實現雙中繼點壓制，R4無人機脫離敵主營射程撤至H4，R1重裝在K7/L6擊破B1，R3工蜂回防O9回血，R5在K7維修支援。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "L6", "stance": "advance", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "O9", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "H4", "stance": "skirmish", "focus": "nearest", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "K7", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

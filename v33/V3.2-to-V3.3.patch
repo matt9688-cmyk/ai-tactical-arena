@@ -1,0 +1,2634 @@
+diff --git a/v33/.gitignore b/v33/.gitignore
+new file mode 100644
+index 0000000..accaa3e
+--- /dev/null
++++ b/v33/.gitignore
+@@ -0,0 +1,2 @@
++node_modules/
++replays/
+diff --git a/v33/AI_COMMANDER_RULES.md b/v33/AI_COMMANDER_RULES.md
+new file mode 100644
+index 0000000..47c7697
+--- /dev/null
++++ b/v33/AI_COMMANDER_RULES.md
+@@ -0,0 +1,171 @@
++# AI 視覺戰術沙盤競技場 — AI 指揮官作戰規範與遊戲規則（V3.3）
++
++> 本文件專為參戰 AI（VLM / Agent）與評測者設計，完整定義「純視覺看圖判讀 + 參數調整指令」的競賽憲章、戰場機制、數值與輸出格式。
++
++---
++
++## 一、核心競賽憲章（只能透過圖片判讀來調整參數）
++
++1. **純視覺情報原則**：
++   - AI 指揮官**只能依據收到的戰場畫面截圖（圖片）**以及**己方單位基本回執**判斷敵軍動向、迷霧邊界、天候公告、斷橋與中繼點狀態。
++   - **禁止作弊存取**：禁止讀取未揭露的敵方座標、禁止讀取敵方目標格/姿態/集火設定、禁止依賴局中評分進行刷分（V3.2 在競技對戰期間不對參賽雙方下發評分）。
++2. **純參數指揮原則**：
++   - 你**不進行單幀微操**，而是下達戰術參數配置：**主營模式**、**雷達掃描網格**，以及最多 **6 隻機動單位** 的「目標格（`target_grid`）、作戰姿態（`stance`）、集火優先（`focus`）、撤退血線%（`retreat_hp`）」。
++3. **V3.3 純視覺連線模式（本規則書的標準對戰方式）**：
++   - 伺服器在「純視覺房間」（`visionOnly: true`）為你渲染 **816×480 己方迷霧視角 JPEG**（與瀏覽器版畫面相同；迷霧中的敵方主營血量只顯示 25% 區間）。
++   - 你每次收到的資料只有：**戰場圖片** ＋ **己方單位回執**（己方各單位編號、兵種、血量、所在格、目前參數、主營血量與模式、開圖百分比）＋ 時間與鎖定狀態。
++   - 伺服器**不會**傳送任何敵方座標、地圖狀態 JSON、戰報事件或評分；敵情只能從圖片判讀。
++   - 開局時會收到一張戰前地形圖與己方坑位代號 `P1`–`P6` 對應的格子。
++
++---
++
++## 二、戰場基本規格、迷霧與指令鎖定
++
++| 項目 | 規格 |
++|---|---|
++| 戰場網格 | **16 × 10**（欄 `A`–`P`、列 `1`–`10`，座標為 `A1` 至 `P10`） |
++| 模擬頻率 / 時長 | **20 Hz**（每 tick 0.05 秒）；單局最長 **240 秒**（`4800` ticks） |
++| 戰爭迷霧 | **單層永久揭露**（網格 4× 細分共 `64×40` 格），探開後不會自動重長；僅「濃霧再起」事件會將目標區域重新蓋上迷霧 |
++| 平時指令鎖定 | **3 秒**（無敵我接觸時送出指令後，需等待 3 秒才能再次調整） |
++| 交戰指令鎖定 | **10 秒**（己方處於交戰狀態時送出指令，將鎖定 10 秒，必須提前預判路線與撤退點！） |
++| 預先看圖時機 | 鎖定解除前 **2 秒** 會觸發截圖決策，讓你在鎖定結束當下立即送出新指令 |
++| 鎖定期拒收 | 仍在鎖定期間（`lockRemaining > 0`）送出的指令會被引擎拒絕（`status: "locked"`） |
++
++---
++
++## 三、單位造價、數值與定位（預算配兵上限 6 隻）
++
++開局需在指定點數預算內（常見 `100`、`120` 或 `70` 點）挑選 **1 至 6 隻**機動單位；預算外與超過 6 隻的部分會被伺服器裁掉。
++
++| 類型 (`type`) | 中文名稱 | 造價 | 最大血量 | 護甲 | 移速 | 視野 | 射程 | DPS | 運動域 | 關鍵特性與專長 |
++|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
++| `hq` | 主營指揮所 | 0 | 2400 | 20% | 0 | 3.2 | 2.6 | 14 | 建築 | 不可移動；防禦砲台在 `focus_fire` 下傷害 +35%（半秒一發）；被毀即敗 |
++| `heavy` | 重裝兵 | **35** | 960 | 45% | 0.48 | 2.7 | **2.8** | 14 | 地面 | 履帶重甲遠程、**唯一能拆橋（對橋 DPS 24）**；極怕「區域性暴雨」減速與「靜電風暴」破甲 |
++| `dog` | 機器狗 | **20** | 480 | 15% | 0.90 | 2.6 | 1.5 | 11.5 | 地面 | 四足高機動近戰、適合搶佔中繼點與切入擊殺工蜂/無人機 |
++| `repair` | 維修工蜂 | **15** | 300 | 5% | 0.85 | 2.5 | 1.8 | 0 | 懸浮 | 不攻擊敵軍，專職治療友軍與主營（**22 HP/s**）；**唯一能花 8 秒修復斷橋**；可佔領中繼點 |
++| `drone` | 無人機 | **15** | 260 | 0% | **1.25** | **3.6** | 1.9 | 6 | 空中 | 可**飛越山脈與河川**、全軍視野最大、開圖偵察主力；**無法佔領中繼點** |
++
++---
++
++## 四、戰場圖片視覺判讀指南（看圖必須辨識的要素）
++
++當你只收到一張戰場圖片時，請依序檢查以下畫面區域：
++
++1. **頂部天候公告欄**：
++   - 有天候發生時頂部橫條會轉為**琥珀/橘警示色**，明確顯示天候名稱、區域與剩餘秒數（例如 `區域性暴雨`、`靜電風暴`、`全圖沙塵暴`、`濃霧再起`），且地圖上會出現對應色塊或粒子範圍。
++2. **主戰場網格（`A1`–`P10`）**：
++   - **迷霧邊界**：深色半透明未探索區代表未知迷霧（敵軍在此不會繪製；若看見我方射線/雷達圈邊緣，代表視野極限）。
++   - **陣營辨識**：**藍色**為藍方、**粉紅／紅色**為紅方；單位頭頂或身邊顯示 HP 血條。
++   - **單位外型特徵**：
++     - 八角要塞 = 主營 `hq`
++     - 履帶雙砲 = 重裝兵 `heavy`（若出現**紫色發光外框**，表示中了靜電風暴護甲歸零！）
++     - 四足機甲 = 機器狗 `dog`
++     - 四軸旋翼 = 無人機 `drone`
++     - 懸浮醫療十字 = 維修工蜂 `repair`
++   - **河川與橋樑**：深藍河道上有**藍色水流箭頭**代表順流方向；橋樑位置會顯示完好或**紅色斷裂**狀態。
++   - **中繼點圓環**：佔領中會出現進度圓弧與陣營色光環，已佔領則發亮並定期對敵方主營發射軌道光束。
++3. **右側戰術 HUD**：
++   - 顯示目前鎖定狀態（綠底 `READY` 或紅底 `LOCKED Xs`）、己方開圖百分比、主營目前模式與雷達格、以及所有己方單位（`B1..B6` 或 `R1..R6`）目前所在格、目標格與血量。
++
++---
++
++## 五、地形、天候、橋樑與中繼點規則
++
++### 1. 地形效果
++| 地形 | 效果說明 |
++|---|---|
++| 平地 (`plain`) | 無加減成 |
++| 高地 (`high`) | 受傷 **-15%**（`0.85x`）、射程 **+20%**、視野 **+25%**、移速 `-20%` |
++| 砲台坑位 (`turret`) | 受傷 **-25%**（`0.75x`）、射程 **+15%**、視野 **+10%**（地圖預設戰術點 `P1`/`P2` 多位於此） |
++| 廢墟掩體 (`cover`) | 受傷 **-30%**（`0.70x`）、移速 `-15%` |
++| 河川 (`river`) | 順流移速 **+25%**、逆流移速 **-45%**；空中無人機不受河道減速影響 |
++| 山脈絕壁 (`mountain`) | 地面/懸浮單位**不可通行**；僅空中無人機 (`drone`) 可直接飛越 |
++
++### 2. 動態天候事件（4 種）
++| 天候類型 | 持續時間 | 戰場影響 |
++|---|---|---|
++| **區域性暴雨** (`rain`) | 30 秒 | 區內重裝兵移速 `-40%`、遠程傷害 `-30%`、腐蝕持續扣血 `4/s`；河川順流移速再 `+35%` |
++| **靜電風暴** (`static`) | 25 秒 | 區內**所有單位護甲減傷歸零**（重裝瞬間變脆，視覺發紫框）、無人機移速 `-20%` |
++| **全圖沙塵暴** (`sandstorm`) | 25 秒 | 全圖視野 `-50%`、遠程射程 `-20%`（極利於機器狗近戰突襲） |
++| **濃霧再起** (`refog`) | 6 秒 | 目標區域重新覆蓋迷霧，須重新偵察開圖 |
++
++### 3. 橋樑與中繼點機制
++- **橋樑（HP 240）**：僅 `heavy` 且 `focus: "bridge"` 可主動拆橋（`24 DPS`）；斷橋後地面單位無法通過該格；僅 `repair` 工蜂接近可花 **8 秒**修復。
++- **中繼點（半徑 1.25 格）**：由 `heavy` / `dog` / `repair`（`drone` 無效）佔領，無敵方干擾時持續 **10 秒**完成佔領；持有方每隔 **6 秒**自動對敵方主營發動軌道打擊（每次 **60 傷害**）。
++
++---
++
++## 六、標準地圖與預設戰術點位（`P1`–`P6`）
++
++### 1. 要塞破襲（`fortress`，常見預算 藍 100 vs 紅 120）
++- **主營**：藍方 `H10`｜紅方 `H1`（紅方據守北方高地）
++- **橋樑**：西橋 `D5`、東橋 `M5`（橫跨第 5 列河道）
++- **中繼點**：中央戰略中繼點 `H6`
++- **藍方坑位**：`P1=D9`（西砲台）、`P2=M9`（東砲台）、`P3=H6`（中繼點）、`P4=D5`（西橋頭）、`P5=M5`（東橋頭）、`P6=E7`（西掩體）
++- **紅方坑位**：`P1=E2`（西高地砲台）、`P2=L2`（東高地砲台）、`P3=F4`（西哨站）、`P4=K4`（東哨站）、`P5=D5`（西橋）、`P6=M5`（東橋）
++
++### 2. 太極雙環（`taiji`，常見預算 100 vs 100，180° 完全點對稱）
++- **主營**：藍方 `B2`｜紅方 `O9`
++- **橋樑**：北太極橋 `H4`、南太極橋 `I7`
++- **中繼點**：陰眼中繼點 `F4`、陽眼中繼點 `K7`
++- **藍方坑位**：`P1=G2`（北砲台）、`P2=E7`（南砲台）、`P3=F4`（陰眼中繼點）、`P4=H4`（北橋）、`P5=D4`（內環高地）、`P6=E4`（前線掩體）
++- **紅方坑位**：`P1=J9`（南砲台）、`P2=L4`（北砲台）、`P3=K7`（陽眼中繼點）、`P4=I7`（南橋）、`P5=M7`（內環高地）、`P6=L7`（前線掩體）
++
++---
++
++## 七、勝負與主營維護規則
++
++1. **直接勝利**：摧毀敵方主營（HP 歸零），或對手投降／斷線逾時判負。
++2. **時間到（240 秒）依序比對判定**：
++   ① 主營剩餘血量（相同或差 <0.001 則比下一項） → ② 場上存活機動單位總造價 → ③ 地圖探索率 → ④ 完全相等則平手。
++3. **主營被動與主動治療**：
++   - 主營周邊 `2.6` 格內友軍會獲得被動緩修（`8 HP/s`，**上限 50% 血量**）；若主營切至 `repair_aura`，則可治療至 **100% 血量**（`18 HP/s`）。
++4. **撤退與歸隊**：
++   - 當單位血量低於等於 `retreat_hp %`（設定範圍 `0`–`70`），會自動進入撤退狀態往主營回撤；直到血量恢復至 `min(50%, max(retreat_hp% + 15%, 45%))` 後才會重新參戰。
++
++---
++
++## 八、AI 輸出指令 JSON 規範
++
++**所有回應必須只輸出純 JSON**（不含多餘解釋文字）。
++
++### 1. 合法枚舉值
++- `hq.mode`：
++  - `"focus_fire"`：主營防禦砲台傷害 `+35%`
++  - `"radar_pulse"`：持續掃描指定 `hq.radar_grid` 半徑 `2.8` 格迷霧
++  - `"repair_aura"`：主營周圍 `2.6` 格內友軍持續治療至滿血
++- `stance`（作戰姿態）：
++  - `"advance"`（強攻推進）、`"skirmish"`（游擊拉打）、`"hold"`（固守點位）、`"evade"`（規避閃躲）
++- `focus`（集火目標優先）：
++  - `"nearest"`（最近）、`"low_hp"`（殘血優先）、`"heavy"`（重裝優先）、`"support"`（工蜂/無人機輔助優先）、`"bridge"`（僅重裝可攻擊橋樑）、`"hq"`（強拆敵方主營）
++- `target_grid`：`A1`–`P10` 或己方坑位 `P1`–`P6`
++
++### 2. 開局配兵格式（Pre-Match）
++```json
++{
++  "thought": "雙無人機開圖防偷家，重裝佔砲台，機器狗搶中繼點",
++  "hq": { "mode": "radar_pulse", "radar_grid": "H6" },
++  "units": [
++    { "type": "heavy",  "target_grid": "P1", "stance": "hold",     "focus": "heavy",   "retreat_hp": 25 },
++    { "type": "dog",    "target_grid": "P3", "stance": "advance",  "focus": "support", "retreat_hp": 25 },
++    { "type": "dog",    "target_grid": "P3", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 20 },
++    { "type": "repair", "target_grid": "P1", "stance": "evade",    "focus": "support", "retreat_hp": 35 },
++    { "type": "drone",  "target_grid": "H4", "stance": "skirmish", "focus": "nearest", "retreat_hp": 20 }
++  ]
++}
++```
++> 總造價須 `<= budget`（上例 `35+20+20+15+15 = 105`，若預算 100 則需調整配兵），且最多 6 隻。
++
++### 3. 局中調參格式（In-Match）
++單位編號為 `B1`–`B6`（藍方）或 `R1`–`R6`（紅方），依開局配置順序編號：
++```json
++{
++  "thought": "見頂部公告靜電風暴涵蓋中路且敵狗殘血，轉火殘血並拉開重裝",
++  "hq": { "mode": "focus_fire", "radar_grid": "H6" },
++  "units": [
++    { "id": "B1", "target_grid": "D7", "stance": "hold",     "focus": "low_hp", "retreat_hp": 35 },
++    { "id": "B2", "target_grid": "H6", "stance": "advance",  "focus": "low_hp", "retreat_hp": 20 },
++    { "id": "B3", "target_grid": "D5", "stance": "skirmish", "focus": "heavy",  "retreat_hp": 25 }
++  ]
++}
++```
+diff --git a/v33/CHANGELOG-V3.3.md b/v33/CHANGELOG-V3.3.md
+new file mode 100644
+index 0000000..2c017f8
+--- /dev/null
++++ b/v33/CHANGELOG-V3.3.md
+@@ -0,0 +1,193 @@
++# AI 視覺戰術沙盤競技場 — V3.3 修改紀錄
++
++| 項目 | 內容 |
++|---|---|
++| 版本 | V3.3（基底：V3.2，Drive `V3.2/` 2026-11-30 版） |
++| 日期 | 2026-11-30（台北時間） |
++| 修改者 | Claude（Opus 5.5），依 Matt 指示 |
++| 目標 | 第一部分：讓 AI **只看圖**、只下參數指令，自動連打 PC Bot 3–5 場並逐場留紀錄；可在 GitHub Actions 執行 |
++| 為第二部分預留 | 連戰腳本已支援紅方也換成 AI（AI 對 AI）；**第二部分尚未實際測試**，等第一部分驗證通過再進行 |
++| 引擎確定性 | **未改動** `v3/src/*`、`v3/public/renderer-v2.js`、`engineV31.js` |
++| 完整差異 | `V3.2-to-V3.3.patch`（`git diff --no-index v32 v33`，不含 node_modules） |
++
++---
++
++## 1. 為什麼需要 V3.3
++
++V3.2 的外部 AI 只收到 JSON（`state` + `snapshot`），不符合規則書「只能依圖片判讀」的憲章：JSON 雖然有迷霧過濾，座標和血量卻比圖片精確，AI 等於多拿了情報。V3.3 改由伺服器畫圖，並在伺服器端擋掉所有 JSON 敵情。
++
++---
++
++## 2. 修改清單
++
++### V33-01 無頭戰場渲染器（新增 `vision/headlessRenderer.mjs`）
++
++| 項目 | 內容 |
++|---|---|
++| 做法 | 直接載入 `v3/public/renderer-v2.js` 原始碼（**不複製、不修改**），只在記憶體中把 `/src/constants.js` 改指向本機路徑，再用 `@napi-rs/canvas` 提供 Canvas |
++| 輸出 | 816×480 JPEG，與瀏覽器版 `captureTeamFrame()` 相同畫面；每張約 19 毫秒 |
++| 反作弊補強 | renderer-v2 的頂部血條會畫出敵方主營的精確血量，與 V3.1 #5（迷霧中只給 25% 區間）不一致。新增 `buildTeamViewEngine()`：繪圖前用代理物件把迷霧中的敵方主營血量量化，**不改動真實引擎** |
++| 相依套件 | 專案第一個 npm 套件 `@napi-rs/canvas`（有預先編譯版本，Windows／Linux 都不需要自行編譯）。**只有純視覺房間會載入**，一般房間照舊零依賴 |
++| 字型 | Windows 內建中文字型即可；Linux／GitHub Actions 需要 `fonts-noto-cjk`（流程檔已自動安裝） |
++
++### V33-02 純視覺房間（`roomManager.js`、`server.mjs`）
++
++| 項目 | 內容 |
++|---|---|
++| 開關 | 建房參數 `visionOnly: true`（`POST /api/rooms`、WS `create_room`、大廳 `update_config` 都支援） |
++| `frame` 內容 | 只有 `type, vision, tick, seconds, lock_remaining, in_combat, image_mime, image_b64, own`；`own` 是 `getTeamSnapshot(己方)`（己方單位編號、兵種、血量、所在格、目前參數、主營模式、開圖％） |
++| 擋掉的資料 | 對純視覺 AI 席位一律不送 `state` 訊息（`_broadcastState`、`_sendStateToConn` 兩處都擋），`frame` 不含 `state`、`snapshot` |
++| 開局 | `pre_match_request` 附上己方視角的戰前地形圖，以及坑位代號對照（`P1=D9`…，屬規則書第六節的公開資訊）；不再送 V3.1 的 `slots` 物件 |
++| 渲染器載入 | 建立純視覺房間時預先載入；尚未載入完成就按開局會回 `VISION_RENDERER_LOADING`（連戰腳本會自動重試）；缺少套件回 `VISION_RENDERER_UNAVAILABLE` |
++| 健康檢查 | `/api/health` 新增 `visionRenderer: ready / not_loaded / unavailable` |
++| 一般房間 | 行為與 V3.2 完全相同（V31、V32 全部測試照舊通過） |
++
++### V33-03 看圖 AI 程式（新增 `agents/vision_agent.mjs`）
++
++| 項目 | 內容 |
++|---|---|
++| 供應商 | `gemini`、`openai`（含任何 OpenAI 相容端點）、`anthropic`、`ollama`、`mock`（不連網的流程測試） |
++| 輸入給模型 | 系統提示 = `AI_COMMANDER_RULES.md` 全文；使用者訊息 = 戰場圖片 + 己方單位回執 + 時間／鎖定狀態。**程式手上沒有任何敵情 JSON 可以餵給模型** |
++| 輸出驗證 | 只接受合法參數：兵種、姿態、集火、主營模式採白名單；格子必須是 `A1–P10` 或 `P1–P6`；撤退血線限 0–70；開局超過預算或超過 6 隻的部分從尾端裁掉；局中指令只接受己方存活單位的編號，多餘欄位一律丟棄 |
++| 自我檢查 | 收到任何 `state`、含 `state` 的 frame、或非純視覺格式的開局請求，立即記錄 `violation` 並以代碼 3 退出（防止在錯誤設定的房間裡偷看） |
++| 送出時機 | 收到「解鎖前 2 秒」的預截圖就開始思考；想好後**等伺服器回報已解鎖的畫面才送出**，以遊戲時間為準、不靠本機時鐘。開發中第一版用本機時鐘等待，加速測試時有 2 次被鎖定拒收，改版後為 0 |
++| 紀錄 | 每次決策一行 JSONL：遊戲時間、看到的圖檔名、送給模型的文字、模型原始回應（前 2000 字）、驗證後的指令、延遲、token、伺服器回執（accepted / locked）、圖片到送出經過的秒數；當下的圖片另存 JPEG |
++| 開局失敗 | 模型錯誤或格式不合法時，用保守預設（1 隻機器狗守 P1），並在紀錄標示「開局用預設」 |
++
++### V33-04 自動連戰腳本（`tools/run_series.mjs` 改寫）
++
++| 項目 | 內容 |
++|---|---|
++| 預設 | 純視覺房間、藍方 `vision_agent.mjs`、紅方 PC2、正常速度（tick 50ms） |
++| 參數 | `--matches --map --blue --red --blue-env --red-env --tick --json --out` |
++| 第二部分預留 | `--red` 給 Agent 指令即為 AI 對 AI；`--blue-env` / `--red-env` 讓兩方用不同模型與金鑰 |
++| 每場紀錄 | `match-XX/match.md`（基本資料、評分細項、AI 統計、**「看到的圖 → 下的參數」逐筆對照表**，圖片可點開）、`match.json`、`agent-<方>.jsonl`、`frames-<方>/*.jpg`、Agent 主控台輸出 |
++| 總表 | `series-summary.md`：每場勝負、評分、決策次數、平均延遲、違規次數 |
++| 結束代碼 | 任一場失敗回傳 1，方便 CI 判斷 |
++
++### V33-05 GitHub Actions 流程（新增 `ci/ai-vs-bot.yml`）
++
++| 項目 | 內容 |
++|---|---|
++| 觸發 | 手動（`workflow_dispatch`）：場數 1–5、地圖、PC 等級、供應商、模型 ID、是否提交紀錄 |
++| 步驟 | checkout → Node 22 → 安裝中文字型 → `npm ci` → 參數檢查 → **先跑完整測試** → 連戰 → 寫入 Job Summary → 上傳紀錄（保留 30 天）→（選）提交回 repo |
++| 安全 | 金鑰放在 `secrets.AI_API_KEY`；所有輸入值先轉成環境變數再使用，避免指令注入；場數只接受 1–5 |
++| 時間 | 正常速度每場最長 240 秒，加上模型延遲；5 場約 25 分鐘，流程上限 60 分鐘 |
++
++### V33-06 規則書與版本
++
++| 項目 | 內容 |
++|---|---|
++| `AI_COMMANDER_RULES.md` | 取自 Drive `V3.2/`（Gemini 4 Neon 撰寫，sha256 前 12 碼 `b829a6f68e8b`），只把第一章第 3 點「V3.2 兩種連線模式」改寫為「V3.3 純視覺連線模式」，其餘內容不變 |
++| 版本 | 版本字串改 `3.3`；網址 `/v33/`；`/v31/*`、`/v32/*` 都以 301 轉址到 `/v33/*` |
++| 改名 | `start-v33.bat`、`examples/ws_agent_v33.mjs`（JSON 模式範例 Bot，保留供比較）、`tests/v33.test.mjs` |
++
++---
++
++## 3. 測試結果
++
++```powershell
++node --test v33/tests/v33.test.mjs
++```
++
++| 測試 | 內容 | 結果 |
++|---|---|---|
++| V31-1 ~ V31-10 | V3.1 全部（路徑與版本字串跟著改） | 10/10 |
++| V32-1 ~ V32-5 | V3.2 全部（V32-5 加測 `/v32/` 轉址） | 5/5 |
++| V33-1 | 純視覺房間：AI 只收到 JPEG 與己方回執；欄位清單逐一比對；整段期間 0 則 `state`；圖片為 816×480 | ✅ |
++| V33-2 | **圖片不洩漏迷霧資訊**：把迷霧中的敵軍移到另一個迷霧格 → 圖片逐位元組相同；敵方主營血量在同一個 25% 區間內變動 → 圖片相同；跨區間 → 圖片不同；敵軍移進視野 → 圖片不同；代理物件不改動真實引擎 | ✅ |
++| V33-3 | AI 輸出驗證：預算裁切、非法值改預設、拒絕敵方編號、JSON 擷取、自我檢查 | ✅ |
++| V33-4 | AI 被派進 JSON 房間時，以代碼 3 退出並留下違規紀錄 | ✅ |
++| V33-5 | 連戰腳本端到端（mock 模型、加速）：產生總表、每場 MD、圖片、JSONL；違規 0、鎖定拒收 0 | ✅ |
++| **合計** | | **20/20** |
++| V3.2 原檔 `v32/tests/v32.test.mjs` | 確認舊版不受影響 | 15/15 |
++
++### 反向驗證
++
++| 拿掉的防線 | 對應測試 | 結果 |
++|---|---|---|
++| 伺服器端對純視覺 AI 的 `state` 阻擋 | V33-1 | ❌ 失敗（符合預期） |
++| 迷霧中敵方主營血量模糊化 | V33-2 | ❌ 失敗（符合預期） |
++| AI 程式的自我檢查 | V33-4 | ❌ 失敗（符合預期） |
++
++驗證完都已還原。
++
++### 開發過程紀錄（公開說明）
++
++| 次序 | 狀況 | 處理 |
++|---|---|---|
++| 1 | 第一版 AI 程式用本機時鐘等待解鎖；加速測試時決策間隔拉長到約 18 秒，且有 2 次被鎖定拒收 | 改成以伺服器回報的遊戲時間為準（收到已解鎖畫面才送）；改版後間隔約 11 秒（交戰鎖 10 秒 + 等畫面約 1 秒），拒收 0 次 |
++| 2 | 本輪沒有修改任何既有測試的斷言，只改路徑、版本字串，並新增 V33-1 ~ V33-5 | — |
++
++---
++
++## 4. 測試環境與限制
++
++| 項目 | 說明 |
++|---|---|
++| 環境 | 雲端 Linux，Node.js v22.23.5；有 Noto CJK 字型 |
++| **沒有用真實模型測試** | 這個雲端環境連不到 Gemini、OpenAI 等 API（連線被擋），所以只用 `mock` 模型驗證流程、防作弊和紀錄。真實模型的效果、延遲、JSON 格式穩定度，要在 GitHub Actions 或你的電腦上第一次跑時確認 |
++| mock 模型 | 不讀圖片內容，只用己方回執做固定戰術，**不能代表 AI 實力**；它的戰績（加速模式下對 PC2 輸）只是流程證明 |
++| 替身檔 | 與 V3.2 相同：工作區用空白的 `renderer3d.js`、`three.min.js` 讓靜態路由測試能跑，沒有上傳 |
++| 未跑的測試 | `v3/`、`v2/`、`tests/engine.test.mjs`（V3.3 沒有修改這些模組；Neon 在本機跑 V3.2 時是 58/58） |
++| 模型 ID | `ci/ai-vs-bot.yml` 的預設 `gemini-4-neon` 只是佔位，請以 Google AI Studio 顯示的 API 模型名稱為準 |
++| 圖片新舊 | AI 在「解鎖前 2 秒」看圖、解鎖後才能送出，指令根據的畫面約有 2–3 秒延遲（紀錄中的 `imageAgeSec`）。這是規則書的鎖定機制本身造成的；模型越慢，延遲越大 |
++
++---
++
++## 5. 檔案清單（V3.3 資料夾，不含 node_modules）
++
++完整 sha256 見 Drive 上傳紀錄；本機核對：`(Get-FileHash <檔案> -Algorithm SHA256).Hash.Substring(0,12).ToLower()`
++
++| 檔案 | 狀態 |
++|---|---|
++| `vision/headlessRenderer.mjs` | 新增 |
++| `agents/vision_agent.mjs` | 新增 |
++| `ci/ai-vs-bot.yml` | 新增（需複製到 repo 的 `.github/workflows/`） |
++| `package.json`、`package-lock.json`、`.gitignore` | 新增 |
++| `AI_COMMANDER_RULES.md` | 取自 V3.2，改寫第一章第 3 點 |
++| `tools/run_series.mjs` | 改寫 |
++| `roomManager.js`、`server.mjs` | 修改（純視覺房間、版本、轉址） |
++| `tests/v33.test.mjs` | 改名 + 新增 V33-1 ~ V33-5 |
++| `README.md` | 修改 |
++| `public/*`、`studio3d/*`、`start-v33.bat`、`examples/ws_agent_v33.mjs` | 只改版本字串與網址 |
++| `wsProtocol.js`、`engineV31.js`、`studio/highlightAnalyzerV31.js`、`public/remoteAdapter.js`、`public/styles.css` | 未改 |
++| `CHANGELOG-V3.2.md` | 保留（V3.2 紀錄） |
++| `V3.2-to-V3.3.patch` | 新增（完整差異） |
++
++---
++
++## 6. 使用方式
++
++### 第一部分（本機先試一場）
++```powershell
++cd ai-tactical-arena\v33; npm install; cd ..
++$env:AI_PROVIDER="gemini"; $env:AI_MODEL="<模型ID>"; $env:AI_API_KEY="<金鑰>"
++node v33/tools/run_series.mjs --matches 1 --map fortress --red pc2
++```
++
++### 第一部分（GitHub）
++1. 把專案根目錄（含 `v2/`、`v3/`、`v33/`）推上 GitHub。
++2. 把 `v33/ci/ai-vs-bot.yml` 複製到 `.github/workflows/ai-vs-bot.yml`。
++3. 在 repo 的 Secrets 新增 `AI_API_KEY`。
++4. Actions → AI vs Bot (vision-only) → Run workflow；跑完後到該次執行頁面下載 `match-records-<id>`。
++
++### 第二部分（第一部分驗證後才進行）
++```powershell
++node v33/tools/run_series.mjs --matches 3 `
++  --red "node v33/agents/vision_agent.mjs" `
++  --blue-env "AI_PROVIDER=gemini,AI_MODEL=<A>" `
++  --red-env  "AI_PROVIDER=openai,AI_MODEL=<B>"
++```
++金鑰建議用環境變數（`GEMINI_API_KEY`、`OPENAI_API_KEY`、`ANTHROPIC_API_KEY` 會依供應商自動讀取），不要寫在指令列。
++
++---
++
++## 7. 版本沿革
++
++| 版本 | 日期 | 摘要 |
++|---|---|---|
++| V3.0 | 2026-11-29 | 單機版、評分系統、3D 工作室 |
++| V3.1 | 2026-11-29 | 連線版：權威伺服器、迷霧反作弊、房間、外部 AI |
++| V3.2 | 2026-11-30 | 房間洩漏、回放名稱、暫停時限、特效裁切 |
++| **V3.3** | **2026-11-30** | **純視覺房間、無頭渲染器、看圖 AI 程式、自動連戰紀錄、GitHub Actions；測試 15 → 20 項** |
+diff --git a/v32/README.md b/v33/README.md
+index 1bd4b9e..b0a6c15 100644
+--- a/v32/README.md
++++ b/v33/README.md
+@@ -1,32 +1,53 @@
+-# AI 視覺戰術沙盤競技場 V3.2 連線版
++# AI 視覺戰術沙盤競技場 V3.3 連線版（純視覺 AI 對戰）
+ 
+-> V3.2（2026-11-30）以 V3.1 為基礎，修正房間洩漏、回放名稱、暫停時限與射擊特效洩漏。完整修改紀錄見 [`CHANGELOG-V3.2.md`](CHANGELOG-V3.2.md)。
++> V3.3（2026-11-30）新增**純視覺房間**：伺服器為外部 AI 渲染己方迷霧視角 JPEG，AI 只能看圖下參數。另附看圖 AI 程式、自動連戰腳本與 GitHub Actions 流程。修改紀錄見 [`CHANGELOG-V3.3.md`](CHANGELOG-V3.3.md)（V3.2 見 `CHANGELOG-V3.2.md`）。
++
++## V3.3 快速開始：AI（只看圖）vs PC Bot
++
++```powershell
++cd v33; npm install; cd ..                       # 只需一次（安裝 @napi-rs/canvas）
++$env:AI_PROVIDER="gemini"; $env:AI_MODEL="<模型ID>"; $env:AI_API_KEY="<金鑰>"
++node v33/tools/run_series.mjs --matches 3 --map fortress --red pc2
++```
++紀錄輸出在 `v33/records/<時間>/`：`series-summary.md`、每場 `match-XX/match.md`（看到的圖 → 下的參數）、`frames-blue/*.jpg`、`agent-blue.jsonl`、回放檔。
++
++| 供應商 | `AI_PROVIDER` | 需要 |
++|---|---|---|
++| Google Gemini | `gemini` | `AI_API_KEY`（Google AI Studio） |
++| OpenAI 或任何 OpenAI 相容端點 | `openai` | `AI_API_KEY`；自架端點加 `AI_BASE_URL` |
++| Anthropic Claude | `anthropic` | `AI_API_KEY` |
++| 本機 Ollama（需視覺模型） | `ollama` | `AI_BASE_URL`（預設 http://localhost:11434） |
++| 流程測試（不連網、不看圖） | `mock` | 無 |
++
++GitHub 自動連戰：見 `ci/ai-vs-bot.yml` 檔頭說明。
++
++AI 對 AI（第二部分，本地）：`--red "node v33/agents/vision_agent.mjs" --blue-env AI_PROVIDER=gemini,AI_MODEL=... --red-env AI_PROVIDER=openai,AI_MODEL=...`金鑰請用環境變數 `GEMINI_API_KEY`、`OPENAI_API_KEY`、`ANTHROPIC_API_KEY`（依供應商自動讀取，優先於通用的 `AI_API_KEY`），不要寫在指令列。
+ 
+ ## 目錄與執行相依性
+-`v32/` 並非獨立孤島資料夾，必須與同層的 `v3/`（核心模擬引擎、計分模組與 3D 工作室渲染器）及 `v2/vendor/`（Three.js 與 Audio/GLB 資源包）置於同一專案根目錄下執行：
++`v33/` 並非獨立孤島資料夾，必須與同層的 `v3/`（核心模擬引擎、計分模組與 3D 工作室渲染器）及 `v2/vendor/`（Three.js 與 Audio/GLB 資源包）置於同一專案根目錄下執行：
+ 
+ ```
+ ai-tactical-arena/
+ ├── v2/vendor/          # Three.js、meshAssets.js、audioAssets.js
+ ├── v3/                 # GameEngine 核心、scoring.js、renderer-v2.js、renderer3d.js
+-└── v32/                # V3.2 連線伺服器、大廳、防作弊過濾與回放工作室包裝
++└── v33/                # V3.3 連線伺服器、大廳、防作弊過濾與回放工作室包裝
+ ```
+ 
+ ## 啟動伺服器
+ 
+ ### 本機模式（預設，僅監聽 127.0.0.1）
+ ```powershell
+-node v32/server.mjs
++node v33/server.mjs
+ ```
+-或雙擊 `v32/start-v32.bat`，開啟：
++或雙擊 `v33/start-v33.bat`，開啟：
+ - 連線對戰大廳：`http://localhost:8787/`
+-- 3D 娛樂復盤工作室：`http://localhost:8787/v32/studio3d/`
++- 3D 娛樂復盤工作室：`http://localhost:8787/v33/studio3d/`
+ 
+ ### 區網或自訂網域連線（`HOST=0.0.0.0` / `ALLOWED_HOSTS`）
+ 為了網路安全，伺服器預設僅綁定 `127.0.0.1`，且只允許 `localhost`、`127.0.0.1`、`::1` 與本機區網 IP 的 `Host` 標頭以防禦 DNS Rebinding。
+ 若要開放區網對戰或掛載反向代理網域，請設定環境變數：
+ ```powershell
+-$env:HOST="0.0.0.0"; $env:ALLOWED_HOSTS="arena.example.com"; node v32/server.mjs
++$env:HOST="0.0.0.0"; $env:ALLOWED_HOSTS="arena.example.com"; node v33/server.mjs
+ ```
+ 
+ ## 安全性與反作弊設計（V3.1 建立，V3.2 延續）
+@@ -41,9 +62,10 @@ $env:HOST="0.0.0.0"; $env:ALLOWED_HOSTS="arena.example.com"; node v32/server.mjs
+ 
+ 6. **（V3.2）射擊特效裁切**：迷霧中的射手開火時，彈道起點被裁到己方視野邊緣，不再暴露射手座標。
+ 7. **（V3.2）競技房暫停時限**：每次暫停最長 60 秒（`maxPauseMs`），時間到自動恢復。
+-8. **（V3.2）舊網址相容**：`/v31/*` 會以 301 轉址到 `/v32/*`。
++8. **（V3.2/V3.3）舊網址相容**：`/v31/*`、`/v32/*` 會以 301 轉址到 `/v33/*`。
++9. **（V3.3）純視覺房間**：`visionOnly: true` 時，外部 AI 只收到己方視角 JPEG 與己方單位回執，伺服器不送任何 state JSON；迷霧中的敵方主營血量在圖上也只顯示 25% 區間。
+ 
+ ## 執行全套自動化測試
+ ```powershell
+-node --test v32/tests/v32.test.mjs v3/tests/v3.test.mjs v2/tests/studio3d.test.mjs v2/tests/studio.test.mjs v2/tests/v2.test.mjs tests/engine.test.mjs
++node --test v33/tests/v33.test.mjs v3/tests/v3.test.mjs v2/tests/studio3d.test.mjs v2/tests/studio.test.mjs v2/tests/v2.test.mjs tests/engine.test.mjs
+ ```
+diff --git a/v33/agents/vision_agent.mjs b/v33/agents/vision_agent.mjs
+new file mode 100644
+index 0000000..c996e17
+--- /dev/null
++++ b/v33/agents/vision_agent.mjs
+@@ -0,0 +1,504 @@
++/**
++ * V3.3 純視覺 AI 指揮官（外部 WS Agent）
++ *
++ * 規則：只能看「伺服器渲染的己方迷霧視角 JPEG」與「己方單位回執」，只能輸出參數指令 JSON。
++ * 伺服器端已在純視覺房間擋掉所有 state JSON；本程式另外自我檢查，
++ * 一旦收到任何含敵情 JSON 的訊息，立即記錄違規並退出（避免在錯誤房間設定下「偷看」）。
++ *
++ * 用法：node v33/agents/vision_agent.mjs <ROOM_CODE> <AGENT_TOKEN> [blue|red] [ws://localhost:8787]
++ *
++ * 環境變數：
++ *   AI_PROVIDER   gemini | openai | anthropic | ollama | mock（預設 mock）
++ *   AI_MODEL      模型名稱（例：gemini-4-neon、gpt-4o、claude-sonnet-5-5、llava）
++ *   GEMINI_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY  供應商專屬金鑰（優先）
++ *   AI_API_KEY    通用金鑰（沒有專屬金鑰時使用）
++ *   AI_BASE_URL   OpenAI 相容端點或 Ollama 位址（選填）
++ *   AI_TIMEOUT_MS 單次呼叫逾時（預設 25000）
++ *   AGENT_NAME    顯示名稱（預設 <provider>:<model>）
++ *   AGENT_LOG     決策紀錄 JSONL 路徑（選填；run_series 會自動設定）
++ *   AGENT_FRAMES_DIR  每次決策當下看到的圖片存放資料夾（選填）
++ *   RULES_PATH    規則書路徑（預設 v33/AI_COMMANDER_RULES.md）
++ */
++import fs from 'node:fs';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
++
++const __dirname = path.dirname(fileURLToPath(import.meta.url));
++
++// ---------------------------------------------------------------------------
++// 指令驗證（只允許合法參數；任何多餘欄位一律丟棄）
++// ---------------------------------------------------------------------------
++export const UNIT_COST = { heavy: 35, dog: 20, repair: 15, drone: 15 };
++export const STANCES = ['advance', 'skirmish', 'hold', 'evade'];
++export const FOCUSES = ['nearest', 'low_hp', 'heavy', 'support', 'bridge', 'hq'];
++export const HQ_MODES = ['focus_fire', 'radar_pulse', 'repair_aura'];
++const GRID_RE = /^(?:[A-P](?:10|[1-9])|P[1-6])$/;
++
++const normGrid = (g, fallback) => {
++  const s = String(g || '').trim().toUpperCase();
++  return GRID_RE.test(s) ? s : fallback;
++};
++const pick = (v, allowed, fallback) => (allowed.includes(v) ? v : fallback);
++const clampRetreat = (v, fb = 25) => {
++  const n = Math.round(Number(v));
++  return Number.isFinite(n) ? Math.max(0, Math.min(70, n)) : fb;
++};
++
++function sanitizeHq(hq) {
++  return {
++    mode: pick(hq?.mode, HQ_MODES, 'focus_fire'),
++    radar_grid: normGrid(hq?.radar_grid, 'H6'),
++  };
++}
++
++/** 開局配兵：最多 6 隻、總造價不超過預算（超出的從尾端裁掉）。 */
++export function sanitizePreMatch(raw, budget) {
++  const notes = [];
++  const out = { thought: String(raw?.thought || '').slice(0, 200), hq: sanitizeHq(raw?.hq), units: [] };
++  let spent = 0;
++  for (const u of Array.isArray(raw?.units) ? raw.units : []) {
++    if (out.units.length >= 6) {
++      notes.push('超過 6 隻，已裁掉');
++      break;
++    }
++    const type = pick(u?.type, Object.keys(UNIT_COST), null);
++    if (!type) {
++      notes.push(`未知兵種 ${u?.type}`);
++      continue;
++    }
++    if (spent + UNIT_COST[type] > budget) {
++      notes.push(`${type} 超出預算，已略過`);
++      continue;
++    }
++    spent += UNIT_COST[type];
++    out.units.push({
++      type,
++      target_grid: normGrid(u?.target_grid, 'P1'),
++      stance: pick(u?.stance, STANCES, 'skirmish'),
++      focus: pick(u?.focus, FOCUSES, 'nearest'),
++      retreat_hp: clampRetreat(u?.retreat_hp),
++    });
++  }
++  return { preMatch: out, spent, notes, valid: out.units.length > 0 };
++}
++
++/** 局中調參：只接受己方存活機動單位編號。 */
++export function sanitizeCommand(raw, ownUnitIds) {
++  const allowed = new Set(ownUnitIds);
++  const notes = [];
++  const units = [];
++  for (const u of Array.isArray(raw?.units) ? raw.units : []) {
++    const id = String(u?.id || '').toUpperCase();
++    if (!allowed.has(id)) {
++      notes.push(`忽略非己方或已陣亡單位 ${u?.id}`);
++      continue;
++    }
++    units.push({
++      id,
++      target_grid: normGrid(u?.target_grid, undefined),
++      stance: pick(u?.stance, STANCES, undefined),
++      focus: pick(u?.focus, FOCUSES, undefined),
++      retreat_hp: u?.retreat_hp === undefined ? undefined : clampRetreat(u.retreat_hp),
++    });
++  }
++  const cmd = { thought: String(raw?.thought || '').slice(0, 200), units };
++  if (raw?.hq) cmd.hq = sanitizeHq(raw.hq);
++  return { command: cmd, notes, valid: units.length > 0 || Boolean(cmd.hq) };
++}
++
++/** 從模型輸出擷取第一個 JSON 物件（容忍 ```json 圍欄與前後文字）。 */
++export function extractJson(text) {
++  const s = String(text || '').replace(/```(?:json)?/gi, '');
++  const start = s.indexOf('{');
++  const end = s.lastIndexOf('}');
++  if (start < 0 || end <= start) throw new Error('模型輸出中找不到 JSON 物件');
++  return JSON.parse(s.slice(start, end + 1));
++}
++
++/** 自我檢查：純視覺 Agent 不得收到任何含敵情或地圖狀態的 JSON。 */
++export function findVisionViolation(msg) {
++  if (!msg || typeof msg !== 'object') return null;
++  if (msg.type === 'state') return '收到 state 訊息（房間不是純視覺模式）';
++  if (msg.type === 'frame' && (msg.state || !msg.vision)) return 'frame 含 state JSON 或非純視覺 frame';
++  if (msg.type === 'pre_match_request' && !msg.vision) return 'pre_match_request 不是純視覺格式';
++  if (msg.type === 'frame' && Array.isArray(msg.own?.units) && msg.own.units.some((u) => u.team && u.team !== msg.team)) {
++    return 'own 回執中出現非己方單位';
++  }
++  return null;
++}
++
++// ---------------------------------------------------------------------------
++// 模型呼叫（圖片 + 文字 → JSON 文字）
++// ---------------------------------------------------------------------------
++async function postJson(url, headers, body, timeoutMs) {
++  const ac = new AbortController();
++  const timer = setTimeout(() => ac.abort(), timeoutMs);
++  try {
++    const res = await fetch(url, {
++      method: 'POST',
++      headers: { 'Content-Type': 'application/json', ...headers },
++      body: JSON.stringify(body),
++      signal: ac.signal,
++    });
++    const txt = await res.text();
++    if (!res.ok) throw new Error(`HTTP ${res.status}: ${txt.slice(0, 300)}`);
++    return JSON.parse(txt);
++  } finally {
++    clearTimeout(timer);
++  }
++}
++
++export function createModelClient(cfg) {
++  const provider = cfg.provider || 'mock';
++  const model = cfg.model || '';
++  const key = cfg.apiKey || '';
++  const timeoutMs = cfg.timeoutMs || 25000;
++
++  if (provider === 'gemini') {
++    return async ({ system, text, imageB64 }) => {
++      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
++      const data = await postJson(
++        url,
++        { 'x-goog-api-key': key },
++        {
++          systemInstruction: { parts: [{ text: system }] },
++          contents: [{ role: 'user', parts: [{ text }, { inlineData: { mimeType: 'image/jpeg', data: imageB64 } }] }],
++          generationConfig: { responseMimeType: 'application/json', temperature: 0.4 },
++        },
++        timeoutMs
++      );
++      return {
++        text: (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join(''),
++        promptTokens: data.usageMetadata?.promptTokenCount ?? null,
++        completionTokens: data.usageMetadata?.candidatesTokenCount ?? null,
++      };
++    };
++  }
++  if (provider === 'openai') {
++    const base = (cfg.baseUrl || 'https://api.openai.com').replace(/\/+$/, '');
++    return async ({ system, text, imageB64 }) => {
++      const data = await postJson(
++        `${base}/v1/chat/completions`,
++        key ? { Authorization: `Bearer ${key}` } : {},
++        {
++          model,
++          temperature: 0.4,
++          response_format: { type: 'json_object' },
++          messages: [
++            { role: 'system', content: system },
++            {
++              role: 'user',
++              content: [
++                { type: 'text', text },
++                { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${imageB64}` } },
++              ],
++            },
++          ],
++        },
++        timeoutMs
++      );
++      return {
++        text: data.choices?.[0]?.message?.content || '',
++        promptTokens: data.usage?.prompt_tokens ?? null,
++        completionTokens: data.usage?.completion_tokens ?? null,
++      };
++    };
++  }
++  if (provider === 'anthropic') {
++    const base = (cfg.baseUrl || 'https://api.anthropic.com').replace(/\/+$/, '');
++    return async ({ system, text, imageB64 }) => {
++      const data = await postJson(
++        `${base}/v1/messages`,
++        { 'x-api-key': key, 'anthropic-version': '2023-06-01' },
++        {
++          model,
++          max_tokens: 1024,
++          system,
++          messages: [
++            {
++              role: 'user',
++              content: [
++                { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: imageB64 } },
++                { type: 'text', text },
++              ],
++            },
++          ],
++        },
++        timeoutMs
++      );
++      return {
++        text: (data.content || []).filter((c) => c.type === 'text').map((c) => c.text).join(''),
++        promptTokens: data.usage?.input_tokens ?? null,
++        completionTokens: data.usage?.output_tokens ?? null,
++      };
++    };
++  }
++  if (provider === 'ollama') {
++    const base = (cfg.baseUrl || 'http://localhost:11434').replace(/\/+$/, '');
++    return async ({ system, text, imageB64 }) => {
++      const data = await postJson(
++        `${base}/api/chat`,
++        {},
++        {
++          model,
++          stream: false,
++          format: 'json',
++          messages: [
++            { role: 'system', content: system },
++            { role: 'user', content: text, images: [imageB64] },
++          ],
++        },
++        timeoutMs
++      );
++      return {
++        text: data.message?.content || '',
++        promptTokens: data.prompt_eval_count ?? null,
++        completionTokens: data.eval_count ?? null,
++      };
++    };
++  }
++  if (provider === 'mock') {
++    // 不連網的測試用模型：不讀圖片內容，只用己方回執做固定戰術，用來驗證流程與紀錄。
++    let n = 0;
++    return async ({ kind, ownIds, budget }) => {
++      n += 1;
++      await new Promise((r) => setTimeout(r, 5));
++      if (kind === 'prematch') {
++        const units =
++          budget >= 100
++            ? [
++                { type: 'heavy', target_grid: 'P1', stance: 'hold', focus: 'heavy', retreat_hp: 25 },
++                { type: 'dog', target_grid: 'P3', stance: 'advance', focus: 'support', retreat_hp: 25 },
++                { type: 'dog', target_grid: 'P3', stance: 'advance', focus: 'low_hp', retreat_hp: 25 },
++                { type: 'repair', target_grid: 'P1', stance: 'evade', focus: 'heavy', retreat_hp: 35 },
++              ]
++            : [{ type: 'dog', target_grid: 'P3', stance: 'advance', focus: 'nearest', retreat_hp: 25 }];
++        return { text: JSON.stringify({ thought: 'mock 開局', hq: { mode: 'focus_fire', radar_grid: 'P3' }, units }), promptTokens: 0, completionTokens: 0 };
++      }
++      const units = ownIds.map((id, i) => ({ id, target_grid: i % 2 ? 'P1' : 'P3', stance: n % 3 ? 'skirmish' : 'hold', focus: 'low_hp', retreat_hp: 30 }));
++      return { text: JSON.stringify({ thought: `mock 第 ${n} 次決策`, hq: { mode: 'focus_fire', radar_grid: 'P3' }, units }), promptTokens: 0, completionTokens: 0 };
++    };
++  }
++  throw new Error(`不支援的 AI_PROVIDER: ${provider}`);
++}
++
++// ---------------------------------------------------------------------------
++// 提示詞
++// ---------------------------------------------------------------------------
++function preMatchPrompt(msg) {
++  const slots = (msg.slot_ids || []).map((s) => `${s.id}=${s.grid}`).join('、');
++  return [
++    `你是${msg.team === 'blue' ? '藍方' : '紅方'}指揮官。地圖：${msg.mapId}。預算：${msg.budget} 點。`,
++    `己方坑位代號：${slots || '（見規則書第六節）'}。`,
++    '請看附圖（己方迷霧視角戰前地形圖），依規則書配兵。',
++    '只輸出 JSON：{"thought":"...","hq":{"mode":"...","radar_grid":"..."},"units":[{"type":"...","target_grid":"...","stance":"...","focus":"...","retreat_hp":0}]}',
++    '總造價不可超過預算，最多 6 隻。',
++  ].join('\n');
++}
++
++function inMatchPrompt(msg) {
++  const own = msg.own || {};
++  const lines = (own.units || [])
++    .filter((u) => u.type !== 'hq')
++    .map(
++      (u) =>
++        `${u.id} ${u.type} ${u.alive ? `HP ${Math.round(u.hp)}/${u.maxHp} 位於 ${u.grid} → 目標 ${u.targetGrid}｜${u.stance}/${u.focus}/撤${u.retreatHp}%` : '已陣亡'}`
++    );
++  const hq = (own.units || []).find((u) => u.type === 'hq');
++  return [
++    `戰鬥第 ${msg.seconds} 秒（上限 240 秒）。你是${msg.team === 'blue' ? '藍方' : '紅方'}。`,
++    `指令鎖定剩餘 ${msg.lock_remaining} 秒；${msg.in_combat ? '交戰中（送出後鎖 10 秒）' : '未交戰（送出後鎖 3 秒）'}。`,
++    `己方主營 HP ${hq ? Math.round(hq.hp) : '?'}；主營模式 ${own.hq?.mode || '?'}；開圖 ${own.exploredPct ?? '?'}%。`,
++    '己方單位回執：',
++    ...lines,
++    '請看附圖判讀敵情，只輸出局中調參 JSON（units 只能使用上列存活單位的 id）。',
++  ].join('\n');
++}
++
++// ---------------------------------------------------------------------------
++// 主程式
++// ---------------------------------------------------------------------------
++async function main() {
++  const [roomCodeArg, agentToken, teamArg, wsArg] = process.argv.slice(2);
++  const roomCode = String(roomCodeArg || '').toUpperCase();
++  const team = teamArg === 'red' ? 'red' : 'blue';
++  const baseWs = String(wsArg || 'ws://localhost:8787').replace(/\/+$/, '');
++  if (!roomCode || !agentToken) {
++    console.error('用法: node v33/agents/vision_agent.mjs <ROOM_CODE> <AGENT_TOKEN> [blue|red] [ws://localhost:8787]');
++    process.exit(2);
++  }
++
++  const provider = process.env.AI_PROVIDER || 'mock';
++  const model = process.env.AI_MODEL || (provider === 'mock' ? 'mock' : '');
++  // 供應商專屬金鑰優先（AI 對 AI 時兩方可各用各的），沒有才用通用的 AI_API_KEY
++  const apiKey =
++    (provider === 'gemini' ? process.env.GEMINI_API_KEY : provider === 'openai' ? process.env.OPENAI_API_KEY : provider === 'anthropic' ? process.env.ANTHROPIC_API_KEY : '') ||
++    process.env.AI_API_KEY ||
++    '';
++  if (provider !== 'mock' && provider !== 'ollama' && !apiKey) {
++    console.error(`[vision-agent] 缺少 API 金鑰（AI_API_KEY）provider=${provider}`);
++    process.exit(2);
++  }
++  const callModel = createModelClient({
++    provider,
++    model,
++    apiKey,
++    baseUrl: process.env.AI_BASE_URL,
++    timeoutMs: Number(process.env.AI_TIMEOUT_MS) || 25000,
++  });
++  const agentName = process.env.AGENT_NAME || `${provider}:${model}`;
++  const rulesPath = process.env.RULES_PATH || path.join(__dirname, '..', 'AI_COMMANDER_RULES.md');
++  const system = fs.readFileSync(rulesPath, 'utf8');
++  const logPath = process.env.AGENT_LOG || '';
++  const framesDir = process.env.AGENT_FRAMES_DIR || '';
++  if (framesDir) fs.mkdirSync(framesDir, { recursive: true });
++
++  const log = (entry) => {
++    const line = JSON.stringify({ ts: new Date().toISOString(), team, agent: agentName, ...entry });
++    if (logPath) fs.appendFileSync(logPath, line + '\n');
++    console.log(`[vision-agent] ${entry.kind}${entry.seconds != null ? ` t=${entry.seconds}s` : ''}${entry.error ? ` ERROR ${entry.error}` : ''}`);
++  };
++  const saveFrame = (name, b64) => {
++    if (!framesDir || !b64) return null;
++    const file = path.join(framesDir, name);
++    fs.writeFileSync(file, Buffer.from(b64, 'base64'));
++    return path.basename(file);
++  };
++
++  log({ kind: 'start', provider, model, roomCode, rulesPath: path.basename(rulesPath) });
++
++  const ws = new WebSocket(`${baseWs}/ws`);
++  let busy = false;
++  let lastDecisionTick = -999;
++  let pendingAck = null;
++  let pending = null; // 已完成、等待解鎖才送出的決策
++  let latestFrame = null;
++  let ended = false;
++
++  const sendPending = (frame) => {
++    if (!pending || ended) return;
++    const { entry, payload } = pending;
++    pending = null;
++    entry.sent = true;
++    entry.sentAtSeconds = frame?.seconds ?? null;
++    // 從看圖到送出經過的遊戲秒數（決策用的畫面有多舊）
++    entry.imageAgeSec = frame ? Number((frame.seconds - entry.seconds).toFixed(1)) : null;
++    pendingAck = entry;
++    ws.send(JSON.stringify({ type: 'command', payload }));
++  };
++
++  const finish = (code) => {
++    if (ended) return;
++    ended = true;
++    try {
++      ws.close();
++    } catch {
++      // ignore
++    }
++    setTimeout(() => process.exit(code), 50);
++  };
++
++  async function decide(kind, msg) {
++    const t0 = Date.now();
++    const ownIds = (msg.own?.units || []).filter((u) => u.type !== 'hq' && u.alive).map((u) => u.id);
++    const frameFile = saveFrame(kind === 'prematch' ? 'prematch.jpg' : `frame-${String(msg.tick).padStart(5, '0')}.jpg`, msg.image_b64);
++    const text = kind === 'prematch' ? preMatchPrompt(msg) : inMatchPrompt(msg);
++    const entry = { kind, tick: msg.tick ?? 0, seconds: msg.seconds ?? 0, lockAtFrame: msg.lock_remaining ?? 0, frameFile, promptText: text };
++    try {
++      const res = await callModel({ system, text, imageB64: msg.image_b64, kind, ownIds, budget: msg.budget });
++      entry.latencyMs = Date.now() - t0;
++      entry.promptTokens = res.promptTokens;
++      entry.completionTokens = res.completionTokens;
++      entry.rawText = String(res.text || '').slice(0, 2000);
++      const parsed = extractJson(res.text);
++      if (kind === 'prematch') {
++        const s = sanitizePreMatch(parsed, msg.budget);
++        entry.valid = s.valid;
++        entry.notes = s.notes;
++        entry.command = s.preMatch;
++        return { entry, payload: s.valid ? s.preMatch : null };
++      }
++      const s = sanitizeCommand(parsed, ownIds);
++      entry.valid = s.valid;
++      entry.notes = s.notes;
++      entry.command = s.command;
++      return { entry, payload: s.valid ? s.command : null };
++    } catch (err) {
++      entry.latencyMs = Date.now() - t0;
++      entry.valid = false;
++      entry.error = err.message;
++      return { entry, payload: null };
++    }
++  }
++
++  ws.addEventListener('open', () => {
++    ws.send(JSON.stringify({ type: 'join_room', roomCode, role: `agent_${team}`, agentToken, playerName: agentName }));
++  });
++
++  ws.addEventListener('message', async (ev) => {
++    let msg;
++    try {
++      msg = JSON.parse(ev.data);
++    } catch {
++      return;
++    }
++    const violation = findVisionViolation(msg.type === 'frame' ? { ...msg, team } : msg);
++    if (violation) {
++      log({ kind: 'violation', error: violation, msgType: msg.type });
++      finish(3);
++      return;
++    }
++
++    if (msg.type === 'error') {
++      log({ kind: 'server_error', error: `${msg.error}: ${msg.message || ''}` });
++      if (['INVALID_AGENT_TOKEN', 'SEAT_NOT_AGENT', 'SEAT_TAKEN', 'ROOM_NOT_FOUND'].includes(msg.error)) finish(4);
++    } else if (msg.type === 'pre_match_request') {
++      const { entry, payload } = await decide('prematch', msg);
++      const fallback = !payload;
++      const preMatch = payload || {
++        thought: '模型開局失敗，採用保守預設',
++        hq: { mode: 'focus_fire', radar_grid: 'P3' },
++        units: [{ type: 'dog', target_grid: 'P1', stance: 'hold', focus: 'nearest', retreat_hp: 30 }],
++      };
++      ws.send(JSON.stringify({ type: 'pre_match_submit', preMatch, ready: true }));
++      log({ ...entry, fallback });
++    } else if (msg.type === 'frame') {
++      latestFrame = msg;
++      // 已有決策在等解鎖：以伺服器回報的遊戲時間為準，解鎖後才送出（不靠本機時鐘，避免被鎖定拒收）
++      if (pending && msg.lock_remaining <= 0.05) {
++        sendPending(msg);
++        return;
++      }
++      // 鎖定解除前 2 秒的預截圖或已解鎖的週期圖都可決策；同一時間只跑一個請求
++      if (busy || pending || msg.lock_remaining > 2.1 || msg.tick - lastDecisionTick < 20) return;
++      busy = true;
++      lastDecisionTick = msg.tick;
++      const { entry, payload } = await decide('decision', msg);
++      busy = false;
++      if (!payload || ended) {
++        log(entry);
++        return;
++      }
++      pending = { entry, payload, decidedAtTick: latestFrame?.tick ?? msg.tick };
++      if ((latestFrame?.lock_remaining ?? msg.lock_remaining) <= 0.05) sendPending(latestFrame || msg);
++    } else if (msg.type === 'ack') {
++      if (pendingAck) {
++        log({ ...pendingAck, ack: msg.status, ackLockSeconds: msg.lockSeconds ?? msg.lockRemaining ?? null });
++        pendingAck = null;
++      }
++    } else if (msg.type === 'match_end') {
++      log({ kind: 'match_end', winner: msg.winner, winReason: msg.winReason, replayId: msg.replayId });
++      finish(0);
++    }
++  });
++
++  ws.addEventListener('close', () => finish(0));
++  ws.addEventListener('error', (e) => {
++    log({ kind: 'ws_error', error: String(e?.message || e) });
++    finish(1);
++  });
++}
++
++if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
++  main();
++}
+diff --git a/v33/ci/ai-vs-bot.yml b/v33/ci/ai-vs-bot.yml
+new file mode 100644
+index 0000000..bcbe50d
+--- /dev/null
++++ b/v33/ci/ai-vs-bot.yml
+@@ -0,0 +1,114 @@
++# V3.3 第一部分：在 GitHub 上讓 AI（只看圖）連打 PC Bot，逐場留下紀錄
++#
++# 安裝：把本檔複製到 repo 根目錄的 .github/workflows/ai-vs-bot.yml
++# 金鑰：repo → Settings → Secrets and variables → Actions → New repository secret
++#       名稱 AI_API_KEY（Gemini 請用 Google AI Studio 的 API 金鑰）
++# 執行：repo → Actions → "AI vs Bot (vision-only)" → Run workflow
++#
++# repo 根目錄必須包含 v2/ v3/ v33/（v33 會讀取 v3/src、v3/public、v2/vendor）
++
++name: AI vs Bot (vision-only)
++
++on:
++  workflow_dispatch:
++    inputs:
++      matches:
++        description: 場數（1–5）
++        default: '3'
++        required: true
++      map:
++        description: 地圖
++        type: choice
++        options: [fortress, taiji]
++        default: fortress
++      pc_level:
++        description: PC Bot 等級
++        type: choice
++        options: ['1', '2', '3']
++        default: '2'
++      provider:
++        description: AI 供應商
++        type: choice
++        options: [gemini, openai, anthropic]
++        default: gemini
++      model:
++        description: 模型 ID（請以供應商文件上的 API 模型名稱為準）
++        required: true
++        default: gemini-4-neon
++      commit_records:
++        description: 是否把紀錄提交回 repo 的 records/ 資料夾
++        type: boolean
++        default: false
++
++permissions:
++  contents: write
++
++concurrency:
++  group: ai-vs-bot
++  cancel-in-progress: false
++
++jobs:
++  series:
++    runs-on: ubuntu-latest
++    timeout-minutes: 60
++    env:
++      # 以環境變數傳入，避免把輸入值直接拼進 shell 指令（防止指令注入）
++      MATCHES: ${{ inputs.matches }}
++      MAP_ID: ${{ inputs.map }}
++      PC_LEVEL: ${{ inputs.pc_level }}
++      AI_PROVIDER: ${{ inputs.provider }}
++      AI_MODEL: ${{ inputs.model }}
++      AI_API_KEY: ${{ secrets.AI_API_KEY }}
++      OUT_DIR: records/run-${{ github.run_id }}
++    steps:
++      - uses: actions/checkout@v4
++
++      - uses: actions/setup-node@v4
++        with:
++          node-version: '22'
++
++      - name: 安裝中文字型（戰場圖片上的 HUD 文字需要）
++        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
++
++      - name: 安裝相依套件（@napi-rs/canvas）
++        working-directory: v33
++        run: npm ci
++
++      - name: 檢查參數
++        run: |
++          case "$MATCHES" in 1|2|3|4|5) ;; *) echo "matches 必須是 1–5"; exit 1;; esac
++          if [ -z "$AI_API_KEY" ]; then echo "缺少 secrets.AI_API_KEY"; exit 1; fi
++
++      - name: 自動化測試（含純視覺防作弊測試）
++        run: node --test v33/tests/v33.test.mjs
++
++      - name: AI（只看圖）vs PC Bot 連戰
++        run: |
++          node v33/tools/run_series.mjs \
++            --matches "$MATCHES" \
++            --map "$MAP_ID" \
++            --red "pc$PC_LEVEL" \
++            --tick 50 \
++            --out "$OUT_DIR"
++
++      - name: 寫入 Job Summary
++        if: always()
++        run: |
++          if [ -f "$OUT_DIR/series-summary.md" ]; then cat "$OUT_DIR/series-summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
++
++      - name: 上傳紀錄（圖片、決策 JSONL、回放、每場 MD）
++        if: always()
++        uses: actions/upload-artifact@v4
++        with:
++          name: match-records-${{ github.run_id }}
++          path: ${{ env.OUT_DIR }}
++          retention-days: 30
++
++      - name: 提交紀錄回 repo
++        if: ${{ inputs.commit_records }}
++        run: |
++          git config user.name "ai-arena-bot"
++          git config user.email "ai-arena-bot@users.noreply.github.com"
++          git add "$OUT_DIR"
++          git commit -m "records: AI($AI_PROVIDER/$AI_MODEL) vs PC$PC_LEVEL x$MATCHES on $MAP_ID [run ${{ github.run_id }}]" || echo "沒有變更"
++          git push
+diff --git a/v32/examples/ws_agent_v32.mjs b/v33/examples/ws_agent_v33.mjs
+similarity index 80%
+rename from v32/examples/ws_agent_v32.mjs
+rename to v33/examples/ws_agent_v33.mjs
+index d0eb55d..37574fc 100644
+--- a/v32/examples/ws_agent_v32.mjs
++++ b/v33/examples/ws_agent_v33.mjs
+@@ -1,6 +1,6 @@
+ /**
+- * V3.2 外部 WebSocket AI Agent 範例（Token 驗證 + 伺服器權威霧限）
+- * 用法：node v32/examples/ws_agent_v32.mjs <ROOM_CODE> <AGENT_TOKEN> [blue|red] [ws://localhost:8787]
++ * V3.3 外部 WebSocket AI Agent 範例（Token 驗證 + 伺服器權威霧限）
++ * 用法：node v33/examples/ws_agent_v33.mjs <ROOM_CODE> <AGENT_TOKEN> [blue|red] [ws://localhost:8787]
+  */
+ const roomCode = (process.argv[2] || '').trim().toUpperCase();
+ const agentToken = (process.argv[3] || '').trim();
+@@ -9,13 +9,13 @@ const baseWs = (process.argv[5] || 'ws://localhost:8787').replace(/\/+$/, '');
+ 
+ if (!roomCode || !agentToken) {
+   console.error(
+-    '用法: node v32/examples/ws_agent_v32.mjs <ROOM_CODE> <AGENT_TOKEN> [blue|red] [ws://localhost:8787]'
++    '用法: node v33/examples/ws_agent_v33.mjs <ROOM_CODE> <AGENT_TOKEN> [blue|red] [ws://localhost:8787]'
+   );
+   process.exit(1);
+ }
+ 
+ const url = `${baseWs}/ws`;
+-console.log(`[Bot V3.2] 連線至 ${url} 並驗證房間 ${roomCode} (${team}) ...`);
++console.log(`[Bot V3.3] 連線至 ${url} 並驗證房間 ${roomCode} (${team}) ...`);
+ const ws = new WebSocket(url);
+ 
+ let lastCmdSec = -99;
+@@ -36,13 +36,13 @@ ws.addEventListener('message', (ev) => {
+   const msg = JSON.parse(ev.data);
+ 
+   if (msg.type === 'joined') {
+-    console.log(`[Bot V3.2] 驗證成功，已進入房間 ${msg.roomCode} (${msg.role})，地圖=${msg.room?.mapId}`);
++    console.log(`[Bot V3.3] 驗證成功，已進入房間 ${msg.roomCode} (${msg.role})，地圖=${msg.room?.mapId}`);
+   } else if (msg.type === 'pre_match_request') {
+     const slots = msg.slots || [];
+     const relaySlot = slots.find((s) => s.id === 'P3')?.grid || 'H6';
+     const turretSlot = slots.find((s) => s.id === 'P1')?.grid || (team === 'blue' ? 'D9' : 'E2');
+     const payload = {
+-      thought: 'V3.2 連線 AI：重裝守砲台 + 雙狗突襲中繼點 + 工蜂支援',
++      thought: 'V3.3 連線 AI：重裝守砲台 + 雙狗突襲中繼點 + 工蜂支援',
+       hq: { mode: 'radar_pulse', radar_grid: relaySlot },
+       units: [
+         { type: 'heavy', target_grid: turretSlot, stance: 'hold', focus: 'heavy', retreat_hp: 25 },
+@@ -52,7 +52,7 @@ ws.addEventListener('message', (ev) => {
+       ],
+     };
+     ws.send(JSON.stringify({ type: 'pre_match_submit', preMatch: payload, ready: true }));
+-    console.log('[Bot V3.2] 已提交開局配兵並就緒');
++    console.log('[Bot V3.3] 已提交開局配兵並就緒');
+   } else if (msg.type === 'frame') {
+     if (msg.lock_remaining <= 0.05 && msg.seconds - lastCmdSec >= 2) {
+       lastCmdSec = msg.seconds;
+@@ -62,7 +62,7 @@ ws.addEventListener('message', (ev) => {
+         JSON.stringify({
+           type: 'command',
+           payload: {
+-            thought: `Bot V3.2 t=${msg.seconds}s：視野敵軍 ${visibleEnemies.length} 隻，推進控點`,
++            thought: `Bot V3.3 t=${msg.seconds}s：視野敵軍 ${visibleEnemies.length} 隻，推進控點`,
+             hq: { mode: msg.in_combat ? 'focus_fire' : 'radar_pulse', radar_grid: 'H6' },
+             units: [
+               { id: `${prefix}1`, target_grid: 'H6', stance: 'skirmish', focus: 'low_hp', retreat_hp: 25 },
+@@ -74,11 +74,11 @@ ws.addEventListener('message', (ev) => {
+       );
+     }
+   } else if (msg.type === 'ack') {
+-    console.log(`[Bot V3.2] 指令回執: ${msg.status} (lock=${msg.lockSeconds ?? msg.lockRemaining}s)`);
++    console.log(`[Bot V3.3] 指令回執: ${msg.status} (lock=${msg.lockSeconds ?? msg.lockRemaining}s)`);
+   } else if (msg.type === 'match_end') {
+-    console.log(`[Bot V3.2] 對戰結束！勝方: ${msg.winner} (${msg.winReason}) replayId=${msg.replayId}`);
++    console.log(`[Bot V3.3] 對戰結束！勝方: ${msg.winner} (${msg.winReason}) replayId=${msg.replayId}`);
+     ws.close();
+   } else if (msg.type === 'error') {
+-    console.error(`[Bot V3.2] 錯誤: ${msg.error} - ${msg.message}`);
++    console.error(`[Bot V3.3] 錯誤: ${msg.error} - ${msg.message}`);
+   }
+ });
+diff --git a/v33/package-lock.json b/v33/package-lock.json
+new file mode 100644
+index 0000000..62faa75
+--- /dev/null
++++ b/v33/package-lock.json
+@@ -0,0 +1,265 @@
++{
++  "name": "v33",
++  "version": "1.0.0",
++  "lockfileVersion": 3,
++  "requires": true,
++  "packages": {
++    "": {
++      "name": "v33",
++      "version": "1.0.0",
++      "license": "ISC",
++      "dependencies": {
++        "@napi-rs/canvas": "^1.2.1"
++      }
++    },
++    "node_modules/@napi-rs/canvas": {
++      "version": "1.2.1",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas/-/canvas-1.2.1.tgz",
++      "integrity": "sha512-dTFJYKi4eE9Yr9FlLi7hN/Q+15VVmpnA1HrKkTzGQuWiVw5MWBL2reLXAaXUMENmzKxtlqYCtCp1NIeQqx+uEA==",
++      "license": "MIT",
++      "workspaces": [
++        "e2e/*"
++      ],
++      "engines": {
++        "node": ">= 10"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/Brooooooklyn"
++      },
++      "optionalDependencies": {
++        "@napi-rs/canvas-android-arm64": "1.2.1",
++        "@napi-rs/canvas-darwin-arm64": "1.2.1",
++        "@napi-rs/canvas-darwin-x64": "1.2.1",
++        "@napi-rs/canvas-linux-arm-gnueabihf": "1.2.1",
++        "@napi-rs/canvas-linux-arm64-gnu": "1.2.1",
++        "@napi-rs/canvas-linux-arm64-musl": "1.2.1",
++        "@napi-rs/canvas-linux-riscv64-gnu": "1.2.1",
++        "@napi-rs/canvas-linux-x64-gnu": "1.2.1",
++        "@napi-rs/canvas-linux-x64-musl": "1.2.1",
++        "@napi-rs/canvas-win32-arm64-msvc": "1.2.1",
++        "@napi-rs/canvas-win32-x64-msvc": "1.2.1"
++      }
++    },
++    "node_modules/@napi-rs/canvas-android-arm64": {
++      "version": "1.2.1",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-android-arm64/-/canvas-android-arm64-1.2.1.tgz",
++      "integrity": "sha512-CtM+0Xieqc8jMyIm6sPLbnvDut4/BmSAP+HQnbbwPcw3ZG+bY1NhwndtpOzAPcNbIPyWuiShSF99/Ja7vYeXbw==",
++      "cpu": [
++        "arm64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "android"
++      ],
++      "engines": {
++        "node": ">= 10"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/Brooooooklyn"
++      }
++    },
++    "node_modules/@napi-rs/canvas-darwin-arm64": {
++      "version": "1.2.1",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-darwin-arm64/-/canvas-darwin-arm64-1.2.1.tgz",
++      "integrity": "sha512-DazlaWwTa1xIdROpA8e95ttU4yNedl6brXbqBm+upoQ/1WIpmDu4zwanYp6ftGIbrjMld/OjJK15kFrDPWLoEQ==",
++      "cpu": [
++        "arm64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": ">= 10"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/Brooooooklyn"
++      }
++    },
++    "node_modules/@napi-rs/canvas-darwin-x64": {
++      "version": "1.2.1",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-darwin-x64/-/canvas-darwin-x64-1.2.1.tgz",
++      "integrity": "sha512-XU9zFjeRusfeP49/Dk4CNqvMzxOiBtrl6Qoyndp2Wxk0LhJxgiUhhSMGLIripipZZKfKJOo1h/k8FswMVk0PuA==",
++      "cpu": [
++        "x64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": ">= 10"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/Brooooooklyn"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-arm-gnueabihf": {
++      "version": "1.2.1",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm-gnueabihf/-/canvas-linux-arm-gnueabihf-1.2.1.tgz",
++      "integrity": "sha512-24R1MI8ZcWSrqU5rD+hRelWsoExMc4Bo8vRbIIge4f5X97P4pvrPMIMV0e5szSyU9y5aF8gA+CCXwWWRwFthYg==",
++      "cpu": [
++        "arm"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/Brooooooklyn"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-arm64-gnu": {
++      "version": "1.2.1",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-gnu/-/canvas-linux-arm64-gnu-1.2.1.tgz",
++      "integrity": "sha512-2pxxAlQ3wTYxqZnuqXhQbE4sTvLC1/dYkuPpudggCgvQXRb6KYm6K01UAL2kWqpkTqFmy6kHfIjLJ/86vQhOnQ==",
++      "cpu": [
++        "arm64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/Brooooooklyn"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-arm64-musl": {
++      "version": "1.2.1",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-musl/-/canvas-linux-arm64-musl-1.2.1.tgz",
++      "integrity": "sha512-+Ksk8ilbmbA4oMu+BfOL/WZMeDY0Z40TblthqS8Ssr6K7MFXh9707O1H3uJcVx3H7plXWsDuycGai20FBRO0sg==",
++      "cpu": [
++        "arm64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/Brooooooklyn"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-riscv64-gnu": {
++      "version": "1.2.1",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-riscv64-gnu/-/canvas-linux-riscv64-gnu-1.2.1.tgz",
++      "integrity": "sha512-B7Y0cljUn/kTmDiSJ7q94axEvQMJLoJZX8FDf8+JdvAkQiUR2tHnDomGIxtHsvXGmzf3UE736YdtvNLEfCDjdg==",
++      "cpu": [
++        "riscv64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/Brooooooklyn"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-x64-gnu": {
++      "version": "1.2.1",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-x64-gnu/-/canvas-linux-x64-gnu-1.2.1.tgz",
++      "integrity": "sha512-1/7y8Yx589PcQE8Xuvc0ZLRwEsjA1FonfV+ZWUS4s+pwI6Aa5i+VHUhAv+pR1692A+mIjuaH5FpH89+CFK0Nng==",
++      "cpu": [
++        "x64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/Brooooooklyn"
++      }
++    },
++    "node_modules/@napi-rs/canvas-linux-x64-musl": {
++      "version": "1.2.1",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-linux-x64-musl/-/canvas-linux-x64-musl-1.2.1.tgz",
++      "integrity": "sha512-fiO90vFdt9Kq3v+sPHSczzbpRi2CTMx6NQdfD31zfJFeouXVR8EeiGyHpXuV5wwE6ui7IQLmVTHq7Uz3V0xq/w==",
++      "cpu": [
++        "x64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">= 10"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/Brooooooklyn"
++      }
++    },
++    "node_modules/@napi-rs/canvas-win32-arm64-msvc": {
++      "version": "1.2.1",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-win32-arm64-msvc/-/canvas-win32-arm64-msvc-1.2.1.tgz",
++      "integrity": "sha512-COZrzxhGGpWwP+3xMtppDz3J7ycLKsIZfClKxAmJRZFR5sVmiujy+ShnMyzmQtzTzpFInxkzQ35maAxYjR88kA==",
++      "cpu": [
++        "arm64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "win32"
++      ],
++      "engines": {
++        "node": ">= 10"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/Brooooooklyn"
++      }
++    },
++    "node_modules/@napi-rs/canvas-win32-x64-msvc": {
++      "version": "1.2.1",
++      "resolved": "https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-1.2.1.tgz",
++      "integrity": "sha512-oPzPLrFlox/NAcqVVT8mHaXF0FsQ2XXX3nWy/l5yV/NksxBf9V/nnCes+O5fz+xzzwDNVjL5EOk7+siz5HmfCA==",
++      "cpu": [
++        "x64"
++      ],
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "win32"
++      ],
++      "engines": {
++        "node": ">= 10"
++      },
++      "funding": {
++        "type": "github",
++        "url": "https://github.com/sponsors/Brooooooklyn"
++      }
++    }
++  }
++}
+diff --git a/v33/package.json b/v33/package.json
+new file mode 100644
+index 0000000..09fc3b5
+--- /dev/null
++++ b/v33/package.json
+@@ -0,0 +1,14 @@
++{
++  "name": "ai-tactical-arena-v33",
++  "version": "3.3.0",
++  "private": true,
++  "type": "module",
++  "description": "AI Tactical Arena V3.3 online server (vision-only mode needs @napi-rs/canvas)",
++  "scripts": {
++    "start": "node server.mjs",
++    "test": "node --test tests/v33.test.mjs"
++  },
++  "dependencies": {
++    "@napi-rs/canvas": "^1.2.1"
++  }
++}
+diff --git a/v32/public/app.js b/v33/public/app.js
+index 295758e..e402aa2 100644
+--- a/v32/public/app.js
++++ b/v33/public/app.js
+@@ -9,7 +9,7 @@ import {
+   UNIT_SPECS,
+   colRowToGrid,
+ } from '/src/constants.js';
+-import { GameEngineV31 as GameEngine } from '/v32/engineV31.js';
++import { GameEngineV31 as GameEngine } from '/v33/engineV31.js';
+ import { MAPS } from '/src/maps.js';
+ import { decidePcCommand, getDefaultPreMatch } from '/src/pcCommander.js';
+ import {
+@@ -472,7 +472,7 @@ function updateOnlineUi() {
+ 
+   if (currentRoom.lastReplayId) {
+     btnOpenLastReplay3d.style.display = '';
+-    btnOpenLastReplay3d.href = `/v32/studio3d/?replay=${encodeURIComponent(currentRoom.lastReplayId)}`;
++    btnOpenLastReplay3d.href = `/v33/studio3d/?replay=${encodeURIComponent(currentRoom.lastReplayId)}`;
+   }
+ 
+   syncViewTabsForRole();
+@@ -867,7 +867,7 @@ async function refreshServerReplays() {
+ 
+       const link = document.createElement('a');
+       link.className = 'btn btn-accent btn-chip';
+-      link.href = `/v32/studio3d/?replay=${encodeURIComponent(rep.id)}`;
++      link.href = `/v33/studio3d/?replay=${encodeURIComponent(rep.id)}`;
+       link.target = '_blank';
+       link.textContent = '3D復盤';
+ 
+@@ -1330,7 +1330,7 @@ function startSoloLoop() {
+ // ---------- DOM Event Bindings ----------
+ btnModeOnline.addEventListener('click', () => {
+   if (window.location.protocol === 'file:') {
+-    addFeed('system', '提示：請透過 node v32/server.mjs 開啟 http://localhost:8787 使用連線大廳！');
++    addFeed('system', '提示：請透過 node v33/server.mjs 開啟 http://localhost:8787 使用連線大廳！');
+     return;
+   }
+   appMode = 'online';
+@@ -1619,7 +1619,7 @@ btnExportReplay.addEventListener('click', () => {
+   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+   const a = document.createElement('a');
+   a.href = URL.createObjectURL(blob);
+-  a.download = `arena-v32-${data.mapId}-${data.seed}.replay.json`;
++  a.download = `arena-v33-${data.mapId}-${data.seed}.replay.json`;
+   a.click();
+ });
+ 
+diff --git a/v32/public/index.html b/v33/public/index.html
+index 41e13d8..2ef5e60 100644
+--- a/v32/public/index.html
++++ b/v33/public/index.html
+@@ -3,17 +3,17 @@
+ <head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-  <title>AI 視覺戰術沙盤競技場 V3.2 | 多人連線與雲端復盤版</title>
++  <title>AI 視覺戰術沙盤競技場 V3.3 | 多人連線與雲端復盤版</title>
+   <link rel="stylesheet" href="/styles.css" />
+ </head>
+ <body>
+   <header class="topbar">
+     <div class="brand">
+-      <span class="brand-badge brand-badge-online">V3.2 連線版</span>
+-      <h1>AI 視覺戰術沙盤競技場 V3.2</h1>
++      <span class="brand-badge brand-badge-online">V3.3 連線版</span>
++      <h1>AI 視覺戰術沙盤競技場 V3.3</h1>
+     </div>
+     <div class="topbar-status">
+-      <a class="btn btn-small btn-accent" href="/v32/studio3d/" target="_blank">🎬 3D 復盤工作室</a>
++      <a class="btn btn-small btn-accent" href="/v33/studio3d/" target="_blank">🎬 3D 復盤工作室</a>
+       <span id="serverConnBadge" class="pill pill-muted">伺服器: 連線中...</span>
+       <span id="myRoleBadge" class="pill pill-muted">大廳待機</span>
+       <span id="roomCodeTopBadge" class="pill pill-amber" style="display:none;">房間: ------</span>
+@@ -36,7 +36,7 @@
+           <button id="btnForfeitMatch" class="btn btn-danger btn-small" style="display:none;">投降</button>
+           <button id="btnRematch" class="btn btn-secondary btn-small" style="display:none;">再來一局</button>
+           <button id="btnResetMatch" class="btn btn-secondary">重置沙盤</button>
+-          <a id="btnOpenLastReplay3d" class="btn btn-accent btn-small" href="/v32/studio3d/" target="_blank" style="display:none;">🎬 3D 復盤此局</a>
++          <a id="btnOpenLastReplay3d" class="btn btn-accent btn-small" href="/v33/studio3d/" target="_blank" style="display:none;">🎬 3D 復盤此局</a>
+         </div>
+       </div>
+ 
+diff --git a/v32/roomManager.js b/v33/roomManager.js
+index f39d804..5728e3b 100644
+--- a/v32/roomManager.js
++++ b/v33/roomManager.js
+@@ -18,6 +18,14 @@ import {
+ } from '../v3/src/scoring.js';
+ import { GameEngineV31 } from './engineV31.js';
+ 
++// V3.3: 純視覺模式的無頭渲染器（延遲載入；一般房間完全不需要 @napi-rs/canvas）
++let headlessRendererModule = null;
++async function loadHeadlessRenderer() {
++  if (!headlessRendererModule) headlessRendererModule = import('./vision/headlessRenderer.mjs');
++  const mod = await headlessRendererModule;
++  return mod.createHeadlessRenderer();
++}
++
+ const ROOM_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+ const CONTROLLERS = new Set(['human', 'pc1', 'pc2', 'pc3', 'ws_agent']);
+ const MAX_RETAINED_REPLAYS = 100;
+@@ -278,7 +286,7 @@ export class RoomManager {
+     emptyRoomGraceMs = 5 * 60_000,
+     maxPauseMs = 60_000,
+   } = {}) {
+-    this.replaysDir = replaysDir || path.resolve('v32/replays');
++    this.replaysDir = replaysDir || path.resolve('v33/replays');
+     this.tickIntervalMs = Math.max(5, Number(tickIntervalMs) || 50);
+     this.maxRooms = Math.max(1, Number(maxRooms) || 20);
+     this.disconnectGraceMs = Math.max(20, Number(disconnectGraceMs) || 60_000);
+@@ -292,6 +300,9 @@ export class RoomManager {
+     this.disconnectTimers = new Map();
+     this.emptyRoomTimers = new Map();
+     this._indexQueue = Promise.resolve();
++    this.visionRenderer = null;
++    this.visionRendererPromise = null;
++    this.visionRendererError = null;
+     this.destroyed = false;
+   }
+ 
+@@ -363,6 +374,54 @@ export class RoomManager {
+     room.lastEventCount = 0;
+   }
+ 
++  /** V3.3: 預先載入無頭渲染器（只做一次，所有房間共用）。 */
++  _ensureVisionRenderer() {
++    if (this.visionRenderer || this.visionRendererPromise) return this.visionRendererPromise;
++    this.visionRendererPromise = loadHeadlessRenderer()
++      .then((r) => {
++        this.visionRenderer = r;
++        return r;
++      })
++      .catch((err) => {
++        this.visionRendererError = err.message;
++        this.visionRendererPromise = null;
++        return null;
++      });
++    return this.visionRendererPromise;
++  }
++
++  /**
++   * V3.3: 開局配兵請求。純視覺房間會附上己方視角的戰前地形圖（JPEG），
++   * 一般房間維持 V3.1 格式（含 slots 座標）。
++   */
++  async _sendPreMatchRequest(room, conn, team) {
++    const base = {
++      type: 'pre_match_request',
++      roomCode: room.code,
++      team,
++      mapId: room.mapId,
++      budget: room.budgets[team],
++    };
++    if (!room.visionOnly) {
++      conn.sendJson({ ...base, slots: MAPS[room.mapId].slots[team] });
++      return;
++    }
++    const renderer = this.visionRenderer || (await this._ensureVisionRenderer());
++    if (!renderer || !conn.isOpen() || !room.engine) {
++      conn.sendJson({ ...base, vision: true, image_b64: null, error: this.visionRendererError || 'renderer unavailable' });
++      return;
++    }
++    const shot = renderer.captureTeamFrame(room.engine, team);
++    conn.sendJson({
++      ...base,
++      vision: true,
++      image_mime: 'image/jpeg',
++      image_b64: shot.base64,
++      // 坑位代號 P1–P6 的格子名稱屬於公開規則（規則書第六節），不含任何敵情
++      slot_ids: (MAPS[room.mapId].slots[team] || []).map((s) => ({ id: s.id, grid: s.grid })),
++    });
++  }
++
+   _isPvpRoom(room) {
+     return room.seats.blue.controller === 'human' && room.seats.red.controller === 'human';
+   }
+@@ -391,6 +450,7 @@ export class RoomManager {
+       budgets: { ...room.budgets },
+       seed: room.seed,
+       isPrivate: Boolean(room.isPrivate),
++      visionOnly: Boolean(room.visionOnly),
+       allowSpectators: Boolean(room.allowSpectators),
+       spectatorDelaySec: room.spectatorDelaySec,
+       pauseQuota: { ...room.pauseQuota },
+@@ -449,7 +509,13 @@ export class RoomManager {
+     });
+   }
+ 
++  /** V3.3: 該席位是否為「純視覺 AI」— 是的話伺服器絕不下發任何 state JSON。 */
++  _isVisionAgentSeat(room, team) {
++    return Boolean(room.visionOnly && (team === 'blue' || team === 'red') && room.seats[team].isAgent);
++  }
++
+   _sendStateToConn(room, conn, role, isAgent) {
++    if (isAgent && room.visionOnly) return; // V3.3: vision-only agents never receive state JSON
+     const state = serializeStateForRole(room.engine, room.scoreTracker, role, {
+       includeScores: !isAgent,
+     });
+@@ -463,6 +529,7 @@ export class RoomManager {
+ 
+     for (const team of ['blue', 'red']) {
+       const seat = room.seats[team];
++      if (this._isVisionAgentSeat(room, team)) continue; // V3.3: image-only channel
+       if (seat.conn && seat.conn.isOpen()) {
+         const state = serializeStateForRole(room.engine, room.scoreTracker, team, {
+           includeScores: !seat.isAgent,
+@@ -581,6 +648,8 @@ export class RoomManager {
+       seed: Number.isFinite(opts.seed) ? Math.floor(opts.seed) : (Date.now() & 0x7fffffff) || 12345,
+       createdAt: new Date().toISOString(),
+       isPrivate: Boolean(opts.isPrivate),
++      // V3.3: 純視覺房間 — 外部 WS AI 只收到己方迷霧視角 JPEG 與己方單位回執
++      visionOnly: Boolean(opts.visionOnly),
+       allowSpectators: opts.allowSpectators !== false,
+       spectatorDelaySec,
+       pauseQuota: { blue: 2, red: 2 },
+@@ -611,6 +680,7 @@ export class RoomManager {
+     room.seats.red.preMatch = getDefaultPreMatch(mapId, 'red', budgets.red, 2);
+     this.rooms.set(code, room);
+     this._buildLobbyPreviewEngine(room);
++    if (room.visionOnly) this._ensureVisionRenderer();
+     return { ok: true, room };
+   }
+ 
+@@ -797,14 +867,7 @@ export class RoomManager {
+     this._broadcastRoomUpdate(room);
+ 
+     if (isAgent && room.status === 'lobby') {
+-      client.sendJson({
+-        type: 'pre_match_request',
+-        roomCode: room.code,
+-        team: assignedRole,
+-        mapId: room.mapId,
+-        budget: room.budgets[assignedRole],
+-        slots: MAPS[room.mapId].slots[assignedRole],
+-      });
++      this._sendPreMatchRequest(room, client, assignedRole).catch(() => {});
+     }
+ 
+     const res = { ok: true, role: assignedRole, isAgent, reconnectToken, room: this._roomSummary(room) };
+@@ -988,6 +1051,10 @@ export class RoomManager {
+     if (room.status !== 'lobby') return { ok: false, error: 'MATCH_IN_PROGRESS' };
+ 
+     if (typeof cfg.isPrivate === 'boolean') room.isPrivate = cfg.isPrivate;
++    if (typeof cfg.visionOnly === 'boolean') {
++      room.visionOnly = cfg.visionOnly;
++      if (room.visionOnly) this._ensureVisionRenderer();
++    }
+     if (typeof cfg.allowSpectators === 'boolean') room.allowSpectators = cfg.allowSpectators;
+     if (Number.isFinite(Number(cfg.spectatorDelaySec))) {
+       room.spectatorDelaySec = Math.max(0, Math.min(60, Math.floor(Number(cfg.spectatorDelaySec))));
+@@ -1138,6 +1205,14 @@ export class RoomManager {
+     if (room.status !== 'lobby') {
+       return { ok: false, error: 'INVALID_STATE', message: '只有大廳待機狀態可開始對戰' };
+     }
++    if (room.visionOnly && !this.visionRenderer) {
++      this._ensureVisionRenderer();
++      return {
++        ok: false,
++        error: this.visionRendererError ? 'VISION_RENDERER_UNAVAILABLE' : 'VISION_RENDERER_LOADING',
++        message: this.visionRendererError || '純視覺渲染器載入中，請稍候再開始',
++      };
++    }
+ 
+     for (const team of ['blue', 'red']) {
+       const s = room.seats[team];
+@@ -1236,7 +1311,23 @@ export class RoomManager {
+       } else if (seat.controller === 'ws_agent' && seat.conn && seat.conn.isOpen()) {
+         const preTrigger = engine.consumePreCaptureFlag(team);
+         const periodicReady = engine.lockRemaining[team] <= 0.01 && engine.tick % 20 === 2;
+-        if (preTrigger || periodicReady) {
++        if ((preTrigger || periodicReady) && this._isVisionAgentSeat(room, team)) {
++          // V3.3 純視覺：只送己方迷霧視角 JPEG + 己方單位回執，不含任何敵方或地圖 JSON
++          if (this.visionRenderer) {
++            const shot = this.visionRenderer.captureTeamFrame(engine, team);
++            seat.conn.sendJsonIfReady({
++              type: 'frame',
++              vision: true,
++              tick: engine.tick,
++              seconds: Number((engine.tick / TICK_RATE).toFixed(1)),
++              lock_remaining: Number(engine.lockRemaining[team].toFixed(2)),
++              in_combat: engine.inCombat[team],
++              image_mime: 'image/jpeg',
++              image_b64: shot.base64,
++              own: engine.getTeamSnapshot(team),
++            });
++          }
++        } else if (preTrigger || periodicReady) {
+           seat.conn.sendJsonIfReady({
+             type: 'frame',
+             tick: engine.tick,
+@@ -1551,7 +1642,7 @@ export class RoomManager {
+       red: nameFor('red'),
+     };
+     replay.meta = {
+-      version: '3.2',
++      version: '3.3',
+       replayId,
+       roomCode: room.code,
+       roomName: room.name,
+@@ -1600,7 +1691,7 @@ export class RoomManager {
+           winReason: engine.winReason,
+           scores: finalScores,
+           replayId,
+-          studioUrl: `/v32/studio3d/?replay=${encodeURIComponent(replayId)}`,
++          studioUrl: `/v33/studio3d/?replay=${encodeURIComponent(replayId)}`,
+         });
+       }
+     });
+diff --git a/v32/server.mjs b/v33/server.mjs
+index 9e3fe16..4734544 100644
+--- a/v32/server.mjs
++++ b/v33/server.mjs
+@@ -298,7 +298,8 @@ export function createOnlineServer({
+       if (pathname === '/api/health' || pathname === '/health') {
+         sendJson(res, 200, {
+           ok: true,
+-          version: '3.2',
++          version: '3.3',
++          visionRenderer: roomManager.visionRenderer ? 'ready' : roomManager.visionRendererError ? 'unavailable' : 'not_loaded',
+           rooms: roomManager.rooms.size,
+           clients: clients.size,
+         });
+@@ -357,15 +358,16 @@ export function createOnlineServer({
+         return;
+       }
+ 
+-      // V3.2: legacy /v31/* links (old bookmarks, shared replay URLs) permanently redirect to /v32/*
+-      if (pathname === '/v31' || pathname.startsWith('/v31/')) {
+-        res.writeHead(301, { Location: `/v32${pathname.slice('/v31'.length)}${reqUrl.search || ''}` });
++      // V3.2/V3.3: legacy /v31/* and /v32/* links (old bookmarks, shared replay URLs) permanently redirect to /v33/*
++      const legacy = /^\/v3[12](?=\/|$)/.exec(pathname);
++      if (legacy) {
++        res.writeHead(301, { Location: `/v33${pathname.slice(legacy[0].length)}${reqUrl.search || ''}` });
+         res.end();
+         return;
+       }
+ 
+-      if (pathname === '/studio3d' || pathname === '/studio3d/' || pathname === '/v32/studio3d') {
+-        res.writeHead(302, { Location: `/v32/studio3d/${reqUrl.search || ''}` });
++      if (pathname === '/studio3d' || pathname === '/studio3d/' || pathname === '/v33/studio3d') {
++        res.writeHead(302, { Location: `/v33/studio3d/${reqUrl.search || ''}` });
+         res.end();
+         return;
+       }
+@@ -373,12 +375,12 @@ export function createOnlineServer({
+       let result = { forbidden: false, data: null, filePath: null };
+       if (pathname === '/' || pathname === '/index.html') {
+         result = await tryReadStatic(V31_PUBLIC_DIR, 'index.html');
+-      } else if (pathname === '/v32/engineV31.js') {
++      } else if (pathname === '/v33/engineV31.js') {
+         result = await tryReadStatic(__dirname, 'engineV31.js');
+-      } else if (pathname.startsWith('/v32/studio/')) {
+-        result = await tryReadStatic(V31_STUDIO_DIR, pathname.slice('/v32/studio/'.length));
+-      } else if (pathname.startsWith('/v32/studio3d/')) {
+-        const rel = pathname.slice('/v32/studio3d/'.length) || 'index.html';
++      } else if (pathname.startsWith('/v33/studio/')) {
++        result = await tryReadStatic(V31_STUDIO_DIR, pathname.slice('/v33/studio/'.length));
++      } else if (pathname.startsWith('/v33/studio3d/')) {
++        const rel = pathname.slice('/v33/studio3d/'.length) || 'index.html';
+         result = await tryReadStatic(V31_STUDIO3D_DIR, rel);
+         if (!result.data && !result.forbidden) {
+           result = await tryReadStatic(V3_STUDIO3D_DIR, rel);
+@@ -455,7 +457,7 @@ export function createOnlineServer({
+     conn.sendJson({
+       type: 'welcome',
+       clientId: conn.id,
+-      version: '3.2',
++      version: '3.3',
+     });
+ 
+     // Optional convenience join from invite link (?room=CODE) for human/spectator;
+@@ -510,11 +512,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
+   server.listen(PORT, HOST, () => {
+     const lanIps = HOST === '0.0.0.0' ? getLanAddresses() : [];
+     console.log('====================================================');
+-    console.log(' AI Tactical Arena V3.2 連線伺服器已啟動');
++    console.log(' AI Tactical Arena V3.3 連線伺服器已啟動');
+     console.log('====================================================');
+     console.log(` 監聽位址：${HOST}:${PORT}`);
+     console.log(` 本機大廳：http://localhost:${PORT}`);
+-    console.log(` 3D 工作室：http://localhost:${PORT}/v32/studio3d/`);
++    console.log(` 3D 工作室：http://localhost:${PORT}/v33/studio3d/`);
+     for (const ip of lanIps) {
+       console.log(` 區網連線：http://${ip}:${PORT}`);
+     }
+diff --git a/v32/start-v32.bat b/v33/start-v33.bat
+similarity index 50%
+rename from v32/start-v32.bat
+rename to v33/start-v33.bat
+index f7d2808..ef23829 100644
+--- a/v32/start-v32.bat
++++ b/v33/start-v33.bat
+@@ -1,7 +1,7 @@
+ @echo off
+-title AI Tactical Arena V3.2 Server
++title AI Tactical Arena V3.3 Server
+ cd /d "%~dp0.."
+-echo Starting AI Tactical Arena V3.2 Online Server...
++echo Starting AI Tactical Arena V3.3 Online Server...
+ start "" /b cmd /c "timeout /t 2 /nobreak >nul & start http://localhost:8787/"
+-node v32\server.mjs
++node v33\server.mjs
+ pause
+diff --git a/v32/studio3d/index.html b/v33/studio3d/index.html
+index d0870eb..5a3cd3b 100644
+--- a/v32/studio3d/index.html
++++ b/v33/studio3d/index.html
+@@ -3,14 +3,14 @@
+ <head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-  <title>3D WebGL 1080P 娛樂復盤工作室 V3.2 | 連線戰報直連</title>
++  <title>3D WebGL 1080P 娛樂復盤工作室 V3.3 | 連線戰報直連</title>
+   <link rel="stylesheet" href="/v3/studio3d/styles.css" />
+ </head>
+ <body>
+   <header class="studio-topbar">
+     <div class="brand">
+-      <span class="badge">V3.2 連線 3D 工作室</span>
+-      <h1>3D 1080P 娛樂復盤工作室 V3.2</h1>
++      <span class="badge">V3.3 連線 3D 工作室</span>
++      <h1>3D 1080P 娛樂復盤工作室 V3.3</h1>
+     </div>
+     <div class="top-actions">
+       <a class="btn" href="/">← 返回連線大廳</a>
+@@ -109,6 +109,6 @@
+   </main>
+ 
+   <script src="/v2/vendor/three.min.js"></script>
+-  <script type="module" src="/v32/studio3d/studio3dApp.js"></script>
++  <script type="module" src="/v33/studio3d/studio3dApp.js"></script>
+ </body>
+ </html>
+diff --git a/v32/studio3d/studio3dApp.js b/v33/studio3d/studio3dApp.js
+index b238f5e..12ab150 100644
+--- a/v32/studio3d/studio3dApp.js
++++ b/v33/studio3d/studio3dApp.js
+@@ -1,9 +1,9 @@
+ import { TICK_RATE } from '/v3/src/constants.js';
+-import { GameEngineV31 as GameEngine } from '/v32/engineV31.js';
++import { GameEngineV31 as GameEngine } from '/v33/engineV31.js';
+ import { decidePcCommand, getDefaultPreMatch } from '/v3/src/pcCommander.js';
+ import { StudioAudio3D, computeBgmTier, countAliveMobileUnits } from '/v3/studio3d/audio3d.js';
+ import { encodeGif } from '/v3/studio/gifEncoder.js';
+-import { analyzeReplay } from '/v32/studio/highlightAnalyzerV31.js';
++import { analyzeReplay } from '/v33/studio/highlightAnalyzerV31.js';
+ import { StudioRenderer3D } from '/v3/studio3d/renderer3d.js';
+ 
+ const canvas = document.getElementById('studioCanvas');
+diff --git a/v32/tests/v32.test.mjs b/v33/tests/v33.test.mjs
+similarity index 79%
+rename from v32/tests/v32.test.mjs
+rename to v33/tests/v33.test.mjs
+index 2125e16..1f0aa9b 100644
+--- a/v32/tests/v32.test.mjs
++++ b/v33/tests/v33.test.mjs
+@@ -11,6 +11,11 @@ import { FOG_H, FOG_SUB, FOG_W, clamp } from '../../v3/src/constants.js';
+ import { GameEngineV31 } from '../engineV31.js';
+ import { analyzeReplay } from '../studio/highlightAnalyzerV31.js';
+ import { clipSegmentToRevealed, serializeStateForRole } from '../roomManager.js';
++import { spawn } from 'node:child_process';
++import { getDefaultPreMatch } from '../../v3/src/pcCommander.js';
++import { createHeadlessRenderer, buildTeamViewEngine } from '../vision/headlessRenderer.mjs';
++import { sanitizePreMatch, sanitizeCommand, extractJson, findVisionViolation } from '../agents/vision_agent.mjs';
++import { loadImage } from '@napi-rs/canvas';
+ 
+ function connectWs(url) {
+   return new Promise((resolve, reject) => {
+@@ -80,7 +85,7 @@ function connectWs(url) {
+ }
+ 
+ async function startTestServer(t, opts = {}) {
+-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'arena-v32-test-'));
++  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'arena-v33-test-'));
+   const { server, roomManager, close } = createOnlineServer({
+     replaysDir: tmpDir,
+     tickIntervalMs: 10,
+@@ -370,7 +375,7 @@ test('V31-3: PvP permissions (#8,#9,#10), forfeit replay reproduction (#13), V3.
+   assert.equal(listJson.replays[0].id, endBlue.replayId);
+ 
+   const repData = await (await fetch(`${baseHttp}/api/replays/${encodeURIComponent(endBlue.replayId)}`)).json();
+-  assert.equal(repData.meta.version, '3.2');
++  assert.equal(repData.meta.version, '3.3');
+ 
+   // #13 Replaying via GameEngineV31 & Studio3D highlightAnalyzerV31 reproduces forfeit outcome accurately
+   const replayed = GameEngineV31.fromReplay(repData);
+@@ -627,14 +632,14 @@ test('V31-6: Origin check (#17), 128KB payload cap (#19), rate limit (#20), hear
+     '/styles.css',
+     '/app.js',
+     '/remoteAdapter.js',
+-    '/v32/engineV31.js',
+-    '/v32/studio/highlightAnalyzerV31.js',
++    '/v33/engineV31.js',
++    '/v33/studio/highlightAnalyzerV31.js',
+     '/renderer-v2.js',
+     '/aiClient.js',
+     '/src/engine.js',
+     '/src/scoring.js',
+-    '/v32/studio3d/',
+-    '/v32/studio3d/studio3dApp.js',
++    '/v33/studio3d/',
++    '/v33/studio3d/studio3dApp.js',
+     '/v3/studio3d/renderer3d.js',
+     '/v2/vendor/three.min.js',
+   ];
+@@ -646,8 +651,8 @@ test('V31-6: Origin check (#17), 128KB payload cap (#19), rate limit (#20), hear
+   const bad1 = await fetch(`${baseHttp}/../../package.json`);
+   assert.ok(bad1.status === 403 || bad1.status === 404);
+ 
+-  const appSrc = await fs.readFile(path.resolve('v32/public/app.js'), 'utf8');
+-  const studioSrc = await fs.readFile(path.resolve('v32/studio3d/studio3dApp.js'), 'utf8');
++  const appSrc = await fs.readFile(path.resolve('v33/public/app.js'), 'utf8');
++  const studioSrc = await fs.readFile(path.resolve('v33/studio3d/studio3dApp.js'), 'utf8');
+   assert.equal(appSrc.includes('innerHTML'), false, '#22 app.js must avoid innerHTML completely');
+   assert.ok(!appSrc.includes('Ã') && !appSrc.includes('ð\u009f'), 'app.js clean UTF-8');
+   assert.ok(!studioSrc.includes('Ã') && !studioSrc.includes('ð\u009f'), 'studio3dApp.js clean UTF-8');
+@@ -975,7 +980,7 @@ test('V32-2: Replay keeps real player name on leave_room and on disconnect-timeo
+   assert.equal(repA.players.blue, 'Alice', 'replay.players.blue must not fall back to HUMAN');
+   assert.equal(repA.meta.bluePlayer, 'Alice');
+   assert.ok(repA.winReason.includes('Alice'), 'forfeit reason names the leaver');
+-  assert.equal(repA.meta.version, '3.2');
++  assert.equal(repA.meta.version, '3.3');
+ 
+   // (b) abrupt disconnect -> grace timeout forfeit
+   const b = await startHumanVsPc(t, baseWs, 'Bob');
+@@ -1080,15 +1085,219 @@ test('V32-4: Beam fx with an endpoint in fog is clipped and never reveals the hi
+   assert.equal(specBeam.x1, hidden.x, 'spectator (full reveal) sees the unclipped beam');
+ });
+ 
+-test('V32-5: Legacy /v31/* URLs 301-redirect to /v32/*; version strings report 3.2', async (t) => {
++test('V32-5: Legacy /v31/* URLs 301-redirect to /v33/*; version strings report 3.3', async (t) => {
+   const { baseHttp } = await startTestServer(t);
+   const r1 = await fetch(`${baseHttp}/v31/studio3d/?replay=abc`, { redirect: 'manual' });
+   assert.equal(r1.status, 301);
+-  assert.equal(r1.headers.get('location'), '/v32/studio3d/?replay=abc');
++  assert.equal(r1.headers.get('location'), '/v33/studio3d/?replay=abc');
+   const r2 = await fetch(`${baseHttp}/v31/engineV31.js`, { redirect: 'manual' });
+-  assert.equal(r2.headers.get('location'), '/v32/engineV31.js');
+-  const ok = await fetch(`${baseHttp}/v32/studio3d/`);
++  assert.equal(r2.headers.get('location'), '/v33/engineV31.js');
++  const r3 = await fetch(`${baseHttp}/v32/studio3d/?replay=x`, { redirect: 'manual' });
++  assert.equal(r3.headers.get('location'), '/v33/studio3d/?replay=x', 'V3.2 links redirect too');
++  const ok = await fetch(`${baseHttp}/v33/studio3d/`);
+   assert.equal(ok.status, 200);
+   const health = await (await fetch(`${baseHttp}/api/health`)).json();
+-  assert.equal(health.version, '3.2');
++  assert.equal(health.version, '3.3');
++});
++
++// ============================================================================
++// V3.3 純視覺模式測試（2026-11-30）
++// ============================================================================
++
++function runNode(args, env = {}, timeoutMs = 170_000) {
++  return new Promise((resolve) => {
++    const child = spawn(process.execPath, args, { env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
++    let out = '';
++    child.stdout.on('data', (d) => (out += d));
++    child.stderr.on('data', (d) => (out += d));
++    const timer = setTimeout(() => child.kill(), timeoutMs);
++    child.on('exit', (code) => {
++      clearTimeout(timer);
++      resolve({ code, out });
++    });
++  });
++}
++
++test('V33-1: Vision-only room — agent receives only JPEG + own receipt, never any state JSON', async (t) => {
++  const { baseHttp, baseWs, roomManager } = await startTestServer(t, { tickIntervalMs: 10 });
++  const created = await (
++    await fetch(`${baseHttp}/api/rooms`, {
++      method: 'POST',
++      headers: { 'Content-Type': 'application/json' },
++      body: JSON.stringify({ mapId: 'fortress', blueController: 'ws_agent', redController: 'pc2', visionOnly: true }),
++    })
++  ).json();
++  assert.equal(created.room.visionOnly, true);
++
++  const host = await connectWs(baseWs);
++  const agent = await connectWs(baseWs);
++  t.after(() => {
++    host.close();
++    agent.close();
++  });
++  const seen = [];
++  agent.ws.addEventListener('message', (ev) => seen.push(JSON.parse(ev.data)));
++
++  await host.waitFor((m) => m.type === 'welcome');
++  host.send({ type: 'join_room', roomCode: created.room.code, role: 'spectator', hostToken: created.hostToken });
++  await host.waitFor((m) => m.type === 'joined');
++
++  await agent.waitFor((m) => m.type === 'welcome');
++  agent.send({ type: 'join_room', roomCode: created.room.code, role: 'agent_blue', agentToken: created.agentTokens.blue });
++  const pre = await agent.waitFor((m) => m.type === 'pre_match_request', 8000, 'vision pre_match_request');
++  assert.equal(pre.vision, true);
++  assert.ok(pre.image_b64?.startsWith('/9j/'), 'pre-match terrain image is a JPEG');
++  assert.equal(pre.slots, undefined, 'no V3.1 slots object (labels/coordinates JSON) in vision mode');
++  assert.deepEqual(pre.slot_ids.map((x) => x.id), ['P1', 'P2', 'P3', 'P4', 'P5', 'P6']);
++
++  agent.send({ type: 'pre_match_submit', preMatch: getDefaultPreMatch('fortress', 'blue', 100, 2), ready: true });
++  await waitUntil(() => roomManager.rooms.get(created.room.code).seats.blue.ready, 2000, 'agent ready');
++  let started = false;
++  for (let i = 0; i < 40 && !started; i++) {
++    host.send({ type: 'start_match' });
++    const r = await host.waitFor((m) => m.type === 'match_start' || m.type === 'error', 3000).catch(() => null);
++    started = r?.type === 'match_start';
++    if (!started) await sleep(100);
++  }
++  assert.ok(started, 'match started once renderer is ready');
++
++  // Collect several frames
++  const frames = [];
++  for (let i = 0; i < 4; i++) frames.push(await agent.waitFor((m) => m.type === 'frame', 8000, `frame ${i}`));
++  for (const f of frames) {
++    assert.equal(f.vision, true);
++    assert.equal(f.state, undefined, 'frame must not carry state JSON');
++    assert.equal(f.snapshot, undefined, 'frame must not carry V3.1 snapshot field');
++    assert.ok(f.image_b64.startsWith('/9j/'));
++    assert.ok(f.own.units.every((u) => /^B\d$/.test(u.id)), 'own receipt contains only blue units');
++    assert.deepEqual(Object.keys(f).sort(), ['image_b64', 'image_mime', 'in_combat', 'lock_remaining', 'own', 'seconds', 'tick', 'type', 'vision']);
++  }
++  const img = await loadImage(Buffer.from(frames[0].image_b64, 'base64'));
++  assert.equal(img.width, 816);
++  assert.equal(img.height, 480);
++
++  // Over the whole session so far the agent never received a state message
++  assert.equal(seen.filter((m) => m.type === 'state').length, 0, 'no state messages to a vision agent');
++  const health = await (await fetch(`${baseHttp}/api/health`)).json();
++  assert.equal(health.visionRenderer, 'ready');
++});
++
++test('V33-2: Rendered image leaks nothing from fog — hidden enemy moves & same-bucket HQ HP give identical pixels', async () => {
++  const mk = () => {
++    const e = new GameEngineV31({
++      mapId: 'fortress',
++      seed: 99,
++      preMatch: { blue: getDefaultPreMatch('fortress', 'blue', 100, 2), red: getDefaultPreMatch('fortress', 'red', 120, 2) },
++    });
++    for (let i = 0; i < 60; i++) e.step();
++    return e;
++  };
++  const r = await createHeadlessRenderer();
++  const a = mk();
++  const b = mk();
++  assert.equal(r.captureTeamFrame(a, 'blue').base64, r.captureTeamFrame(b, 'blue').base64, 'deterministic rendering');
++
++  // Find a red mobile unit that blue cannot see, and two fogged cells
++  const hiddenRed = b.units.find((u) => u.team === 'red' && !u.isHq && u.alive && !b.isCellRevealed('blue', u.x, u.y));
++  assert.ok(hiddenRed, 'there is a red unit hidden in fog at tick 60');
++  const fogCells = [];
++  const visCells = [];
++  for (let y = 0.5; y < 10; y += 1) for (let x = 0.5; x < 16; x += 1) (b.isCellRevealed('blue', x, y) ? visCells : fogCells).push({ x, y });
++  const otherFog = fogCells.find((c) => Math.hypot(c.x - hiddenRed.x, c.y - hiddenRed.y) > 2);
++  hiddenRed.x = otherFog.x;
++  hiddenRed.y = otherFog.y;
++  assert.equal(r.captureTeamFrame(a, 'blue').base64, r.captureTeamFrame(b, 'blue').base64, 'moving a hidden enemy inside fog changes nothing in blue view');
++
++  // Enemy HQ (in fog) HP change inside the same 25% bucket -> identical; across buckets -> different
++  const hqA = a.units.find((u) => u.team === 'red' && u.isHq);
++  const hqB = b.units.find((u) => u.team === 'red' && u.isHq);
++  assert.equal(a.isCellRevealed('blue', hqA.x, hqA.y), false, 'red HQ is in blue fog');
++  hqA.hp = hqA.maxHp * 0.8;
++  hqB.hp = hqB.maxHp * 0.9;
++  assert.equal(r.captureTeamFrame(a, 'blue').base64, r.captureTeamFrame(b, 'blue').base64, 'same bucket (75–100%) → same image');
++  hqB.hp = hqB.maxHp * 0.6;
++  assert.notEqual(r.captureTeamFrame(a, 'blue').base64, r.captureTeamFrame(b, 'blue').base64, 'different bucket → visible change');
++  assert.equal(hqB.hp, hqB.maxHp * 0.6, 'view proxy never mutates the real engine');
++  assert.equal(buildTeamViewEngine(a, 'blue').units.find((u) => u.isHq && u.team === 'red').hp, hqA.maxHp);
++
++  // Sanity: moving that enemy into a revealed cell DOES change the picture
++  hiddenRed.x = visCells[0].x;
++  hiddenRed.y = visCells[0].y;
++  hqB.hp = hqB.maxHp * 0.8;
++  assert.notEqual(r.captureTeamFrame(a, 'blue').base64, r.captureTeamFrame(b, 'blue').base64, 'visible enemy is drawn');
++});
++
++test('V33-3: vision_agent sanitizers & self-check', () => {
++  const pm = sanitizePreMatch(
++    {
++      hq: { mode: 'hack', radar_grid: 'Z99' },
++      units: [
++        { type: 'heavy', target_grid: 'p1', stance: 'hold', focus: 'heavy', retreat_hp: 99 },
++        { type: 'heavy', target_grid: 'P2' },
++        { type: 'heavy', target_grid: 'P3' },
++        { type: 'tank', target_grid: 'A1' },
++        { type: 'dog', target_grid: 'H6', stance: 'charge' },
++      ],
++    },
++    100
++  );
++  assert.equal(pm.spent, 90, 'third heavy dropped by budget (35+35+20)');
++  assert.deepEqual(pm.preMatch.units.map((u) => u.type), ['heavy', 'heavy', 'dog']);
++  assert.equal(pm.preMatch.units[0].target_grid, 'P1');
++  assert.equal(pm.preMatch.units[0].retreat_hp, 70);
++  assert.equal(pm.preMatch.units[2].stance, 'skirmish');
++  assert.deepEqual(pm.preMatch.hq, { mode: 'focus_fire', radar_grid: 'H6' });
++
++  const cmd = sanitizeCommand({ units: [{ id: 'b1', target_grid: 'H6' }, { id: 'R1', target_grid: 'A1' }], extra: 1 }, ['B1', 'B2']);
++  assert.deepEqual(cmd.command.units.map((u) => u.id), ['B1'], 'enemy / unknown ids are dropped');
++  assert.equal(cmd.command.extra, undefined);
++
++  assert.deepEqual(extractJson('好的：\n```json\n{"a":1}\n```'), { a: 1 });
++  assert.throws(() => extractJson('no json here'));
++
++  assert.ok(findVisionViolation({ type: 'state' }));
++  assert.ok(findVisionViolation({ type: 'frame', vision: true, state: {} }));
++  assert.ok(findVisionViolation({ type: 'frame', snapshot: {} }));
++  assert.ok(findVisionViolation({ type: 'pre_match_request', slots: [] }));
++  assert.equal(findVisionViolation({ type: 'frame', vision: true, image_b64: 'x', own: { units: [] } }), null);
++});
++
++test('V33-4: vision_agent refuses to play in a non-vision (JSON) room', async (t) => {
++  const { baseHttp, baseWs } = await startTestServer(t);
++  const created = await (
++    await fetch(`${baseHttp}/api/rooms`, {
++      method: 'POST',
++      headers: { 'Content-Type': 'application/json' },
++      body: JSON.stringify({ mapId: 'fortress', blueController: 'ws_agent', redController: 'pc1', visionOnly: false }),
++    })
++  ).json();
++  const logFile = path.join(os.tmpdir(), `v33-violation-${Date.now()}.jsonl`);
++  const res = await runNode(
++    [path.resolve('v33/agents/vision_agent.mjs'), created.room.code, created.agentTokens.blue, 'blue', baseWs.replace(/\/ws$/, '')],
++    { AI_PROVIDER: 'mock', AGENT_LOG: logFile },
++    20_000
++  );
++  assert.equal(res.code, 3, `agent must exit with violation code 3, got ${res.code}\n${res.out}`);
++  const lines = (await fs.readFile(logFile, 'utf8')).trim().split('\n').map((l) => JSON.parse(l));
++  assert.ok(lines.some((l) => l.kind === 'violation'));
++  await fs.rm(logFile, { force: true });
++});
++
++test('V33-5: run_series end-to-end (mock vision AI vs PC2, accelerated) writes per-match records with frames', async () => {
++  const out = await fs.mkdtemp(path.join(os.tmpdir(), 'v33-series-'));
++  const res = await runNode([path.resolve('v33/tools/run_series.mjs'), '--matches', '1', '--tick', '8', '--out', out], { AI_PROVIDER: 'mock' });
++  assert.equal(res.code, 0, res.out.slice(-2000));
++  const summary = await fs.readFile(path.join(out, 'series-summary.md'), 'utf8');
++  assert.ok(summary.includes('純視覺（只看圖）'));
++  const rec = JSON.parse(await fs.readFile(path.join(out, 'match-01', 'match.json'), 'utf8'));
++  assert.equal(rec.mode, 'vision-only');
++  assert.ok(rec.agentStats.blue.decisions >= 3);
++  assert.equal(rec.agentStats.blue.violations, 0);
++  assert.equal(rec.agentStats.blue.lockedRejected, 0, 'agent waits for server-side unlock (no locked rejections)');
++  const frames = await fs.readdir(path.join(out, 'match-01', 'frames-blue'));
++  assert.ok(frames.includes('prematch.jpg'));
++  assert.ok(frames.filter((f) => f.startsWith('frame-')).length >= 3);
++  const md = await fs.readFile(path.join(out, 'match-01', 'match.md'), 'utf8');
++  assert.ok(md.includes('看到的圖 → 下的參數'));
++  await fs.rm(out, { recursive: true, force: true });
+ });
+diff --git a/v33/tools/run_series.mjs b/v33/tools/run_series.mjs
+new file mode 100644
+index 0000000..0b837d8
+--- /dev/null
++++ b/v33/tools/run_series.mjs
+@@ -0,0 +1,301 @@
++/**
++ * V3.3 自動連戰腳本：外部 AI vs PC Bot（第一部分）或 AI vs AI（第二部分），逐場留下紀錄。
++ *
++ * 用法（專案根目錄）：
++ *   node v33/tools/run_series.mjs [選項]
++ *
++ * 選項：
++ *   --matches N        場數（預設 3，上限 10）
++ *   --map ID           fortress | taiji（預設 fortress）
++ *   --blue CMD         藍方 Agent 指令（預設 "node v33/agents/vision_agent.mjs"）
++ *   --red  CMD|pcN     紅方：pc1 / pc2 / pc3（預設 pc2），或另一個 Agent 指令（AI vs AI）
++ *   --blue-env K=V,..  只給藍方 Agent 的環境變數（例：AI_PROVIDER=gemini,AI_MODEL=gemini-4-neon）
++ *   --red-env  K=V,..  只給紅方 Agent 的環境變數
++ *   --tick MS          模擬一個 tick 的毫秒數（預設 50＝正常速度；接真實模型時請勿加速）
++ *   --json             改用 V3.2 JSON 模式（非純視覺，只供比較）
++ *   --out DIR          紀錄輸出資料夾（預設 v33/records/<時間>）
++ *
++ * Agent 會自動收到參數：<ROOM_CODE> <AGENT_TOKEN> <blue|red> <ws_url>，
++ * 以及環境變數 AGENT_LOG（決策 JSONL）與 AGENT_FRAMES_DIR（每次決策當下的圖片）。
++ */
++import { spawn } from 'node:child_process';
++import fs from 'node:fs/promises';
++import { existsSync, readFileSync } from 'node:fs';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { createOnlineServer } from '../server.mjs';
++
++const __dirname = path.dirname(fileURLToPath(import.meta.url));
++
++function parseArgs(argv) {
++  const o = { matches: 3, map: 'fortress', blue: `node ${path.join(__dirname, '..', 'agents', 'vision_agent.mjs')}`, red: 'pc2', tick: 50, vision: true, blueEnv: {}, redEnv: {}, out: '' };
++  const kv = (s) => Object.fromEntries(String(s || '').split(',').filter(Boolean).map((p) => [p.slice(0, p.indexOf('=')), p.slice(p.indexOf('=') + 1)]));
++  for (let i = 0; i < argv.length; i++) {
++    const a = argv[i];
++    const v = () => argv[++i];
++    if (a === '--matches') o.matches = Math.max(1, Math.min(10, Number(v()) || 3));
++    else if (a === '--map') o.map = v();
++    else if (a === '--blue') o.blue = v();
++    else if (a === '--red') o.red = v();
++    else if (a === '--tick') o.tick = Math.max(5, Number(v()) || 50);
++    else if (a === '--json') o.vision = false;
++    else if (a === '--blue-env') o.blueEnv = kv(v());
++    else if (a === '--red-env') o.redEnv = kv(v());
++    else if (a === '--out') o.out = v();
++    else throw new Error(`未知參數 ${a}`);
++  }
++  return o;
++}
++
++const opt = parseArgs(process.argv.slice(2));
++const redIsPc = /^pc[123]$/.test(opt.red);
++const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
++const outDir = path.resolve(opt.out || path.join(__dirname, '..', 'records', stamp));
++await fs.mkdir(outDir, { recursive: true });
++
++const { server, roomManager, close } = createOnlineServer({ replaysDir: path.join(outDir, 'replays'), tickIntervalMs: opt.tick });
++await new Promise((r) => server.listen(0, '127.0.0.1', r));
++const { port } = server.address();
++const httpBase = `http://127.0.0.1:${port}`;
++const wsBase = `ws://127.0.0.1:${port}`;
++const modeZh = opt.vision ? '純視覺（只看圖）' : 'JSON（非純視覺）';
++console.log(`[series] ${opt.matches} 場｜${opt.map}｜藍=${opt.blue}｜紅=${opt.red}｜${modeZh}｜tick ${opt.tick}ms`);
++
++function openWs(url) {
++  return new Promise((resolve, reject) => {
++    const ws = new WebSocket(url);
++    const q = [];
++    const waiters = [];
++    ws.addEventListener('message', (ev) => {
++      const m = JSON.parse(ev.data);
++      const i = waiters.findIndex((w) => w.pred(m));
++      if (i >= 0) waiters.splice(i, 1)[0].res(m);
++      else q.push(m);
++    });
++    ws.addEventListener('open', () =>
++      resolve({
++        send: (o) => ws.send(JSON.stringify(o)),
++        close: () => ws.close(),
++        waitFor: (pred, ms = 20000) => {
++          const i = q.findIndex(pred);
++          if (i >= 0) return Promise.resolve(q.splice(i, 1)[0]);
++          return new Promise((res, rej) => {
++            const t = setTimeout(() => rej(new Error('等待逾時')), ms);
++            waiters.push({ pred, res: (m) => (clearTimeout(t), res(m)) });
++          });
++        },
++      })
++    );
++    ws.addEventListener('error', reject);
++  });
++}
++
++function spawnAgent(cmd, extraEnv, args, tag) {
++  const parts = cmd.split(' ').filter(Boolean);
++  const lines = [];
++  const child = spawn(parts[0], [...parts.slice(1), ...args], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...extraEnv } });
++  child.stdout.on('data', (d) => lines.push(...String(d).trim().split('\n')));
++  child.stderr.on('data', (d) => lines.push(...String(d).trim().split('\n').map((l) => `[stderr] ${l}`)));
++  const exited = new Promise((r) => child.on('exit', (code) => r(code)));
++  return { child, lines, exited, tag };
++}
++
++function readJsonl(file) {
++  if (!existsSync(file)) return [];
++  return readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
++}
++
++function summarizeAgent(entries) {
++  const decisions = entries.filter((e) => e.kind === 'decision');
++  const lat = decisions.map((e) => e.latencyMs).filter((x) => Number.isFinite(x));
++  const sum = (k) => entries.reduce((s, e) => s + (Number(e[k]) || 0), 0);
++  return {
++    agent: entries.find((e) => e.agent)?.agent || '',
++    decisions: decisions.length,
++    sent: decisions.filter((e) => e.sent).length,
++    accepted: decisions.filter((e) => e.ack === 'accepted' || e.ack === 'ok').length,
++    lockedRejected: decisions.filter((e) => e.ack === 'locked').length,
++    invalid: decisions.filter((e) => e.valid === false).length,
++    errors: entries.filter((e) => e.error).length,
++    violations: entries.filter((e) => e.kind === 'violation').length,
++    prematchFallback: entries.some((e) => e.kind === 'prematch' && e.fallback),
++    avgLatencyMs: lat.length ? Math.round(lat.reduce((a, b) => a + b, 0) / lat.length) : null,
++    maxLatencyMs: lat.length ? Math.max(...lat) : null,
++    promptTokens: sum('promptTokens'),
++    completionTokens: sum('completionTokens'),
++  };
++}
++
++async function playOne(idx) {
++  const nn = String(idx).padStart(2, '0');
++  const matchDir = path.join(outDir, `match-${nn}`);
++  await fs.mkdir(matchDir, { recursive: true });
++
++  const created = await (
++    await fetch(`${httpBase}/api/rooms`, {
++      method: 'POST',
++      headers: { 'Content-Type': 'application/json' },
++      body: JSON.stringify({
++        mapId: opt.map,
++        blueController: 'ws_agent',
++        redController: redIsPc ? opt.red : 'ws_agent',
++        visionOnly: opt.vision,
++        spectatorDelaySec: 0,
++        name: `series-${idx}`,
++      }),
++    })
++  ).json();
++  if (!created.ok) throw new Error(`建房失敗 ${created.error}`);
++  const code = created.room.code;
++
++  const host = await openWs(`${wsBase}/ws`);
++  await host.waitFor((m) => m.type === 'welcome');
++  host.send({ type: 'join_room', roomCode: code, role: 'spectator', playerName: 'SeriesHost', hostToken: created.hostToken });
++  await host.waitFor((m) => m.type === 'joined');
++
++  const sides = [{ team: 'blue', cmd: opt.blue, env: opt.blueEnv }];
++  if (!redIsPc) sides.push({ team: 'red', cmd: opt.red, env: opt.redEnv });
++  const agents = sides.map((s) =>
++    spawnAgent(
++      s.cmd,
++      { ...s.env, AGENT_LOG: path.join(matchDir, `agent-${s.team}.jsonl`), AGENT_FRAMES_DIR: path.join(matchDir, `frames-${s.team}`) },
++      [code, created.agentTokens[s.team], s.team, wsBase],
++      s.team
++    )
++  );
++
++  const room = roomManager.rooms.get(code);
++  const t0 = Date.now();
++  const readyAll = () => sides.every((s) => room.seats[s.team].conn && room.seats[s.team].ready);
++  while (!readyAll()) {
++    if (Date.now() - t0 > 90_000) throw new Error('Agent 未在 90 秒內入座並完成開局配兵');
++    await new Promise((r) => setTimeout(r, 100));
++  }
++  // 純視覺渲染器可能仍在載入：重試開局
++  let started = false;
++  for (let i = 0; i < 50 && !started; i++) {
++    host.send({ type: 'start_match' });
++    const r = await host.waitFor((m) => m.type === 'match_start' || m.type === 'error', 5000).catch(() => null);
++    if (r?.type === 'match_start') started = true;
++    else await new Promise((res) => setTimeout(res, 200));
++  }
++  if (!started) throw new Error('無法開局（渲染器或席位未就緒）');
++
++  const end = await host.waitFor((m) => m.type === 'match_end', 15 * 60_000);
++  const wallSec = Number(((Date.now() - t0) / 1000).toFixed(1));
++  await Promise.race([Promise.all(agents.map((a) => a.exited)), new Promise((r) => setTimeout(r, 3000))]);
++  for (const a of agents) a.child.kill();
++  host.close();
++
++  const replay = await roomManager.getReplay(end.replayId);
++  const agentStats = {};
++  const agentDecisions = {};
++  for (const a of agents) {
++    const entries = readJsonl(path.join(matchDir, `agent-${a.tag}.jsonl`));
++    agentStats[a.tag] = summarizeAgent(entries);
++    agentDecisions[a.tag] = entries.filter((e) => e.kind === 'decision' || e.kind === 'prematch');
++    await fs.writeFile(path.join(matchDir, `agent-${a.tag}.stdout.log`), a.lines.join('\n'));
++  }
++
++  const rec = {
++    match: idx,
++    roomCode: code,
++    map: opt.map,
++    mode: opt.vision ? 'vision-only' : 'json',
++    blue: opt.blue,
++    red: opt.red,
++    winner: end.winner,
++    winReason: end.winReason,
++    gameSeconds: Number(((replay?.totalTicks || 0) / 20).toFixed(1)),
++    wallSeconds: wallSec,
++    scores: end.scores,
++    agentStats,
++    replayId: end.replayId,
++  };
++  await fs.writeFile(path.join(matchDir, 'match.json'), JSON.stringify(rec, null, 2));
++
++  const sc = (t) => end.scores?.[t];
++  const bd = (t) => sc(t)?.breakdown || {};
++  const md = [
++    `# 第 ${idx} 場紀錄`,
++    '',
++    '| 項目 | 內容 |',
++    '|---|---|',
++    `| 房間 | ${code} |`,
++    `| 模式 | ${modeZh} |`,
++    `| 地圖 | ${opt.map} |`,
++    `| 藍方 | ${agentStats.blue?.agent || opt.blue} |`,
++    `| 紅方 | ${redIsPc ? opt.red.toUpperCase() : agentStats.red?.agent || opt.red} |`,
++    `| 勝方 | ${end.winner}（${end.winReason}） |`,
++    `| 遊戲時間 / 實際耗時 | ${rec.gameSeconds}s / ${wallSec}s |`,
++    ...['blue', 'red'].map((t) => `| ${t === 'blue' ? '藍' : '紅'}方評分 | ${sc(t)?.total}分 [${sc(t)?.grade}] 營${bd(t).hqDamage}/殲${bd(t).combatElim}/控${bd(t).mapControl}/存${bd(t).survival}/賞${bd(t).tacticalBonus}/勝${bd(t).outcome} |`),
++    `| 回放檔 | \`replays/${end.replayId}.replay.json\` |`,
++    '',
++    '## AI 統計',
++    '',
++    '| 方 | 決策次數 | 已送出 | 被接受 | 鎖定拒收 | 格式不合法 | 錯誤 | 違規收到 JSON | 開局用預設 | 平均延遲 | 最長延遲 | 輸入/輸出 token |',
++    '|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---|',
++    ...Object.entries(agentStats).map(([t, s]) => `| ${t} | ${s.decisions} | ${s.sent} | ${s.accepted} | ${s.lockedRejected} | ${s.invalid} | ${s.errors} | ${s.violations} | ${s.prematchFallback ? '是' : '否'} | ${s.avgLatencyMs ?? '-'}ms | ${s.maxLatencyMs ?? '-'}ms | ${s.promptTokens}/${s.completionTokens} |`),
++    '',
++    ...Object.entries(agentDecisions).flatMap(([t, list]) => [
++      `## ${t === 'blue' ? '藍' : '紅'}方 AI 決策紀錄（看到的圖 → 下的參數）`,
++      '',
++      '| 秒 | 看到的圖 | 延遲 | 結果 | thought | 下達參數 |',
++      '|---:|---|---:|---|---|---|',
++      ...list.map((e) => {
++        const cmd = e.command
++          ? (e.command.units || []).map((u) => `${u.id || u.type}→${u.target_grid || ''}/${u.stance || ''}/${u.focus || ''}`).join('；') + (e.command.hq ? `｜HQ ${e.command.hq.mode}@${e.command.hq.radar_grid}` : '')
++          : '';
++        const result = e.error ? `錯誤：${e.error}` : e.kind === 'prematch' ? (e.fallback ? '開局（預設）' : '開局') : e.ack || (e.sent ? '已送出' : '未送出');
++        const img = e.frameFile ? `[${e.frameFile}](frames-${t}/${e.frameFile})` : '-';
++        return `| ${e.seconds ?? 0} | ${img} | ${e.latencyMs ?? '-'}ms | ${result} | ${String(e.command?.thought || '').replace(/\|/g, '/')} | ${cmd.replace(/\|/g, '/')} |`;
++      }),
++      '',
++    ]),
++  ].join('\n');
++  await fs.writeFile(path.join(matchDir, 'match.md'), md);
++  const bs = agentStats.blue;
++  console.log(
++    `[series] 第 ${idx} 場：${end.winner} 勝｜藍 ${sc('blue')?.total}[${sc('blue')?.grade}] vs 紅 ${sc('red')?.total}[${sc('red')?.grade}]｜${rec.gameSeconds}s｜藍方決策 ${bs?.decisions} 次，違規 ${bs?.violations}`
++  );
++  return rec;
++}
++
++const results = [];
++for (let i = 1; i <= opt.matches; i++) {
++  try {
++    results.push(await playOne(i));
++  } catch (err) {
++    console.error(`[series] 第 ${i} 場失敗：${err.message}`);
++    results.push({ match: i, error: err.message });
++  }
++}
++
++const blueWins = results.filter((x) => x.winner === 'blue').length;
++const redWins = results.filter((x) => x.winner === 'red').length;
++const summary = [
++  `# 連戰總結（${stamp}）`,
++  '',
++  '| 項目 | 內容 |',
++  '|---|---|',
++  `| 模式 | ${modeZh} |`,
++  `| 地圖 | ${opt.map} |`,
++  `| 藍方 | ${results.find((r) => r.agentStats)?.agentStats?.blue?.agent || opt.blue} |`,
++  `| 紅方 | ${redIsPc ? opt.red.toUpperCase() : results.find((r) => r.agentStats)?.agentStats?.red?.agent || opt.red} |`,
++  `| 場數 | ${opt.matches}（藍勝 ${blueWins}／紅勝 ${redWins}） |`,
++  `| tick | ${opt.tick}ms${opt.tick < 50 ? '（加速，僅供流程測試）' : '（正常速度）'} |`,
++  '',
++  '| 場次 | 勝方 | 原因 | 遊戲秒數 | 藍評分 | 紅評分 | 藍決策 | 藍平均延遲 | 違規 | 紀錄 |',
++  '|---:|---|---|---:|---|---|---:|---:|---:|---|',
++  ...results.map((x) =>
++    x.error
++      ? `| ${x.match} | 失敗 | ${x.error} | | | | | | | |`
++      : `| ${x.match} | ${x.winner} | ${x.winReason} | ${x.gameSeconds} | ${x.scores?.blue?.total} [${x.scores?.blue?.grade}] | ${x.scores?.red?.total} [${x.scores?.red?.grade}] | ${x.agentStats.blue?.decisions} | ${x.agentStats.blue?.avgLatencyMs ?? '-'}ms | ${(x.agentStats.blue?.violations || 0) + (x.agentStats.red?.violations || 0)} | [match-${String(x.match).padStart(2, '0')}/match.md](match-${String(x.match).padStart(2, '0')}/match.md) |`
++  ),
++  '',
++].join('\n');
++await fs.writeFile(path.join(outDir, 'series-summary.md'), summary);
++console.log(summary);
++console.log(`[series] 紀錄資料夾：${outDir}`);
++await close();
++process.exit(results.some((r) => r.error) ? 1 : 0);
+diff --git a/v33/vision/headlessRenderer.mjs b/v33/vision/headlessRenderer.mjs
+new file mode 100644
+index 0000000..7e4200b
+--- /dev/null
++++ b/v33/vision/headlessRenderer.mjs
+@@ -0,0 +1,105 @@
++/**
++ * V3.3 無頭（Node.js）戰場畫面渲染器
++ *
++ * 目的：讓伺服器在「純視覺房間」為外部 AI 畫出己方迷霧視角的 816×480 JPEG，
++ * 與瀏覽器版 V3 `TacticalRendererV2.captureTeamFrame()` 完全相同的畫面。
++ *
++ * 作法：直接載入 v3/public/renderer-v2.js 原始碼（不複製、不修改），
++ * 只在記憶體中把瀏覽器絕對路徑 `/src/constants.js` 改指向 v3/src/constants.js，
++ * 並以 @napi-rs/canvas 提供 `document.createElement('canvas')`。
++ *
++ * 依賴：@napi-rs/canvas（只在純視覺模式需要；一般房間不載入此模組）。
++ * 中文字型：Windows 內建；Linux / GitHub Actions 需安裝 fonts-noto-cjk。
++ */
++import fs from 'node:fs/promises';
++import os from 'node:os';
++import path from 'node:path';
++import crypto from 'node:crypto';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++
++const __dirname = path.dirname(fileURLToPath(import.meta.url));
++const ROOT_DIR = path.resolve(__dirname, '..', '..');
++const RENDERER_SRC = path.join(ROOT_DIR, 'v3', 'public', 'renderer-v2.js');
++const CONSTANTS_URL = pathToFileURL(path.join(ROOT_DIR, 'v3', 'src', 'constants.js')).href;
++
++let modulePromise = null;
++
++async function loadCanvasLib() {
++  try {
++    return await import('@napi-rs/canvas');
++  } catch (err) {
++    const e = new Error(
++      '純視覺模式需要 @napi-rs/canvas：請在 v33/ 目錄執行 `npm install`（' + err.message + '）'
++    );
++    e.code = 'VISION_RENDERER_UNAVAILABLE';
++    throw e;
++  }
++}
++
++async function loadRendererModule() {
++  const canvasLib = await loadCanvasLib();
++  // Minimal DOM shim: renderer-v2 only calls document.createElement('canvas')
++  if (typeof globalThis.document === 'undefined') {
++    globalThis.document = {
++      createElement(tag) {
++        if (tag !== 'canvas') throw new Error(`headless shim only supports <canvas>, got <${tag}>`);
++        return canvasLib.createCanvas(1, 1);
++      },
++    };
++  }
++
++  const src = await fs.readFile(RENDERER_SRC, 'utf8');
++  const patched = src.replace(/from\s+['"]\/src\/constants\.js['"]/g, `from '${CONSTANTS_URL}'`);
++  if (patched === src) throw new Error('renderer-v2.js import of /src/constants.js not found');
++  const hash = crypto.createHash('sha256').update(patched).digest('hex').slice(0, 12);
++  const cacheDir = path.join(os.tmpdir(), 'arena-v33-renderer');
++  await fs.mkdir(cacheDir, { recursive: true });
++  const cachedFile = path.join(cacheDir, `renderer-v2.${hash}.mjs`);
++  await fs.writeFile(cachedFile, patched, 'utf8');
++  const mod = await import(pathToFileURL(cachedFile).href);
++  return { mod, canvasLib, sourceSha256: hash };
++}
++
++/**
++ * 建立一個無頭渲染器。回傳物件提供：
++ * - captureTeamFrame(engine, team) → { base64, captureMs, sizeKb }（與瀏覽器版相同格式）
++ */
++export async function createHeadlessRenderer() {
++  if (!modulePromise) modulePromise = loadRendererModule();
++  const { mod, canvasLib, sourceSha256 } = await modulePromise;
++  const main = canvasLib.createCanvas(1088, 640);
++  const renderer = new mod.TacticalRendererV2(main);
++  return {
++    sourceSha256,
++    captureTeamFrame(engine, team) {
++      const t = team === 'red' ? 'red' : 'blue';
++      return renderer.captureTeamFrame(buildTeamViewEngine(engine, t), t);
++    },
++  };
++}
++
++/**
++ * V3.3 反作弊：renderer-v2 的頂部血條永遠畫出雙方主營的精確血量。
++ * 為了與 V3.1 #5（迷霧中的敵方主營只給 25% 區間）一致，在不修改 V3.0 繪圖檔的前提下，
++ * 以「視角代理物件」把敵方主營（未揭露時）的 hp 量化後再交給繪圖程式。
++ * 代理物件以 Object.create(engine) 建立：引擎方法與迷霧資料照常沿用，只覆寫 units。
++ */
++export function buildTeamViewEngine(engine, team) {
++  const enemyHq = engine.units.find((u) => u.isHq && u.team !== team);
++  if (!enemyHq || !enemyHq.alive || engine.isCellRevealed(team, enemyHq.x, enemyHq.y)) return engine;
++  const step = Math.max(1, enemyHq.maxHp / 4);
++  const quantHp = Math.min(enemyHq.maxHp, Math.ceil(enemyHq.hp / step) * step);
++  const view = Object.create(engine);
++  view.units = engine.units.map((u) => (u === enemyHq ? Object.assign(Object.create(u), { hp: quantHp }) : u));
++  return view;
++}
++
++/** 檢查目前環境能否使用純視覺模式（不丟例外）。 */
++export async function isVisionRendererAvailable() {
++  try {
++    await createHeadlessRenderer();
++    return true;
++  } catch {
++    return false;
++  }
++}

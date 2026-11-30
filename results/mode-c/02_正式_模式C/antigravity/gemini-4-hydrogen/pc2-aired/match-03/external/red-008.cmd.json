@@ -1,0 +1,11 @@
+{
+  "thought": "1. 76s成功佔領F4，雙中繼點F4/K7皆為紅方持有！ 2. R3工蜂46%@K7被集火，其餘全員健康 3. 主營1740(-60，最後一次打擊) 4. 目標：R2固守F4、R1/R4/R5守K7，R3撤往O9並開啟repair_aura加速回血",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "O9", "stance": "evade",    "focus": "support", "retreat_hp": 50 },
+    { "id": "R4", "target_grid": "K7", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "K7", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

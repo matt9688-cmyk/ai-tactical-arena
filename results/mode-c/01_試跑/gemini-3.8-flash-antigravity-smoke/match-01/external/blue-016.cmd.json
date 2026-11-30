@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有；2.敵R2/R3/R4/R5四機全退守J6，僅敵R1重裝在H5；B1在G5(383血)單挑，B2與雙工蜂在F4；3.主營-60受打擊；4.目標：B1退回F4貼身接受雙工蜂強效治療同時射程續打H5，B2在F4護衛，主營雷達監控J6與南橋要衝",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "J6"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "thought": "1. RL1(F4)藍持爭奪中，RL2(K7)藍方B2正佔領中(1.1/10秒) 2. R2狗殘血13@M8撤退、R5無人機殘血51@G3、R4無人機@G2、R1重裝@F4；B3殘血13%撤往B2 3. 主營-100(軌道打擊) 4. 目標：B2改target_grid K7(hold/retreat 25)搶下陽眼中繼點，B1守F4拖住R1，B5轉F4收掉51血R5並支援B1，B3回B2回血",
+  "hq": { "mode": "repair_aura", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "B2", "stance": "hold",     "focus": "support", "retreat_hp": 45 },
+    { "id": "B5", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

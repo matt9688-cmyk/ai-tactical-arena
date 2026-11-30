@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持爭奪中、RL2(K7)紅持，剩60秒(主營739 vs 紅<=1200) 2. B5滿血、B3已63%@E4、B2(30%)撤回中；敵R4(51)@E6、R5(142)@E6、R3(208)@E6、R1重裝@F5 3. 主營739(-120) 4. 目標：B5滿血立刻回F4集火收掉51血R4，B3回F4雙工蜂護航B1前壓F5，主營維持repair_aura讓B2快速回血再反撲",
+  "hq": { "mode": "repair_aura", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F5", "stance": "advance",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade",    "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

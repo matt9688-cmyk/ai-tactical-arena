@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1被藍方佔領發動打擊；RL2我方持續佔領，剩餘20秒比數2340:≤600勝券在握。2. 我方擊殺敵B2機器狗！我方全體健康存活。3. 己方主營2340。4. 保持K7固守，集火殘血敵機，迎接終局。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "R2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "L7", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R5", "target_grid": "L6", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

@@ -1,0 +1,1 @@
+{"thought":"210秒｜主營1260對敵≤600，剩30秒，領先600以上，勝勢已定。R1(139血)與R2續守K7集火B1，即使R1倒下藍方也需10秒才能奪K7，來不及翻盤。","hq":{"mode":"focus_fire","radar_grid":"F4"},"units":[{"id":"R1","target_grid":"K7","stance":"hold","focus":"heavy","retreat_hp":10},{"id":"R2","target_grid":"K7","stance":"hold","focus":"heavy","retreat_hp":20}]}

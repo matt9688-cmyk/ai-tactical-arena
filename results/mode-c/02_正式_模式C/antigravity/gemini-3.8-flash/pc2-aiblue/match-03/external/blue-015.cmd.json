@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方穩固持有穩定打擊，RL2(K7)敵方持有。2.敵R1孤重裝已潰逃至H4北橋，僅剩132殘血！雙狗B3(442血)、B2(255血)在G4正好扼守橋頭近身撲咬。3.己方主營1020。4.主要目標：雙狗直撲H4斬殺最後132血之R1重裝，全滅敵軍！隨後全速過橋奪取K7中繼點！",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "advance", "focus": "heavy", "retreat_hp": 10 },
+    { "id": "B2", "target_grid": "H4", "stance": "advance", "focus": "heavy", "retreat_hp": 15 },
+    { "id": "B3", "target_grid": "H4", "stance": "advance", "focus": "heavy", "retreat_hp": 15 }
+  ]
+}

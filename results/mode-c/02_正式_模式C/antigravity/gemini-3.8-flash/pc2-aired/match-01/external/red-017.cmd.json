@@ -1,0 +1,10 @@
+{
+  "thought": "1.敵主營僅剩180HP，雙中繼點即將於2s與5.6s內發動致命打擊直接終結比賽！2.敵軍主力受困D3無力回天，B1重裝在L6殘存434。3.己方主營2040健康。4.全軍死守當前點位確保中繼點持有，R2/R4/R5鎮守F4，R1固守K7，準備收割勝利。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R4", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

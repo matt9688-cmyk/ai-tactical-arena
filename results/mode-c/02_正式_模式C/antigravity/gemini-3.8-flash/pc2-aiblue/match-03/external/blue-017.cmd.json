@@ -1,0 +1,9 @@
+{
+  "thought": "1.雙中繼點全部歸藍方！RL1(F4)與RL2(K7)均為己方持有，雙軌道重砲全面開火轟炸敵家！2.敵方僅存R1重裝在N8殘血78。己方B1(473血)、B3(442滿血狗)、B2(102血)齊聚K7。3.己方主營840領先敵方780。4.主要目標：全軍在K7紋絲不動hold結陣固守，不越塔衝擊敵家，享受雙中繼點每6秒120點滅頂之災砲火，靜待敵主營灰飛煙滅！",
+  "hq": { "mode": "radar_pulse", "radar_grid": "O9" },
+  "units": [
+    { "id": "B1", "target_grid": "K7", "stance": "hold", "focus": "heavy", "retreat_hp": 10 },
+    { "id": "B2", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B3", "target_grid": "K7", "stance": "hold", "focus": "low_hp", "retreat_hp": 10 }
+  ]
+}

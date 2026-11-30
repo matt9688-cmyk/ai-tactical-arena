@@ -1,0 +1,9 @@
+{
+  "thought": "1.中繼點RL1(F4)己方持續持有，1秒後再次打擊；RL2(K7)敵方持有。2.敵R2狗在E3僅剩58殘血瀕死！雙狗B3(442血)、B2(303血)完成包夾；敵工蜂273血在F2。3.己方主營1740。4.主要目標：全軍在1秒內斬殺58血R2狗，隨即順勢撲殺F2孤立無援的273血敵工蜂！徹底肅清己方半場所有敵軍！",
+  "hq": { "mode": "focus_fire", "radar_grid": "E3" },
+  "units": [
+    { "id": "B1", "target_grid": "F3", "stance": "hold", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B2", "target_grid": "F2", "stance": "advance", "focus": "low_hp", "retreat_hp": 15 },
+    { "id": "B3", "target_grid": "F2", "stance": "advance", "focus": "low_hp", "retreat_hp": 15 }
+  ]
+}

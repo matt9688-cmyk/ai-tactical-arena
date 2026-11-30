@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有但遭敵R3工蜂進圈爭奪，RL2紅方持有；2.敵R3在F4、敵R2在D4與B2纏鬥、敵無人機在G4/H4；3.主營-120受打擊；4.目標：B1在F4改focus為support速斬敵R3工蜂解除爭奪，B2在D4拚殺敵R2狗，雙工蜂守F4強補B1",
+  "hq": {
+    "mode": "focus_fire",
+    "radar_grid": "F4"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "D4",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

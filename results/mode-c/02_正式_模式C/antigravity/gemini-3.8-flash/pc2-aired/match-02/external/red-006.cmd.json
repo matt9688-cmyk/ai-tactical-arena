@@ -1,0 +1,11 @@
+{
+  "thought": "1.RL2陽眼穩定持有打擊敵營降至1920，RL1陰眼仍屬藍方。2.敵主力(B1/B2/B4/B5)集結壓向I6/J6/I7，敵B2狗殘血143，己方R2與R4後撤補血。3.己方主營2160。4.主營切換repair_aura光環為後撤部隊速刷滿血，R1重裝在K7/J6正面頂住迎擊B2殘血狗，R5工蜂支援R1，R3與R2回主營修整後反打。",
+  "hq": { "mode": "repair_aura", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "J6", "stance": "advance", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "O9", "stance": "evade", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R3", "target_grid": "O9", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "R4", "target_grid": "O9", "stance": "evade", "focus": "nearest", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "K7", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

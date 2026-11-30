@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，未受爭奪。2. 敵軍僅剩 R1 重裝(883HP)在 G5。我方 B3 工蜂回滿血 300HP 正全力維修前線。3. 己方主營 961。4. 本回合目標：B2 重裝固守 F4 並接受 B3 工蜂治療；B1 在 E4 側翼掩護；雙無人機集火 R1 重裝，擴大勝果。",
+  "hq": { "mode": "repair_aura", "radar_grid": "G5" },
+  "units": [
+    { "id": "B1", "target_grid": "E4", "stance": "hold", "focus": "heavy", "retreat_hp": 25 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "heavy", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "D4", "stance": "skirmish", "focus": "heavy", "retreat_hp": 25 },
+    { "id": "B5", "target_grid": "D4", "stance": "skirmish", "focus": "heavy", "retreat_hp": 25 }
+  ]
+}

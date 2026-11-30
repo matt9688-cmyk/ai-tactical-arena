@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持、RL2(K7)紅持 2. 我方五單位全員在F4/E3集結且血量健康(78%-100%)；敵R4(151)@D4、R5(149)@D5、R2狗(348)@G5、R3工蜂@D6、R1重裝@H6 3. 主營-120(軌道打擊) 4. 目標：B1/B2/B3/B4穩守F4集火低血量，B5已回血至78%改skirmish回F4協助收掉R4/R5無人機",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 35 }
+  ]
+}

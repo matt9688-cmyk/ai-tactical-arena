@@ -1,0 +1,9 @@
+{
+  "thought": "1.敵主營僅剩180血！RL1(2秒後)與RL2(4.7秒後)雙軌道打擊將在8秒內徹底摧毀敵方主營！2.己方主營840血完好無損。3.主要目標：全軍在K7固守hold迎接終局，8秒後徹底贏下第3場決賽！",
+  "hq": { "mode": "radar_pulse", "radar_grid": "O9" },
+  "units": [
+    { "id": "B1", "target_grid": "K7", "stance": "hold", "focus": "heavy", "retreat_hp": 10 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B3", "target_grid": "K7", "stance": "hold", "focus": "heavy", "retreat_hp": 10 }
+  ]
+}

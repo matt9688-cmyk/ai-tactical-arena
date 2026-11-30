@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，RL2(K7)紅方持有。2. 戰報確認我方 B4 無人機成功擊殺敵 R2 狗！敵 R4 無人機亦僅剩 16HP 瀕死。我方全軍5隻健在。3. 己方主營 1344。4. 本回合目標：斬首 R4 無人機進一步削弱敵方制空權；B1 狗撤回 F4 由 B3 工蜂集中搶修；B2 重裝穩坐 F4 中繼點壓制敵軍。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "G4" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "evade", "focus": "low_hp", "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

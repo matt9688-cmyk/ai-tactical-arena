@@ -1,0 +1,11 @@
+{
+  "thought": "1. 中繼點：RL1(F4)藍方持有，RL2(K7)紅方持有。2. 敵軍 R2 狗在 G5 殘血(336HP)，我方 B1 狗在 F4 殘血(173HP)，B3 工蜂已在 C4 後撤回血。靜電風暴已結束，B2 重裝恢復45%護甲。3. 己方主營 2040。4. 本回合目標：HQ 切換 repair_aura 加速後撤單位回血；B1 狗後撤避險保命；B2 重裝單獨堅守 F4；B4、B5 雙無人機在 E4 掩體射程內游擊收割敵殘血 R2。",
+  "hq": { "mode": "repair_aura", "radar_grid": "G5" },
+  "units": [
+    { "id": "B1", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 40 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold", "focus": "low_hp", "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "B2", "stance": "evade", "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "B5", "target_grid": "E4", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 }
+  ]
+}

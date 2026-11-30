@@ -1,0 +1,180 @@
+{
+  "match": 3,
+  "roomCode": "ED99CT",
+  "map": "taiji",
+  "mode": "vision-only",
+  "blue": "node <local>\\.gemini\\antigravity\\scratch\\ai-tactical-arena\\v33\\agents\\vision_agent.mjs",
+  "red": "pc2",
+  "winner": "blue",
+  "winReason": "時間到｜依主營剩餘血量判定 (1258 vs 540)",
+  "gameSeconds": 240,
+  "wallSeconds": 307,
+  "scores": {
+    "blue": {
+      "team": "blue",
+      "total": 74,
+      "provisional": false,
+      "efficiency": 74,
+      "grade": "A",
+      "color": "#38bdf8",
+      "breakdown": {
+        "outcome": 25,
+        "hqDamage": 19,
+        "combatElim": 14,
+        "mapControl": 13,
+        "survival": 3,
+        "tacticalBonus": 0
+      }
+    },
+    "red": {
+      "team": "red",
+      "total": 38,
+      "provisional": false,
+      "efficiency": 38,
+      "grade": "C",
+      "color": "#cbd5e1",
+      "breakdown": {
+        "outcome": 5,
+        "hqDamage": 12,
+        "combatElim": 4,
+        "mapControl": 14,
+        "survival": 3,
+        "tacticalBonus": 0
+      }
+    }
+  },
+  "agentStats": {
+    "blue": {
+      "agent": "gemini:gemini-3.5-flash",
+      "decisions": 16,
+      "sent": 16,
+      "accepted": 16,
+      "lockedRejected": 0,
+      "invalid": 0,
+      "errors": 0,
+      "violations": 0,
+      "prematchFallback": false,
+      "avgLatencyMs": 9730,
+      "maxLatencyMs": 15779,
+      "promptTokens": 114759,
+      "completionTokens": 8331
+    }
+  },
+  "aiTeams": [
+    "blue"
+  ],
+  "strategy": {
+    "file": "AI_STRATEGY_PROMPT.md"
+  },
+  "damage": {
+    "reproduced": true,
+    "recomputed": {
+      "winner": "blue",
+      "winReason": "時間到｜依主營剩餘血量判定 (1258 vs 540)",
+      "ticks": 4800
+    },
+    "recorded": {
+      "winner": "blue",
+      "winReason": "時間到｜依主營剩餘血量判定 (1258 vs 540)",
+      "ticks": 4800
+    },
+    "teams": {
+      "blue": {
+        "startHp": 2400,
+        "endHp": 1258,
+        "netLoss": 1142,
+        "relayStrikes": 19,
+        "relayDamage": 1140,
+        "relayShareOfDamage": 0.998,
+        "otherDamageApprox": 2,
+        "healedApprox": 0,
+        "relayHoldSec": 183.8,
+        "unitsLost": 0
+      },
+      "red": {
+        "startHp": 2400,
+        "endHp": 540,
+        "netLoss": 1860,
+        "relayStrikes": 31,
+        "relayDamage": 1860,
+        "relayShareOfDamage": 1,
+        "otherDamageApprox": 0,
+        "healedApprox": 0,
+        "relayHoldSec": 113.2,
+        "unitsLost": 4
+      }
+    },
+    "relays": [
+      {
+        "id": "RL1",
+        "grid": "F4",
+        "name": "陰眼中繼點",
+        "flips": 1,
+        "firstCapture": {
+          "team": "blue",
+          "sec": 56.2
+        },
+        "finalOwner": "blue"
+      },
+      {
+        "id": "RL2",
+        "grid": "K7",
+        "name": "陽眼中繼點",
+        "flips": 1,
+        "firstCapture": {
+          "team": "red",
+          "sec": 126.8
+        },
+        "finalOwner": "red"
+      }
+    ],
+    "timeline": [
+      {
+        "sec": 0,
+        "blue": 2400,
+        "red": 2400
+      },
+      {
+        "sec": 30,
+        "blue": 2400,
+        "red": 2400
+      },
+      {
+        "sec": 60,
+        "blue": 2398,
+        "red": 2340
+      },
+      {
+        "sec": 90,
+        "blue": 2398,
+        "red": 2040
+      },
+      {
+        "sec": 120,
+        "blue": 2398,
+        "red": 1740
+      },
+      {
+        "sec": 150,
+        "blue": 2158,
+        "red": 1440
+      },
+      {
+        "sec": 180,
+        "blue": 1858,
+        "red": 1140
+      },
+      {
+        "sec": 210,
+        "blue": 1558,
+        "red": 840
+      },
+      {
+        "sec": 240,
+        "blue": 1258,
+        "red": 540
+      }
+    ]
+  },
+  "replayId": "match-2026-11-29T18-37-57-ED99CT-taiji"
+}

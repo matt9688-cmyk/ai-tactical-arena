@@ -1,0 +1,9 @@
+{
+  "thought": "1.敵主營僅剩最後60血！RL2陽眼中繼點將在2.5秒後射出致勝一擊摧毀敵主營！2.己方主營1130。3.主要目標：全軍在K7固守迎接勝利，2.5秒後徹底贏下第1場比賽！",
+  "hq": { "mode": "radar_pulse", "radar_grid": "O9" },
+  "units": [
+    { "id": "B1", "target_grid": "K7", "stance": "hold", "focus": "heavy", "retreat_hp": 10 },
+    { "id": "B2", "target_grid": "B2", "stance": "evade", "focus": "low_hp", "retreat_hp": 10 },
+    { "id": "B3", "target_grid": "K7", "stance": "hold", "focus": "heavy", "retreat_hp": 10 }
+  ]
+}

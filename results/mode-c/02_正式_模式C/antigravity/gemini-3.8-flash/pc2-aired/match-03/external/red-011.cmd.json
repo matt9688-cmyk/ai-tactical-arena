@@ -1,0 +1,44 @@
+{
+  "thought": "All Red combat units are at 100% HP. R1, R2, R4 continue focusing low_hp at G6 to eliminate B4, B5, B2. R3 is fully repaired, stands by at J7 to support front line. R5 retreats toward O9.",
+  "hq": {
+    "mode": "repair_aura",
+    "radar_grid": "F4"
+  },
+  "units": [
+    {
+      "id": "R1",
+      "target_grid": "G6",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "R2",
+      "target_grid": "G6",
+      "stance": "advance",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "R3",
+      "target_grid": "J7",
+      "stance": "defend",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "R4",
+      "target_grid": "G6",
+      "stance": "skirmish",
+      "focus": "low_hp",
+      "retreat_hp": 20
+    },
+    {
+      "id": "R5",
+      "target_grid": "O9",
+      "stance": "evade",
+      "focus": "support",
+      "retreat_hp": 35
+    }
+  ]
+}

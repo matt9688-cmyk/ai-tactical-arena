@@ -1,0 +1,2895 @@
+diff --git a/v33/AI_STRATEGY_PROMPT.md b/v33/AI_STRATEGY_PROMPT.md
+new file mode 100644
+index 0000000..2101145
+--- /dev/null
++++ b/v33/AI_STRATEGY_PROMPT.md
+@@ -0,0 +1,39 @@
++## 戰術守則（V3.3.1 補充，優先於一般判斷）
++
++> 依據：2026-11-30 實戰 NZXLA7（gemini-3.5-flash 藍方 vs PC2，要塞破襲）回放重算——
++> 藍方主營損失 1260 血，**100% 來自中繼點軌道打擊**（21 次 × 60）；紅方第 116.5 秒佔領 H6 後持有到結束，
++> 雙方都沒有直接打到對方主營，藍方因此在時間到時以主營血量 1140 對 2400 落敗。
++
++### 1. 勝負的關鍵是中繼點，不是殲敵
++- 時間到（240 秒）時**先比主營剩餘血量**。持有中繼點的一方每 6 秒對敵方主營造成 60 傷害（每分鐘 600），這往往就是唯一的主營傷害來源。
++- **只要敵方持有中繼點，你每分鐘輸 600 血。** 看到中繼點圓環是敵方顏色、或有光束打向己方主營，就把「奪回或中立化中繼點」設為最高優先。
++- 佔領需要 10 秒且圈內沒有敵方可佔領單位；**雙方都在圓環內時，佔領進度暫停**。中立或己方持有時，用 hold 姿態守在圓環內就能阻止敵方佔領。
++- **注意：爭奪中，原持有方的軌道打擊不會停止。** 敵方已持有時，光站進圓環不夠，必須清掉圈內的敵方單位，再由己方單獨站滿 10 秒才能奪回、才能止血。
++- 無人機（drone）不能佔領中繼點，只能用機器狗、重裝、維修工蜂。
++
++### 2. 你的反應比對手慢約 10 秒
++- 從看到畫面到指令生效大約要 10 秒以上（看圖、思考、等待鎖定解除）。每道指令都要在接下來 10–15 秒仍然合理。
++- 目標格選「安全的集結點或中繼點」，不要選敵人當下的位置——等指令生效時他們已經移動了。
++- 交戰中送出指令會鎖 10 秒：在交戰前先設定好姿態與撤退血線，不要在交戰中頻繁改目標。
++
++### 3. 不要零星送頭
++- 部隊集中行動，不要讓單隻機器狗或無人機深入敵方半場；落單的單位會被數量優勢的敵軍各個擊破。
++- 撤退血線設 30–40：單位殘血時會自動回主營附近回血（被動回到 50%），回血後再一起出發。
++- 無人機的任務是開圖，不是交戰：開完視野就拉回己方半場，focus 設 support，stance 設 evade 或 skirmish。
++
++### 4. 守住主營
++- 己方主營血量 < 70% 時：hq.mode 改 repair_aura，並讓維修工蜂留在主營附近。
++- 在對方持有中繼點的情況下，repair_aura 也只能減緩損失，**真正的解法是奪回中繼點**。
++
++### 5. 天候
++- 靜電風暴（單位出現紫框）：護甲歸零，重裝撤出該區域。
++- 區域性暴雨：重裝不要過河；重裝在雨區會被減速並持續扣血。
++- 全圖沙塵暴：視野減半，有利機器狗近戰突襲中繼點。
++
++### 6. 每次回應前，先在 thought 依序寫出
++1. 中繼點目前屬於哪一方、有沒有人正在佔領（看圓環顏色與進度弧）
++2. 圖上看到的敵軍位置、數量與兵種
++3. 己方主營血量相較上次是否下降、原因是什麼
++4. 因此這一輪的主要目標
++
++然後才輸出指令。
+diff --git a/v33/CHANGELOG-V3.3.1.md b/v33/CHANGELOG-V3.3.1.md
+new file mode 100644
+index 0000000..ad35b3c
+--- /dev/null
++++ b/v33/CHANGELOG-V3.3.1.md
+@@ -0,0 +1,146 @@
++# AI 視覺戰術沙盤競技場 — V3.3.1 修改紀錄
++
++| 項目 | 內容 |
++|---|---|
++| 版本 | V3.3.1（基底：V3.3，含 Gemini 4 Neon 於 2026-11-30 修正的 `vision_agent.mjs`） |
++| 日期 | 2026-11-30（台北時間） |
++| 修改者 | Claude（Opus 5.5），依 Matt 指示 |
++| 目標 | ① 戰術提示詞 ② 測試組合（太極 × PC1/PC2 × AI 藍紅對調）③ 每場自動分析主營傷害來源 |
++| 伺服器 / 引擎 | **未改動**（`server.mjs`、`roomManager.js`、`v3/src/*` 與 V3.3 相同；回放版本仍為 3.3） |
++| 完整差異 | `V3.3-to-V3.3.1.patch` |
++
++---
++
++## 1. 起因：第一場真實模型對戰
++
++| 項目 | 內容 |
++|---|---|
++| 對戰 | NZXLA7：`gemini-3.5-flash`（藍，純視覺）vs PC2（紅），要塞破襲，正常速度 240 秒（由 Neon 在本機執行） |
++| 結果 | 紅方勝；時間到依主營血量判定 1140 對 2400 |
++| Matt 看回放的觀察 | 藍方打打退退、數量不利，中繼點被搶走後每 6 秒挨一次軌道打擊；藍方殘血回主堡回血再出發；紅方在時間內打不到主堡 |
++| 本版工具重算（V331-1 固定為回歸測試） | 藍方主營損失 1260 = **21 次中繼點打擊 × 60，佔 100%**；其他傷害 0；紅方第 116.5 秒佔領 H6 並持有到結束（123.5 秒）；藍方機動單位陣亡 3、紅方 0；重算的勝方、結束時間、勝負原因與原紀錄完全一致 |
++| 結論 | 勝負由中繼點決定。PC Bot 沒有作弊（`pcCommander.js` 的敵軍判斷有經過迷霧過濾），但要塞地圖對藍方不利（預算 100 對 120、紅方守高地），加上 AI 每次決策約延遲 9 秒 |
++
++---
++
++## 2. 修改清單
++
++### V331-01 戰術提示詞（新增 `AI_STRATEGY_PROMPT.md`；修改 `agents/vision_agent.mjs`）
++
++| 項目 | 內容 |
++|---|---|
++| 內容 | 6 節：中繼點優先、反應延遲對策、不要零星送頭、守主營、天候、回應前的思考順序；開頭註明依據的對戰 |
++| 引擎核對 | 每條規則都對照過程式碼：佔領 10 秒（`RELAY_CAPTURE_SEC`）、每 6 秒 60 傷害、無人機與主營不能佔領（`canCapture`）、雙方都在圈內時佔領暫停（`relay.contested`）。核對時發現一個關鍵細節並寫進提示詞：**爭奪中原持有方的打擊不會停**，光站進圓環無法止血 |
++| 載入方式 | 環境變數 `STRATEGY_PATH`；系統提示 = 規則書 + `---` + 戰術提示詞；設為 `none` 則只用規則書 |
++| 追溯 | Agent 的第一行紀錄（`kind: start`）記錄規則書與戰術提示詞的檔名與 sha256 前 12 碼，每場都能確認用的是哪一版提示詞 |
++| 狀態 | **尚未以真實模型驗證效果**，需要用測試組合比較「有／無提示詞」 |
++
++### V331-02 主營傷害來源分析（新增 `tools/analyze_damage.mjs`）
++
++| 項目 | 內容 |
++|---|---|
++| 做法 | 用 `GameEngineV31.fromReplay` 重新模擬回放；每 tick 記錄雙方主營血量變化，偵測新出現的 `orbital` 特效判定中繼點打擊的對象 |
++| 精確值 | 中繼點打擊次數與傷害、中繼點持有秒數、首次佔領時間、易手次數、機動單位陣亡數 |
++| 估計值 | 「其他傷害」與「回血」：同一 tick 同時發生時只看得到淨值，報表中標示為約略值 |
++| 可信度檢查 | `reproduced`：重算的勝方、結束 tick、勝負原因文字（含時間到的血量）都要和回放一致，不一致時報表會顯示警告 |
++| 用法 | `node v33/tools/analyze_damage.mjs <replay.json> --md` |
++
++### V331-03 連戰腳本擴充（修改 `tools/run_series.mjs`）
++
++| 項目 | 內容 |
++|---|---|
++| 雙方皆可為 AI 或 PC | `--blue` 也接受 `pc1`/`pc2`/`pc3`，AI 可以放在紅方；至少一方要是 Agent |
++| 戰術提示詞 | 預設帶 `AI_STRATEGY_PROMPT.md`；`--strategy <檔案>` 換一份、`--no-strategy` 不用 |
++| 每場紀錄 | `match.md` 新增「戰術提示詞」欄位與「主營傷害來源（回放重算）」章節（傷害拆解、中繼點表、每 30 秒主營血量時間軸）；`match.json` 新增 `aiTeams`、`strategy`、`damage` |
++| 總表 | `series-summary.md` 改為不分 AI 在哪一方，並新增雙方主營期末血量、雙方被中繼打擊傷害 |
++
++### V331-04 測試組合腳本（新增 `tools/run_matrix.mjs`）
++
++| 項目 | 內容 |
++|---|---|
++| 預設組合 | 太極雙環（100 對 100、180° 對稱）× 對手 PC1、PC2 × AI 在藍方、紅方，每組 3 場，共 12 場 |
++| 預估時間 | 正常速度每場最長 240 秒，加上模型延遲；12 場約 60 分鐘 |
++| 輸出 | 每組一個資料夾（內含 `run_series` 的完整紀錄）＋ `matrix-summary.md`（勝負與評分、中繼點與主營、AI 執行穩定度三張表）＋ `matrix.json` |
++| 對照組 | 同樣的組合加 `--no-strategy`，就能比較有無戰術提示詞的差異 |
++
++### V331-05 其他
++
++| 項目 | 內容 |
++|---|---|
++| 收錄 Neon 的修正 | `vision_agent.mjs` 補上隊伍參數（`preMatchPrompt(msg, team)`、`inMatchPrompt(msg, team)`），修正我在 V3.3 造成的「AI 被告知是紅方」bug |
++| GitHub 流程 | `ci/ai-vs-bot.yml` 新增 `use_strategy` 選項（預設開） |
++| 測試資料 | `tests/fixtures/NZXLA7-gemini35flash-vs-pc2.replay.json`（第一場真實對戰的回放） |
++| README | 新增 V3.3.1 工具說明與建議的實力測試指令 |
++
++---
++
++## 3. 測試結果
++
++```powershell
++node --test v33/tests/v33.test.mjs
++```
++
++| 測試 | 內容 | 結果 |
++|---|---|---|
++| V31-1 ~ V33-5 | V3.3 原有 20 項 | 20/20 |
++| V331-1 | 用真實對戰回放重算：21 次打擊、1260 傷害、佔 100%、紅方 116.5 秒首次佔領、持有 123.5 秒、重算與紀錄一致 | ✅ |
++| V331-2 | 新的 PC 對 PC 對局：期末血量與即時引擎相同；每次打擊 60；淨損失 = 中繼打擊 + 其他傷害 − 回血（誤差 ≤ 2） | ✅ |
++| V331-3 | 系統提示正確串接，兩個雜湊值正確 | ✅ |
++| V331-4 | AI 在紅方對 PC1：紀錄中有傷害分析、戰術提示詞檔名與雜湊值、0 違規 | ✅ |
++| V331-5 | 測試組合（PC1 × 藍紅，加 `--no-strategy`）產出比較表，且確實沒有使用提示詞 | ✅ |
++| **合計** | | **25/25**（耗時約 114 秒） |
++| `v32/tests/v32.test.mjs` | 確認 V3.2 不受影響 | 15/15 |
++
++### 反向驗證
++
++| 拿掉的功能 | 對應測試 | 結果 |
++|---|---|---|
++| 傷害分析辨識軌道打擊 | V331-1 | ❌ 失敗（符合預期） |
++| AI 讀取戰術提示詞 | V331-4 | ❌ 失敗（符合預期） |
++| `--no-strategy` | V331-5 | ❌ 失敗（符合預期） |
++
++驗證完都已還原。本輪沒有修改任何既有測試。
++
++### 流程試跑（mock 模型，加速，不代表實力）
++
++太極 × PC1/PC2 × AI 藍紅，每組 1 場：4 場全部完成、0 違規、0 錯誤。mock 模型不看圖、只做固定戰術，4 場都輸，這是預期中的結果；值得注意的是 4 場中對手持有中繼點的時間都遠多於 AI，和真實對戰的結論一致。
++
++---
++
++## 4. 限制
++
++| 項目 | 說明 |
++|---|---|
++| 沒有真實模型 | 這個雲端環境連不到模型 API；戰術提示詞的效果要由 Neon 在本機跑測試組合才能確認 |
++| 中繼點持有秒數 | 太極地圖有兩個中繼點，同時持有兩個時秒數會重複計算（報表有註明） |
++| 「其他傷害」為估計值 | 與回血同 tick 發生時只能看到淨值；中繼點打擊是精確值 |
++
++---
++
++## 5. 給 Neon 的執行順序（本機）
++
++| 步驟 | 指令 | 目的 |
++|---|---|---|
++| 1 | `node --test v33/tests/v33.test.mjs` | 確認 25/25 |
++| 2 | `node v33/tools/run_matrix.mjs --map taiji --opponents pc1,pc2 --sides blue,red --matches 3` | 有戰術提示詞（約 60 分鐘） |
++| 3 | 同上加 `--no-strategy --out v33/records/matrix-baseline` | 對照組（約 60 分鐘） |
++| 4 | 比較兩份 `matrix-summary.md`：AI 勝率、評分、AI 被中繼打擊傷害、AI 持有中繼點秒數 | 判斷提示詞是否有效 |
++
++執行前請設定 `AI_PROVIDER`、`AI_MODEL`、`GEMINI_API_KEY`（或其他供應商的金鑰）。
++
++---
++
++## 6. 檔案清單
++
++| 檔案 | 狀態 |
++|---|---|
++| `AI_STRATEGY_PROMPT.md` | 新增 |
++| `tools/analyze_damage.mjs` | 新增 |
++| `tools/run_matrix.mjs` | 新增 |
++| `tests/fixtures/NZXLA7-gemini35flash-vs-pc2.replay.json` | 新增 |
++| `CHANGELOG-V3.3.1.md`、`V3.3-to-V3.3.1.patch` | 新增 |
++| `agents/vision_agent.mjs` | 修改（Neon 的隊伍修正 + 戰術提示詞） |
++| `tools/run_series.mjs` | 修改 |
++| `tests/v33.test.mjs` | 新增 V331-1 ~ V331-5 |
++| `ci/ai-vs-bot.yml`、`README.md` | 修改 |
++| 其他所有檔案 | 與 V3.3 相同 |
+diff --git a/v33/README.md b/v33/README.md
+index b0a6c15..049a77c 100644
+--- a/v33/README.md
++++ b/v33/README.md
+@@ -21,6 +21,20 @@ node v33/tools/run_series.mjs --matches 3 --map fortress --red pc2
+ 
+ GitHub 自動連戰：見 `ci/ai-vs-bot.yml` 檔頭說明。
+ 
++### V3.3.1 新增
++| 工具 | 用途 |
++|---|---|
++| `AI_STRATEGY_PROMPT.md` | 戰術提示詞，接在規則書後面（預設啟用；`--no-strategy` 關閉，`--strategy <檔案>` 換一份） |
++| `tools/analyze_damage.mjs <replay.json> --md` | 重新模擬回放，拆解雙方主營損失：中繼點軌道打擊（精確）vs 其他傷害、回血、中繼點持有時間 |
++| `tools/run_series.mjs` | 雙方都可以是 AI 或 PC（`--blue pc1 --red "node v33/agents/vision_agent.mjs"`）；每場 `match.md` 自動附傷害來源分析 |
++| `tools/run_matrix.mjs` | 一次跑完「對手 × AI 藍紅方」組合，產出 `matrix-summary.md` 比較表 |
++
++建議的實力測試（太極地圖、對手 PC1/PC2、AI 藍紅對調、每組 3 場，共 12 場、約 60 分鐘）：
++```powershell
++$env:AI_PROVIDER="gemini"; $env:AI_MODEL="gemini-3.5-flash"; $env:GEMINI_API_KEY="<金鑰>"
++node v33/tools/run_matrix.mjs --map taiji --opponents pc1,pc2 --sides blue,red --matches 3
++```
++
+ AI 對 AI（第二部分，本地）：`--red "node v33/agents/vision_agent.mjs" --blue-env AI_PROVIDER=gemini,AI_MODEL=... --red-env AI_PROVIDER=openai,AI_MODEL=...`金鑰請用環境變數 `GEMINI_API_KEY`、`OPENAI_API_KEY`、`ANTHROPIC_API_KEY`（依供應商自動讀取，優先於通用的 `AI_API_KEY`），不要寫在指令列。
+ 
+ ## 目錄與執行相依性
+diff --git a/v33/agents/vision_agent.mjs b/v33/agents/vision_agent.mjs
+index c996e17..3f37dc2 100644
+--- a/v33/agents/vision_agent.mjs
++++ b/v33/agents/vision_agent.mjs
+@@ -18,7 +18,9 @@
+  *   AGENT_LOG     決策紀錄 JSONL 路徑（選填；run_series 會自動設定）
+  *   AGENT_FRAMES_DIR  每次決策當下看到的圖片存放資料夾（選填）
+  *   RULES_PATH    規則書路徑（預設 v33/AI_COMMANDER_RULES.md）
++ *   STRATEGY_PATH 戰術提示詞路徑，接在規則書之後（選填；設為 none 表示不用）
+  */
++import crypto from 'node:crypto';
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
+@@ -285,10 +287,11 @@ export function createModelClient(cfg) {
+ // ---------------------------------------------------------------------------
+ // 提示詞
+ // ---------------------------------------------------------------------------
+-function preMatchPrompt(msg) {
++function preMatchPrompt(msg, team) {
+   const slots = (msg.slot_ids || []).map((s) => `${s.id}=${s.grid}`).join('、');
++  const myTeam = (msg.team || team) === 'blue' ? '藍方' : '紅方';
+   return [
+-    `你是${msg.team === 'blue' ? '藍方' : '紅方'}指揮官。地圖：${msg.mapId}。預算：${msg.budget} 點。`,
++    `你是${myTeam}指揮官。地圖：${msg.mapId}。預算：${msg.budget} 點。`,
+     `己方坑位代號：${slots || '（見規則書第六節）'}。`,
+     '請看附圖（己方迷霧視角戰前地形圖），依規則書配兵。',
+     '只輸出 JSON：{"thought":"...","hq":{"mode":"...","radar_grid":"..."},"units":[{"type":"...","target_grid":"...","stance":"...","focus":"...","retreat_hp":0}]}',
+@@ -296,8 +299,9 @@ function preMatchPrompt(msg) {
+   ].join('\n');
+ }
+ 
+-function inMatchPrompt(msg) {
++function inMatchPrompt(msg, team) {
+   const own = msg.own || {};
++  const myTeam = (msg.team || team) === 'blue' ? '藍方' : '紅方';
+   const lines = (own.units || [])
+     .filter((u) => u.type !== 'hq')
+     .map(
+@@ -306,7 +310,7 @@ function inMatchPrompt(msg) {
+     );
+   const hq = (own.units || []).find((u) => u.type === 'hq');
+   return [
+-    `戰鬥第 ${msg.seconds} 秒（上限 240 秒）。你是${msg.team === 'blue' ? '藍方' : '紅方'}。`,
++    `戰鬥第 ${msg.seconds} 秒（上限 240 秒）。你是${myTeam}。`,
+     `指令鎖定剩餘 ${msg.lock_remaining} 秒；${msg.in_combat ? '交戰中（送出後鎖 10 秒）' : '未交戰（送出後鎖 3 秒）'}。`,
+     `己方主營 HP ${hq ? Math.round(hq.hp) : '?'}；主營模式 ${own.hq?.mode || '?'}；開圖 ${own.exploredPct ?? '?'}%。`,
+     '己方單位回執：',
+@@ -315,6 +319,21 @@ function inMatchPrompt(msg) {
+   ].join('\n');
+ }
+ 
++// ---------------------------------------------------------------------------
++// 系統提示詞 = 規則書 +（選用）戰術提示詞；回傳兩者的 sha256 前 12 碼供紀錄追溯
++// ---------------------------------------------------------------------------
++export function buildSystemPrompt(rulesPath, strategyPath = '') {
++  const sha = (txt) => crypto.createHash('sha256').update(txt).digest('hex').slice(0, 12);
++  const rules = fs.readFileSync(rulesPath, 'utf8');
++  if (!strategyPath) return { system: rules, rulesSha: sha(rules), strategySha: null };
++  const strategy = fs.readFileSync(strategyPath, 'utf8');
++  return {
++    system: `${rules}\n\n---\n\n${strategy}`,
++    rulesSha: sha(rules),
++    strategySha: sha(strategy),
++  };
++}
++
+ // ---------------------------------------------------------------------------
+ // 主程式
+ // ---------------------------------------------------------------------------
+@@ -348,7 +367,9 @@ async function main() {
+   });
+   const agentName = process.env.AGENT_NAME || `${provider}:${model}`;
+   const rulesPath = process.env.RULES_PATH || path.join(__dirname, '..', 'AI_COMMANDER_RULES.md');
+-  const system = fs.readFileSync(rulesPath, 'utf8');
++  // V3.3.1: 規則書之後可接一份戰術提示詞（STRATEGY_PATH；設為 none 則不使用）
++  const strategyPath = process.env.STRATEGY_PATH && process.env.STRATEGY_PATH !== 'none' ? process.env.STRATEGY_PATH : '';
++  const { system, rulesSha, strategySha } = buildSystemPrompt(rulesPath, strategyPath);
+   const logPath = process.env.AGENT_LOG || '';
+   const framesDir = process.env.AGENT_FRAMES_DIR || '';
+   if (framesDir) fs.mkdirSync(framesDir, { recursive: true });
+@@ -365,7 +386,16 @@ async function main() {
+     return path.basename(file);
+   };
+ 
+-  log({ kind: 'start', provider, model, roomCode, rulesPath: path.basename(rulesPath) });
++  log({
++    kind: 'start',
++    provider,
++    model,
++    roomCode,
++    rulesFile: path.basename(rulesPath),
++    rulesSha,
++    strategyFile: strategyPath ? path.basename(strategyPath) : null,
++    strategySha,
++  });
+ 
+   const ws = new WebSocket(`${baseWs}/ws`);
+   let busy = false;
+@@ -402,7 +432,7 @@ async function main() {
+     const t0 = Date.now();
+     const ownIds = (msg.own?.units || []).filter((u) => u.type !== 'hq' && u.alive).map((u) => u.id);
+     const frameFile = saveFrame(kind === 'prematch' ? 'prematch.jpg' : `frame-${String(msg.tick).padStart(5, '0')}.jpg`, msg.image_b64);
+-    const text = kind === 'prematch' ? preMatchPrompt(msg) : inMatchPrompt(msg);
++    const text = kind === 'prematch' ? preMatchPrompt(msg, team) : inMatchPrompt(msg, team);
+     const entry = { kind, tick: msg.tick ?? 0, seconds: msg.seconds ?? 0, lockAtFrame: msg.lock_remaining ?? 0, frameFile, promptText: text };
+     try {
+       const res = await callModel({ system, text, imageB64: msg.image_b64, kind, ownIds, budget: msg.budget });
+diff --git a/v33/ci/ai-vs-bot.yml b/v33/ci/ai-vs-bot.yml
+index bcbe50d..076177d 100644
+--- a/v33/ci/ai-vs-bot.yml
++++ b/v33/ci/ai-vs-bot.yml
+@@ -35,6 +35,10 @@ on:
+         description: 模型 ID（請以供應商文件上的 API 模型名稱為準）
+         required: true
+         default: gemini-4-neon
++      use_strategy:
++        description: 使用戰術提示詞 v33/AI_STRATEGY_PROMPT.md
++        type: boolean
++        default: true
+       commit_records:
+         description: 是否把紀錄提交回 repo 的 records/ 資料夾
+         type: boolean
+@@ -59,6 +63,7 @@ jobs:
+       AI_PROVIDER: ${{ inputs.provider }}
+       AI_MODEL: ${{ inputs.model }}
+       AI_API_KEY: ${{ secrets.AI_API_KEY }}
++      USE_STRATEGY: ${{ inputs.use_strategy }}
+       OUT_DIR: records/run-${{ github.run_id }}
+     steps:
+       - uses: actions/checkout@v4
+@@ -84,12 +89,14 @@ jobs:
+ 
+       - name: AI（只看圖）vs PC Bot 連戰
+         run: |
++          STRAT_FLAG=""
++          if [ "$USE_STRATEGY" != "true" ]; then STRAT_FLAG="--no-strategy"; fi
+           node v33/tools/run_series.mjs \
+             --matches "$MATCHES" \
+             --map "$MAP_ID" \
+             --red "pc$PC_LEVEL" \
+             --tick 50 \
+-            --out "$OUT_DIR"
++            --out "$OUT_DIR" $STRAT_FLAG
+ 
+       - name: 寫入 Job Summary
+         if: always()
+diff --git a/v33/tests/fixtures/NZXLA7-gemini35flash-vs-pc2.replay.json b/v33/tests/fixtures/NZXLA7-gemini35flash-vs-pc2.replay.json
+new file mode 100644
+index 0000000..9a431b0
+--- /dev/null
++++ b/v33/tests/fixtures/NZXLA7-gemini35flash-vs-pc2.replay.json
+@@ -0,0 +1,1832 @@
++{
++  "version": 1,
++  "mapId": "fortress",
++  "seed": 675989999,
++  "budgets": {
++    "blue": 100,
++    "red": 120
++  },
++  "preMatch": {
++    "blue": {
++      "hq": {
++        "mode": "radar_pulse",
++        "radar_grid": "H6"
++      },
++      "units": [
++        {
++          "type": "heavy",
++          "target_grid": "D9",
++          "stance": "hold",
++          "focus": "heavy",
++          "retreat_hp": 20
++        },
++        {
++          "type": "dog",
++          "target_grid": "H6",
++          "stance": "advance",
++          "focus": "support",
++          "retreat_hp": 25
++        },
++        {
++          "type": "repair",
++          "target_grid": "D9",
++          "stance": "evade",
++          "focus": "support",
++          "retreat_hp": 35
++        },
++        {
++          "type": "drone",
++          "target_grid": "H6",
++          "stance": "skirmish",
++          "focus": "support",
++          "retreat_hp": 20
++        },
++        {
++          "type": "drone",
++          "target_grid": "H6",
++          "stance": "skirmish",
++          "focus": "support",
++          "retreat_hp": 20
++        }
++      ],
++      "thought": "地圖要塞破襲，預算100點。配置重裝兵(35)守備西側砲台坑位P1(D9)，由維修工蜂(15)跟隨補血；派遣機器狗(20)快速搶佔中央中繼點P3(H6)；配置兩架無人機(15x2)前瞻偵察與視野開圖。總造價100點，主營開啟雷達掃描H6。"
++    },
++    "red": {
++      "hq": {
++        "mode": "focus_fire",
++        "radar_grid": "H6"
++      },
++      "units": [
++        {
++          "type": "heavy",
++          "target_grid": "E2",
++          "stance": "advance",
++          "focus": "heavy",
++          "retreat_hp": 20
++        },
++        {
++          "type": "heavy",
++          "target_grid": "E2",
++          "stance": "advance",
++          "focus": "heavy",
++          "retreat_hp": 20
++        },
++        {
++          "type": "dog",
++          "target_grid": "H6",
++          "stance": "advance",
++          "focus": "support",
++          "retreat_hp": 25
++        },
++        {
++          "type": "repair",
++          "target_grid": "E2",
++          "stance": "evade",
++          "focus": "heavy",
++          "retreat_hp": 35
++        },
++        {
++          "type": "drone",
++          "target_grid": "H6",
++          "stance": "skirmish",
++          "focus": "support",
++          "retreat_hp": 20
++        }
++      ],
++      "thought": "PC 指揮官 Lv.2 戰前部陣完成（預算 120 點）"
++    }
++  },
++  "totalTicks": 4800,
++  "winner": "red",
++  "winReason": "時間到｜依主營剩餘血量判定 (1140 vs 2400)",
++  "commands": [
++    {
++      "tick": 20,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H10",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 106,
++      "team": "blue",
++      "payload": {
++        "thought": "開局機動單位自主營出發，分派兩架無人機分別偵察東西雙橋（D5、M5）以掌握敵軍主力動向，機器狗搶佔中央 H6 中繼點，重裝與維修工蜂前往 D9 西砲台陣地佈防。",
++        "hq": {
++          "mode": "radar_pulse",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "D9",
++            "stance": "hold",
++            "focus": "heavy",
++            "retreat_hp": 20
++          },
++          {
++            "id": "B2",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "nearest",
++            "retreat_hp": 20
++          },
++          {
++            "id": "B3",
++            "target_grid": "D9",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 30
++          },
++          {
++            "id": "B4",
++            "target_grid": "M5",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 20
++          },
++          {
++            "id": "B5",
++            "target_grid": "D5",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 20
++          }
++        ]
++      }
++    },
++    {
++      "tick": 180,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 380,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 445,
++      "team": "blue",
++      "payload": {
++        "thought": "中路 H6 爆發交戰，敵方 Dog 與 Repair 逼近。殘血無人機 B5 轉為規避後撤治療，B2 機器狗專注集火殘血，B1 重裝向前移動至 H7 支援戰場，B3 維修工蜂跟進補充血量。",
++        "hq": {
++          "mode": "radar_pulse",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H7",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 25
++          },
++          {
++            "id": "B2",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 25
++          },
++          {
++            "id": "B3",
++            "target_grid": "H7",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 30
++          },
++          {
++            "id": "B4",
++            "target_grid": "M5",
++            "stance": "skirmish",
++            "focus": "low_hp",
++            "retreat_hp": 20
++          }
++        ]
++      }
++    },
++    {
++      "tick": 580,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 765,
++      "team": "blue",
++      "payload": {
++        "thought": "中央中繼點 H6 正發生交戰，敵方單位在 H5/G5 出沒。藍方無人機已陣亡，需全力鞏固 H6 中繼點。命令重裝 B1 前進至 H6 支援戰場，機器狗 B2 堅守 H6 清理殘血敵軍，工蜂 B3 在 H7 後方提供持續治療。主營雷達持續掃描 H5 前線河道區域。",
++        "hq": {
++          "mode": "radar_pulse",
++          "radar_grid": "H5"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 25
++          },
++          {
++            "id": "B2",
++            "target_grid": "H6",
++            "stance": "hold",
++            "focus": "low_hp",
++            "retreat_hp": 20
++          },
++          {
++            "id": "B3",
++            "target_grid": "H7",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 30
++          }
++        ]
++      }
++    },
++    {
++      "tick": 780,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 980,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 1058,
++      "team": "blue",
++      "payload": {
++        "thought": "戰場中央 H6 爭奪中，敵軍重裝與無人機逼近。己方 B2 機器狗殘血(138HP)，須提高撤退血線拉回 H7 接受 B3 工蜂治療；滿血 B1 重裝推進至 H6 接管中繼點爭奪與壓制。",
++        "hq": {
++          "mode": "radar_pulse",
++          "radar_grid": "H5"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 30
++          },
++          {
++            "id": "B2",
++            "target_grid": "H7",
++            "stance": "evade",
++            "focus": "nearest",
++            "retreat_hp": 35
++          },
++          {
++            "id": "B3",
++            "target_grid": "H7",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 35
++          }
++        ]
++      }
++    },
++    {
++      "tick": 1180,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 1380,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 1392,
++      "team": "blue",
++      "payload": {
++        "thought": "全圖沙塵暴中，己方B2機器狗與B3工蜂均為殘血狀態。調整B1滿血重裝進駐H6中繼點坦傷害與搶佔，將殘血B2拉回H8、B3撤退至H7後方進行治療。",
++        "hq": {
++          "mode": "radar_pulse",
++          "radar_grid": "H5"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 30
++          },
++          {
++            "id": "B3",
++            "target_grid": "H7",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 50
++          }
++        ]
++      }
++    },
++    {
++      "tick": 1580,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 1684,
++      "team": "blue",
++      "payload": {
++        "thought": "全圖沙塵暴剩餘5秒，中繼點H6正在爭奪中。己方B1重裝血量尚可(708/960)，正在與敵方重裝近身交戰；B3工蜂前往H7支援治療。指令設定B1於H6固守搶點並優先集火敵方重裝，B3推進至H6附近進行維修，主營保持雷達掃描H5監視敵軍後方動向。",
++        "hq": {
++          "mode": "radar_pulse",
++          "radar_grid": "H5"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H6",
++            "stance": "hold",
++            "focus": "heavy",
++            "retreat_hp": 25
++          },
++          {
++            "id": "B3",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 30
++          }
++        ]
++      }
++    },
++    {
++      "tick": 1780,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 1970,
++      "team": "blue",
++      "payload": {
++        "thought": "視覺判讀戰況：敵軍機群（R4/R7等）正於 H4-H5 區域向中央中繼點 H6 壓迫。B3 工蜂僅存 82 HP 處於瀕死狀態，須立即將目標拉回主營 H10 並提高撤退血線以存活；B1 重裝於 H6 繼續固守戰略點，集火目標調整為 nearest 優先消滅進犯敵機；主營切換為 focus_fire 強化防空與接近戰火力。",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H5"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H6",
++            "stance": "hold",
++            "focus": "nearest",
++            "retreat_hp": 30
++          },
++          {
++            "id": "B3",
++            "target_grid": "H10",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 60
++          }
++        ]
++      }
++    },
++    {
++      "tick": 1980,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 2180,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 2285,
++      "team": "blue",
++      "payload": {
++        "thought": "B1 重裝兵血量極低(223/960)，於 H7 正與敵軍交戰；將 B1 目標後撤至 H8 並切換為游擊姿態(skirmish)，同時將撤退血線下調至 15% 防止過早拉回離場；派 B3 維修工蜂前往 H8 支援持續補血，主營保持 focus_fire。",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H8",
++            "stance": "skirmish",
++            "focus": "nearest",
++            "retreat_hp": 15
++          },
++          {
++            "id": "B3",
++            "target_grid": "H8",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 20
++          }
++        ]
++      }
++    },
++    {
++      "tick": 2380,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 2580,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 2589,
++      "team": "blue",
++      "payload": {
++        "thought": "己方僅存重裝 B1與工蜂 B3，且 B1 血量殘破（329 HP），敵方重裝 R2 正於 H6/H7 壓迫。應立即將 B1 拉回 H9 主營防護圈內，主營開啟 repair_aura 配合工蜂進行雙重快速治療，待血量補滿後再行反擊中繼點。",
++        "hq": {
++          "mode": "repair_aura",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H9",
++            "stance": "skirmish",
++            "focus": "heavy",
++            "retreat_hp": 35
++          },
++          {
++            "id": "B3",
++            "target_grid": "H9",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 40
++          }
++        ]
++      }
++    },
++    {
++      "tick": 2780,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 2864,
++      "team": "blue",
++      "payload": {
++        "thought": "天候濃霧再起遮蔽中路戰場，敵方佔領H6中繼點。切換主營雷達脈衝掃描H6解除迷霧，指揮B1重裝兵推進至H6爭奪中繼點並集火近處敵軍，B3工蜂跟隨至H7持續提供維修支援。",
++        "hq": {
++          "mode": "radar_pulse",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "nearest",
++            "retreat_hp": 30
++          },
++          {
++            "id": "B3",
++            "target_grid": "H7",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 35
++          }
++        ]
++      }
++    },
++    {
++      "tick": 2980,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 3158,
++      "team": "blue",
++      "payload": {
++        "thought": "濃霧再起影響中路視野，敵方已佔領 H6 中繼點。藍方僅存重裝 B1 與工蜂 B3，不可盲目衝入 H6 敵陣。指示 B1 在 H7 固守防線並優先集火殘血敵軍，B3 跟進至 H8 穩定提供維修支援，主營維持雷達掃描 H6 以取得戰術視野。",
++        "hq": {
++          "mode": "radar_pulse",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H7",
++            "stance": "hold",
++            "focus": "low_hp",
++            "retreat_hp": 30
++          },
++          {
++            "id": "B3",
++            "target_grid": "H8",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 35
++          }
++        ]
++      }
++    },
++    {
++      "tick": 3180,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 3380,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 3441,
++      "team": "blue",
++      "payload": {
++        "thought": "判讀視覺情報：中路 H6 處於靜電風暴範圍內（護甲歸零），紅方佔據 H6 中繼點並威脅我方主營。B1(heavy)位於 H7，應進攻 H6 剝奪中繼點並利用風暴破甲對敵方重裝進行高傷輸出；B3(repair)由 H9 前移至 H8 提供持續治療支援。",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "heavy",
++            "retreat_hp": 25
++          },
++          {
++            "id": "B3",
++            "target_grid": "H8",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 30
++          }
++        ]
++      }
++    },
++    {
++      "tick": 3580,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 3705,
++      "team": "blue",
++      "payload": {
++        "thought": "戰局僅剩60秒，紅方持有一點。敵軍聚於H6中繼點且靜電風暴即將結束，指令B1重裝強攻H6並優先清掉殘血單位；工蜂B3跟進至H7進行貼身治療保證B1續航。",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 20
++          },
++          {
++            "id": "B3",
++            "target_grid": "H7",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 25
++          }
++        ]
++      }
++    },
++    {
++      "tick": 3780,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 3980,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 3993,
++      "team": "blue",
++      "payload": {
++        "thought": "戰場觸發靜電風暴導致護甲歸零，敵方兩隻重裝在 H5/H6 壓迫。B1 改採游擊拉打(skirmish)集火殘血(low_hp)，配合 B3 工蜂在 H7 後方持續補血。",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H7",
++            "stance": "skirmish",
++            "focus": "low_hp",
++            "retreat_hp": 30
++          },
++          {
++            "id": "B3",
++            "target_grid": "H7",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 25
++          }
++        ]
++      }
++    },
++    {
++      "tick": 4180,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 4314,
++      "team": "blue",
++      "payload": {
++        "thought": "比賽僅剩32秒且藍方血量落後。B1重裝位於暴雨區H4且殘血，需命B3工蜂跟隨持續治療；B1前進至H6中繼點進行壓制與爭奪，同時調低撤退血線以進行最後決戰。",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "nearest",
++            "retreat_hp": 15
++          },
++          {
++            "id": "B3",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 10
++          }
++        ]
++      }
++    },
++    {
++      "tick": 4380,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 4580,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    },
++    {
++      "tick": 4633,
++      "team": "blue",
++      "payload": {
++        "thought": "戰鬥僅剩 16 秒，紅方主營滿血且藍方血量落後。B1 重裝血量殘破（286/960），若盲目強攻 H6 將被敵方集火擊滅。策略轉為保全單位生存並進行拉鋸：將 B1 與 B3 撤至 H4 配合維修工蜂補血，B1 姿態轉為 skirmish 游擊拉打並提高撤退血線至 35%，避免無謂減員。",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "B1",
++            "target_grid": "H4",
++            "stance": "skirmish",
++            "focus": "low_hp",
++            "retreat_hp": 35
++          },
++          {
++            "id": "B3",
++            "target_grid": "H4",
++            "stance": "evade",
++            "focus": "support",
++            "retreat_hp": 15
++          }
++        ]
++      }
++    },
++    {
++      "tick": 4780,
++      "team": "red",
++      "payload": {
++        "thought": "Lv.2: 目標鎖定 H6，動態調整陣型與集火優先級",
++        "hq": {
++          "mode": "focus_fire",
++          "radar_grid": "H6"
++        },
++        "units": [
++          {
++            "id": "R1",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R2",
++            "target_grid": "H10",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R3",
++            "target_grid": "H6",
++            "stance": "advance",
++            "focus": "low_hp",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R4",
++            "target_grid": "H6",
++            "stance": "evade",
++            "focus": "heavy",
++            "retreat_hp": 28
++          },
++          {
++            "id": "R5",
++            "target_grid": "H6",
++            "stance": "skirmish",
++            "focus": "support",
++            "retreat_hp": 28
++          }
++        ]
++      }
++    }
++  ],
++  "players": {
++    "blue": "gemini:gemini-3.5-flash",
++    "red": "PC2"
++  },
++  "meta": {
++    "version": "3.3",
++    "replayId": "match-2026-11-29T17-16-57-NZXLA7-fortress",
++    "roomCode": "NZXLA7",
++    "roomName": "series-1",
++    "bluePlayer": "gemini:gemini-3.5-flash",
++    "redPlayer": "PC2",
++    "finalScores": {
++      "blue": {
++        "team": "blue",
++        "total": 15,
++        "provisional": false,
++        "efficiency": 16.5,
++        "grade": "D",
++        "color": "#f87171",
++        "breakdown": {
++          "outcome": 5,
++          "hqDamage": 0,
++          "combatElim": 1,
++          "mapControl": 3,
++          "survival": 6,
++          "tacticalBonus": 0
++        }
++      },
++      "red": {
++        "team": "red",
++        "total": 68,
++        "provisional": false,
++        "efficiency": 62.3,
++        "grade": "A",
++        "color": "#38bdf8",
++        "breakdown": {
++          "outcome": 25,
++          "hqDamage": 13,
++          "combatElim": 12,
++          "mapControl": 11,
++          "survival": 7,
++          "tacticalBonus": 0
++        }
++      }
++    },
++    "finishedAt": "2026-11-29T17:16:57.122Z"
++  }
++}
+\ No newline at end of file
+diff --git a/v33/tests/v33.test.mjs b/v33/tests/v33.test.mjs
+index 1f0aa9b..a5d9b99 100644
+--- a/v33/tests/v33.test.mjs
++++ b/v33/tests/v33.test.mjs
+@@ -14,7 +14,9 @@ import { clipSegmentToRevealed, serializeStateForRole } from '../roomManager.js'
+ import { spawn } from 'node:child_process';
+ import { getDefaultPreMatch } from '../../v3/src/pcCommander.js';
+ import { createHeadlessRenderer, buildTeamViewEngine } from '../vision/headlessRenderer.mjs';
+-import { sanitizePreMatch, sanitizeCommand, extractJson, findVisionViolation } from '../agents/vision_agent.mjs';
++import { sanitizePreMatch, sanitizeCommand, extractJson, findVisionViolation, buildSystemPrompt } from '../agents/vision_agent.mjs';
++import { analyzeHqDamage, damageReportMd } from '../tools/analyze_damage.mjs';
++import { decidePcCommand } from '../../v3/src/pcCommander.js';
+ import { loadImage } from '@napi-rs/canvas';
+ 
+ function connectWs(url) {
+@@ -1301,3 +1303,104 @@ test('V33-5: run_series end-to-end (mock vision AI vs PC2, accelerated) writes p
+   assert.ok(md.includes('看到的圖 → 下的參數'));
+   await fs.rm(out, { recursive: true, force: true });
+ });
++
++// ============================================================================
++// V3.3.1 測試：傷害來源分析、戰術提示詞、AI 在紅方、測試組合（2026-11-30）
++// ============================================================================
++
++test('V331-1: analyze_damage reproduces the real Gemini match (NZXLA7) — 100% of blue HQ loss from relay strikes', async () => {
++  const replay = JSON.parse(await fs.readFile(path.resolve('v33/tests/fixtures/NZXLA7-gemini35flash-vs-pc2.replay.json'), 'utf8'));
++  const a = analyzeHqDamage(replay);
++  assert.equal(a.reproduced, true, 'deterministic re-simulation matches winner, ticks and winReason');
++  assert.equal(a.recomputed.winReason, '時間到｜依主營剩餘血量判定 (1140 vs 2400)');
++  assert.equal(a.teams.blue.endHp, 1140);
++  assert.equal(a.teams.red.endHp, 2400);
++  assert.equal(a.teams.blue.relayStrikes, 21);
++  assert.equal(a.teams.blue.relayDamage, 1260);
++  assert.equal(a.teams.blue.otherDamageApprox, 0, 'red never hit the blue HQ directly');
++  assert.equal(a.teams.blue.relayShareOfDamage, 1);
++  assert.equal(a.teams.red.relayHoldSec, 123.5);
++  assert.deepEqual(a.relays[0].firstCapture, { team: 'red', sec: 116.5 });
++  const md = damageReportMd(a);
++  assert.ok(md.includes('21 次 / 1260'));
++});
++
++test('V331-2: analyze_damage accounting identity on a fresh PC vs PC match', () => {
++  const eng = new GameEngineV31({
++    mapId: 'taiji',
++    seed: 4242,
++    preMatch: { blue: getDefaultPreMatch('taiji', 'blue', 100, 2), red: getDefaultPreMatch('taiji', 'red', 100, 3) },
++  });
++  while (!eng.finished) {
++    eng.step();
++    for (const [team, lvl] of [['blue', 2], ['red', 3]]) {
++      if (eng.lockRemaining[team] <= 0.01 && eng.tick % 40 === 1) {
++        const c = decidePcCommand(eng, team, lvl);
++        if (c) eng.submitCommand(team, c);
++      }
++    }
++  }
++  const replay = eng.exportReplay();
++  const a = analyzeHqDamage(replay);
++  assert.equal(a.reproduced, true);
++  for (const t of ['blue', 'red']) {
++    const s = a.teams[t];
++    const hq = eng.units.find((u) => u.isHq && u.team === t);
++    assert.equal(s.endHp, Math.round(hq.alive ? hq.hp : 0), `${t} end HP matches the live engine`);
++    assert.ok(s.relayDamage <= s.relayStrikes * 60 && s.relayDamage >= (s.relayStrikes - 1) * 60, 'relay damage = 60 per strike (last may be capped at 0 HP)');
++    assert.ok(Math.abs(s.netLoss - (s.relayDamage + s.otherDamageApprox - s.healedApprox)) <= 2, `${t}: netLoss = relay + other − healed`);
++  }
++});
++
++test('V331-3: buildSystemPrompt appends the strategy file and reports both hashes', async () => {
++  const rules = path.resolve('v33/AI_COMMANDER_RULES.md');
++  const strat = path.resolve('v33/AI_STRATEGY_PROMPT.md');
++  const only = buildSystemPrompt(rules, '');
++  assert.equal(only.strategySha, null);
++  assert.equal(only.system, await fs.readFile(rules, 'utf8'));
++  const both = buildSystemPrompt(rules, strat);
++  assert.ok(both.system.startsWith(only.system));
++  assert.ok(both.system.includes('戰術守則'));
++  assert.equal(both.rulesSha, only.rulesSha);
++  assert.equal(both.strategySha, crypto.createHash('sha256').update(await fs.readFile(strat, 'utf8')).digest('hex').slice(0, 12));
++});
++
++test('V331-4: run_series with AI on RED vs PC1 — damage analysis + strategy provenance in records', async () => {
++  const out = await fs.mkdtemp(path.join(os.tmpdir(), 'v331-series-'));
++  const res = await runNode(
++    [path.resolve('v33/tools/run_series.mjs'), '--matches', '1', '--map', 'taiji', '--blue', 'pc1', '--red', `node ${path.resolve('v33/agents/vision_agent.mjs')}`, '--tick', '8', '--out', out],
++    { AI_PROVIDER: 'mock' }
++  );
++  assert.equal(res.code, 0, res.out.slice(-2000));
++  const rec = JSON.parse(await fs.readFile(path.join(out, 'match-01', 'match.json'), 'utf8'));
++  assert.deepEqual(rec.aiTeams, ['red']);
++  assert.equal(rec.agentStats.red.violations, 0);
++  assert.equal(rec.damage.reproduced, true);
++  assert.equal(rec.strategy.file, 'AI_STRATEGY_PROMPT.md');
++  const start = JSON.parse((await fs.readFile(path.join(out, 'match-01', 'agent-red.jsonl'), 'utf8')).split('\n')[0]);
++  assert.equal(start.kind, 'start');
++  assert.equal(start.strategyFile, 'AI_STRATEGY_PROMPT.md');
++  assert.match(start.strategySha, /^[0-9a-f]{12}$/);
++  const md = await fs.readFile(path.join(out, 'match-01', 'match.md'), 'utf8');
++  assert.ok(md.includes('主營傷害來源（回放重算）'));
++  assert.ok(md.includes('| 紅方 | mock:mock |'));
++  await fs.rm(out, { recursive: true, force: true });
++});
++
++test('V331-5: run_matrix (PC1 × AI blue/red, 1 match each, --no-strategy) writes a comparison table', async () => {
++  const out = await fs.mkdtemp(path.join(os.tmpdir(), 'v331-matrix-'));
++  const res = await runNode(
++    [path.resolve('v33/tools/run_matrix.mjs'), '--opponents', 'pc1', '--sides', 'blue,red', '--matches', '1', '--tick', '6', '--no-strategy', '--out', out],
++    { AI_PROVIDER: 'mock' }
++  );
++  assert.equal(res.code, 0, res.out.slice(-2000));
++  const md = await fs.readFile(path.join(out, 'matrix-summary.md'), 'utf8');
++  assert.ok(md.includes('| taiji-pc1-aiblue | PC1 | 藍 | 1/0 |'));
++  assert.ok(md.includes('| taiji-pc1-aired | PC1 | 紅 | 1/0 |'));
++  assert.ok(md.includes('無（只有規則書）'));
++  const j = JSON.parse(await fs.readFile(path.join(out, 'matrix.json'), 'utf8'));
++  assert.equal(j.combos.length, 2);
++  const rec = JSON.parse(await fs.readFile(path.join(out, 'taiji-pc1-aired', 'match-01', 'match.json'), 'utf8'));
++  assert.equal(rec.strategy, null, '--no-strategy is honoured');
++  await fs.rm(out, { recursive: true, force: true });
++});
+diff --git a/v33/tools/analyze_damage.mjs b/v33/tools/analyze_damage.mjs
+new file mode 100644
+index 0000000..2832e1b
+--- /dev/null
++++ b/v33/tools/analyze_damage.mjs
+@@ -0,0 +1,165 @@
++/**
++ * V3.3.1 回放傷害來源分析：重新模擬回放，拆解雙方主營血量變化的來源。
++ *
++ * 用法：node v33/tools/analyze_damage.mjs <replay.json> [--md]
++ *
++ * 輸出：
++ * - 每方主營：開局 / 期末血量、中繼點軌道打擊次數與傷害、其他傷害（交戰／砲擊）估計、回血合計
++ * - 中繼點：雙方持有秒數、易手次數、首次佔領時間
++ * - 機動單位：雙方陣亡數
++ * - 每 30 秒主營血量時間軸
++ * - reproduced：重算結果（勝方、雙方主營血量）是否與回放紀錄一致（確保分析可信）
++ */
++import fs from 'node:fs';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { TICK_RATE } from '../../v3/src/constants.js';
++import { GameEngineV31 } from '../engineV31.js';
++
++const TEAMS = ['blue', 'red'];
++const ZH = { blue: '藍方', red: '紅方' };
++
++export function analyzeHqDamage(replay) {
++  const eng = GameEngineV31.fromReplay(replay);
++  const cmds = [...(replay.commands || [])].sort((a, b) => a.tick - b.tick);
++  const total = Math.max(0, replay.totalTicks || 0);
++  const hq = Object.fromEntries(TEAMS.map((t) => [t, eng.units.find((u) => u.isHq && u.team === t)]));
++  const stat = Object.fromEntries(
++    TEAMS.map((t) => [
++      t,
++      { startHp: hq[t].hp, maxHp: hq[t].maxHp, relayStrikes: 0, relayDamage: 0, otherDamage: 0, healed: 0, unitsLost: 0, relayHoldTicks: 0 },
++    ])
++  );
++  const relays = Object.fromEntries((eng.map.relays || []).map((r) => [r.id, { id: r.id, grid: r.grid, name: r.nameZh, flips: 0, firstCapture: null, lastOwner: r.owner || null }]));
++  const seenFx = new WeakSet();
++  const timeline = [];
++  const snap = () => timeline.push({ sec: Math.round(eng.tick / TICK_RATE), blue: Math.round(hq.blue.hp), red: Math.round(hq.red.hp) });
++  snap();
++
++  let ci = 0;
++  const alivePrev = new Map(eng.units.map((u) => [u.id, u.alive]));
++  const applyCmdsAtTick = () => {
++    while (ci < cmds.length && cmds[ci].tick === eng.tick) {
++      eng.submitCommand(cmds[ci].team, cmds[ci].payload, false);
++      ci++;
++    }
++  };
++
++  while (eng.tick < total && !eng.finished) {
++    applyCmdsAtTick();
++    if (eng.finished) break;
++    const before = { blue: hq.blue.hp, red: hq.red.hp };
++    eng.step();
++
++    // 新出現的軌道打擊特效 → 被打的是 x2,y2 那一方的主營（引擎在同一段程式扣 RELAY_STRIKE_DAMAGE）
++    const strikes = { blue: 0, red: 0 };
++    for (const f of eng.fx) {
++      if (f.type !== 'orbital' || seenFx.has(f)) continue;
++      seenFx.add(f);
++      const victim = TEAMS.find((t) => Math.abs(hq[t].x - f.x2) < 0.01 && Math.abs(hq[t].y - f.y2) < 0.01);
++      if (victim) strikes[victim] += 1;
++    }
++    for (const t of TEAMS) {
++      const delta = hq[t].hp - before[t]; // 負值＝本 tick 淨損失
++      const relayDmg = Math.min(strikes[t] * 60, Math.max(0, before[t]));
++      stat[t].relayStrikes += strikes[t];
++      stat[t].relayDamage += relayDmg;
++      // 同一 tick 內：淨變化 = 回血 - 中繼打擊 - 其他傷害；回血與其他傷害同時發生時只能看到淨值（估計值）
++      const rest = delta + relayDmg;
++      if (rest < 0) stat[t].otherDamage += -rest;
++      else stat[t].healed += rest;
++    }
++    for (const r of eng.map.relays || []) {
++      const rec = relays[r.id];
++      if (r.owner) stat[r.owner].relayHoldTicks += 1;
++      if (r.owner !== rec.lastOwner) {
++        if (r.owner) {
++          rec.flips += 1;
++          if (rec.firstCapture === null) rec.firstCapture = { team: r.owner, sec: Number((eng.tick / TICK_RATE).toFixed(1)) };
++        }
++        rec.lastOwner = r.owner || null;
++      }
++    }
++    for (const u of eng.units) {
++      if (!u.isHq && alivePrev.get(u.id) && !u.alive) stat[u.team].unitsLost += 1;
++      alivePrev.set(u.id, u.alive);
++    }
++    if (eng.tick % (30 * TICK_RATE) === 0) snap();
++  }
++  // 最後一個 tick 上的指令（例如投降）也要套用
++  applyCmdsAtTick();
++  if (timeline[timeline.length - 1].sec !== Math.round(eng.tick / TICK_RATE)) snap();
++
++  // 回放沒有存主營血量；以勝方、結束 tick 與勝負原因（含時間到的血量）比對
++  const reproduced = eng.winner === replay.winner && eng.tick === total && (eng.winReason || '') === (replay.winReason || '');
++  const out = {
++    reproduced,
++    recomputed: { winner: eng.winner, winReason: eng.winReason, ticks: eng.tick },
++    recorded: { winner: replay.winner, winReason: replay.winReason, ticks: total },
++    teams: Object.fromEntries(
++      TEAMS.map((t) => {
++        const s = stat[t];
++        const endHp = Math.round(hq[t].alive ? hq[t].hp : 0);
++        const lost = Math.round(s.startHp - endHp);
++        return [
++          t,
++          {
++            startHp: Math.round(s.startHp),
++            endHp,
++            netLoss: lost,
++            relayStrikes: s.relayStrikes,
++            relayDamage: Math.round(s.relayDamage),
++            relayShareOfDamage: s.relayDamage + s.otherDamage > 0 ? Number((s.relayDamage / (s.relayDamage + s.otherDamage)).toFixed(3)) : 0,
++            otherDamageApprox: Math.round(s.otherDamage),
++            healedApprox: Math.round(s.healed),
++            relayHoldSec: Number((s.relayHoldTicks / TICK_RATE).toFixed(1)),
++            unitsLost: s.unitsLost,
++          },
++        ];
++      })
++    ),
++    relays: Object.values(relays).map(({ lastOwner, ...r }) => ({ ...r, finalOwner: lastOwner })),
++    timeline,
++  };
++  return out;
++}
++
++export function damageReportMd(a) {
++  const t = a.teams;
++  const row = (k) => `| ${ZH[k]} | ${t[k].startHp} → ${t[k].endHp} | ${t[k].netLoss} | ${t[k].relayStrikes} 次 / ${t[k].relayDamage} | ${Math.round(t[k].relayShareOfDamage * 100)}% | ${t[k].otherDamageApprox} | ${t[k].healedApprox} | ${t[k].relayHoldSec}s | ${t[k].unitsLost} |`;
++  return [
++    '## 主營傷害來源（回放重算）',
++    '',
++    a.reproduced
++      ? `重算結果與紀錄一致（勝方 ${a.recorded.winner}、${a.recorded.ticks} ticks），以下數字可信。`
++      : `⚠ 重算結果與紀錄不一致（紀錄 ${a.recorded.winner}／重算 ${a.recomputed.winner}），以下數字僅供參考。`,
++    '',
++    '| 方 | 主營血量 | 淨損失 | 被中繼點打擊 | 打擊佔傷害比 | 其他傷害（約） | 回血（約） | 己方持有中繼點 | 機動單位陣亡 |',
++    '|---|---|---:|---|---:|---:|---:|---:|---:|',
++    row('blue'),
++    row('red'),
++    '',
++    '| 中繼點 | 首次佔領 | 易手次數 | 最後持有 |',
++    '|---|---|---:|---|',
++    ...a.relays.map((r) => `| ${r.name || r.id}（${r.grid}） | ${r.firstCapture ? `${ZH[r.firstCapture.team]} @ ${r.firstCapture.sec}s` : '無'} | ${r.flips} | ${r.finalOwner ? ZH[r.finalOwner] : '中立'} |`),
++    '',
++    '| 秒 | ' + a.timeline.map((x) => x.sec).join(' | ') + ' |',
++    '|---|' + a.timeline.map(() => '---:').join('|') + '|',
++    '| 藍方主營 | ' + a.timeline.map((x) => x.blue).join(' | ') + ' |',
++    '| 紅方主營 | ' + a.timeline.map((x) => x.red).join(' | ') + ' |',
++    '',
++    '「其他傷害」與「回血」在同一 tick 同時發生時只看得到淨值，因此標示為約略值；中繼點打擊次數與傷害為精確值。',
++    '',
++  ].join('\n');
++}
++
++if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
++  const file = process.argv[2];
++  if (!file) {
++    console.error('用法: node v33/tools/analyze_damage.mjs <replay.json> [--md]');
++    process.exit(2);
++  }
++  const replay = JSON.parse(fs.readFileSync(file, 'utf8'));
++  const a = analyzeHqDamage(replay);
++  console.log(process.argv.includes('--md') ? damageReportMd(a) : JSON.stringify(a, null, 2));
++}
+diff --git a/v33/tools/run_matrix.mjs b/v33/tools/run_matrix.mjs
+new file mode 100644
+index 0000000..35e509b
+--- /dev/null
++++ b/v33/tools/run_matrix.mjs
+@@ -0,0 +1,195 @@
++/**
++ * V3.3.1 測試組合腳本：一次跑完「對手等級 × AI 所在方」的組合，每組 N 場，最後產出比較表。
++ *
++ * 用法（專案根目錄）：
++ *   node v33/tools/run_matrix.mjs [選項]
++ *
++ * 選項：
++ *   --map ID             地圖（預設 taiji：100 vs 100、180° 對稱，最公平）
++ *   --opponents LIST     對手，逗號分隔（預設 pc1,pc2）
++ *   --sides LIST         AI 所在方，逗號分隔（預設 blue,red）
++ *   --matches N          每組場數（預設 3）
++ *   --agent CMD          AI 指令（預設 "node v33/agents/vision_agent.mjs"）
++ *   --env K=V,...        只給 AI 的環境變數（例：AI_PROVIDER=gemini,AI_MODEL=gemini-3.5-flash）
++ *   --strategy PATH      戰術提示詞（預設 v33/AI_STRATEGY_PROMPT.md）
++ *   --no-strategy        不用戰術提示詞（做對照組）
++ *   --tick MS            預設 50（正常速度；接真實模型請勿加速）
++ *   --out DIR            輸出資料夾（預設 v33/records/matrix-<時間>）
++ *
++ * 每組的完整紀錄由 run_series.mjs 產生（每場 match.md、圖片、決策 JSONL、回放、傷害分析），
++ * 本腳本只負責排程與彙整：matrix-summary.md、matrix.json。
++ */
++import { spawn } from 'node:child_process';
++import fs from 'node:fs/promises';
++import { existsSync } from 'node:fs';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
++
++const __dirname = path.dirname(fileURLToPath(import.meta.url));
++const SERIES = path.join(__dirname, 'run_series.mjs');
++
++function parseArgs(argv) {
++  const o = {
++    map: 'taiji',
++    opponents: ['pc1', 'pc2'],
++    sides: ['blue', 'red'],
++    matches: 3,
++    agent: `node ${path.join(__dirname, '..', 'agents', 'vision_agent.mjs')}`,
++    env: '',
++    strategy: null,
++    noStrategy: false,
++    tick: 50,
++    out: '',
++  };
++  for (let i = 0; i < argv.length; i++) {
++    const a = argv[i];
++    const v = () => argv[++i];
++    if (a === '--map') o.map = v();
++    else if (a === '--opponents') o.opponents = v().split(',').map((s) => s.trim()).filter((s) => /^pc[123]$/.test(s));
++    else if (a === '--sides') o.sides = v().split(',').map((s) => s.trim()).filter((s) => s === 'blue' || s === 'red');
++    else if (a === '--matches') o.matches = Math.max(1, Math.min(10, Number(v()) || 3));
++    else if (a === '--agent') o.agent = v();
++    else if (a === '--env') o.env = v();
++    else if (a === '--strategy') o.strategy = v();
++    else if (a === '--no-strategy') o.noStrategy = true;
++    else if (a === '--tick') o.tick = Math.max(5, Number(v()) || 50);
++    else if (a === '--out') o.out = v();
++    else throw new Error(`未知參數 ${a}`);
++  }
++  if (!o.opponents.length || !o.sides.length) throw new Error('opponents 與 sides 不可為空');
++  return o;
++}
++
++const opt = parseArgs(process.argv.slice(2));
++const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
++const outDir = path.resolve(opt.out || path.join(__dirname, '..', 'records', `matrix-${stamp}`));
++await fs.mkdir(outDir, { recursive: true });
++
++const combos = opt.opponents.flatMap((pc) => opt.sides.map((side) => ({ pc, side, id: `${opt.map}-${pc}-ai${side}` })));
++const estMin = Math.round((combos.length * opt.matches * (opt.tick >= 50 ? 300 : 40)) / 60);
++console.log(`[matrix] ${combos.length} 組 × ${opt.matches} 場 = ${combos.length * opt.matches} 場｜預估約 ${estMin} 分鐘｜輸出 ${outDir}`);
++
++function runSeries(args) {
++  return new Promise((resolve) => {
++    const child = spawn(process.execPath, [SERIES, ...args], { stdio: ['ignore', 'pipe', 'pipe'] });
++    let log = '';
++    child.stdout.on('data', (d) => {
++      log += d;
++      process.stdout.write(String(d).split('\n').filter((l) => l.startsWith('[series] 第')).map((l) => `  ${l}\n`).join(''));
++    });
++    child.stderr.on('data', (d) => (log += d));
++    child.on('exit', (code) => resolve({ code, log }));
++  });
++}
++
++const comboResults = [];
++for (const c of combos) {
++  const dir = path.join(outDir, c.id);
++  console.log(`[matrix] ▶ ${c.id}：AI 在${c.side === 'blue' ? '藍' : '紅'}方 vs ${c.pc.toUpperCase()}`);
++  const args = ['--matches', String(opt.matches), '--map', opt.map, '--tick', String(opt.tick), '--out', dir];
++  if (c.side === 'blue') args.push('--blue', opt.agent, '--red', c.pc, ...(opt.env ? ['--blue-env', opt.env] : []));
++  else args.push('--blue', c.pc, '--red', opt.agent, ...(opt.env ? ['--red-env', opt.env] : []));
++  if (opt.noStrategy) args.push('--no-strategy');
++  else if (opt.strategy) args.push('--strategy', opt.strategy);
++
++  const { code, log } = await runSeries(args);
++  await fs.writeFile(path.join(dir, 'series.stdout.log'), log).catch(() => {});
++  const matches = [];
++  for (let i = 1; i <= opt.matches; i++) {
++    const f = path.join(dir, `match-${String(i).padStart(2, '0')}`, 'match.json');
++    if (existsSync(f)) matches.push(JSON.parse(await fs.readFile(f, 'utf8')));
++  }
++  comboResults.push({ ...c, exitCode: code, matches });
++}
++
++// ---------------------------------------------------------------------------
++// 彙整
++// ---------------------------------------------------------------------------
++const avg = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null);
++const fmt = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v) ? '-' : Number(v).toFixed(d));
++
++function aggregate(c) {
++  const ai = c.side;
++  const opp = ai === 'blue' ? 'red' : 'blue';
++  const ms = c.matches;
++  const wins = ms.filter((m) => m.winner === ai).length;
++  const losses = ms.filter((m) => m.winner === opp).length;
++  const st = (m) => m.agentStats?.[ai] || {};
++  const dm = (m, t) => m.damage?.teams?.[t] || {};
++  return {
++    played: ms.length,
++    failed: opt.matches - ms.length,
++    wins,
++    losses,
++    draws: ms.length - wins - losses,
++    winRate: ms.length ? wins / ms.length : null,
++    aiScore: avg(ms.map((m) => m.scores?.[ai]?.total).filter(Number.isFinite)),
++    oppScore: avg(ms.map((m) => m.scores?.[opp]?.total).filter(Number.isFinite)),
++    aiHqEnd: avg(ms.map((m) => dm(m, ai).endHp).filter(Number.isFinite)),
++    oppHqEnd: avg(ms.map((m) => dm(m, opp).endHp).filter(Number.isFinite)),
++    aiRelayTaken: avg(ms.map((m) => dm(m, ai).relayDamage).filter(Number.isFinite)),
++    aiRelayHold: avg(ms.map((m) => dm(m, ai).relayHoldSec).filter(Number.isFinite)),
++    oppRelayHold: avg(ms.map((m) => dm(m, opp).relayHoldSec).filter(Number.isFinite)),
++    aiUnitsLost: avg(ms.map((m) => dm(m, ai).unitsLost).filter(Number.isFinite)),
++    decisions: avg(ms.map((m) => st(m).decisions).filter(Number.isFinite)),
++    latency: avg(ms.map((m) => st(m).avgLatencyMs).filter(Number.isFinite)),
++    invalid: ms.reduce((s, m) => s + (st(m).invalid || 0), 0),
++    errors: ms.reduce((s, m) => s + (st(m).errors || 0), 0),
++    violations: ms.reduce((s, m) => s + (st(m).violations || 0), 0),
++    agent: ms.find((m) => st(m).agent) ? st(ms.find((m) => st(m).agent)).agent : '',
++  };
++}
++
++const rows = comboResults.map((c) => ({ ...c, agg: aggregate(c) }));
++const all = rows.flatMap((r) => r.matches.map((m) => ({ m, side: r.side })));
++const allWins = all.filter(({ m, side }) => m.winner === side).length;
++const agentName = rows.map((r) => r.agg.agent).find(Boolean) || opt.agent;
++
++const md = [
++  `# 測試組合總表（${stamp}）`,
++  '',
++  '| 項目 | 內容 |',
++  '|---|---|',
++  `| AI | ${agentName} |`,
++  `| 戰術提示詞 | ${opt.noStrategy ? '無（只有規則書）' : opt.strategy ? path.basename(opt.strategy) : 'AI_STRATEGY_PROMPT.md（預設）'} |`,
++  `| 地圖 | ${opt.map} |`,
++  `| 組合 | 對手 ${opt.opponents.map((p) => p.toUpperCase()).join('、')} × AI 在 ${opt.sides.map((s) => (s === 'blue' ? '藍方' : '紅方')).join('、')}，每組 ${opt.matches} 場 |`,
++  `| 總計 | ${all.length} 場完成（AI 勝 ${allWins}），${rows.reduce((s, r) => s + r.agg.failed, 0)} 場失敗 |`,
++  `| tick | ${opt.tick}ms${opt.tick < 50 ? '（加速，僅供流程測試，結果不代表實力）' : '（正常速度）'} |`,
++  '',
++  '## 勝負與評分',
++  '',
++  '| 組合 | 對手 | AI 方 | 完成/失敗 | AI 勝-負-和 | AI 勝率 | AI 平均評分 | 對手平均評分 | 紀錄 |',
++  '|---|---|---|---|---|---:|---:|---:|---|',
++  ...rows.map(
++    (r) =>
++      `| ${r.id} | ${r.pc.toUpperCase()} | ${r.side === 'blue' ? '藍' : '紅'} | ${r.agg.played}/${r.agg.failed} | ${r.agg.wins}-${r.agg.losses}-${r.agg.draws} | ${r.agg.winRate === null ? '-' : `${Math.round(r.agg.winRate * 100)}%`} | ${fmt(r.agg.aiScore, 1)} | ${fmt(r.agg.oppScore, 1)} | [series-summary](${r.id}/series-summary.md) |`
++  ),
++  '',
++  '## 中繼點與主營（場均）',
++  '',
++  '| 組合 | AI 主營期末 | 對手主營期末 | AI 被中繼打擊傷害 | AI 持有中繼點 | 對手持有中繼點 | AI 機動單位陣亡 |',
++  '|---|---:|---:|---:|---:|---:|---:|',
++  ...rows.map(
++    (r) =>
++      `| ${r.id} | ${fmt(r.agg.aiHqEnd)} | ${fmt(r.agg.oppHqEnd)} | ${fmt(r.agg.aiRelayTaken)} | ${fmt(r.agg.aiRelayHold, 1)}s | ${fmt(r.agg.oppRelayHold, 1)}s | ${fmt(r.agg.aiUnitsLost, 1)} |`
++  ),
++  '',
++  '## AI 執行穩定度（場均／合計）',
++  '',
++  '| 組合 | 場均決策次數 | 平均延遲 | 格式不合法（合計） | 錯誤（合計） | 違規收到 JSON（合計） |',
++  '|---|---:|---:|---:|---:|---:|',
++  ...rows.map((r) => `| ${r.id} | ${fmt(r.agg.decisions, 1)} | ${fmt(r.agg.latency)}ms | ${r.agg.invalid} | ${r.agg.errors} | ${r.agg.violations} |`),
++  '',
++  '「AI 持有中繼點」為場均持有秒數；太極地圖有兩個中繼點，兩個都持有時秒數會重複計算。',
++  '',
++].join('\n');
++
++await fs.writeFile(path.join(outDir, 'matrix-summary.md'), md);
++await fs.writeFile(
++  path.join(outDir, 'matrix.json'),
++  JSON.stringify({ stamp, options: opt, combos: rows.map(({ matches, ...r }) => ({ ...r, matchIds: matches.map((m) => m.replayId) })) }, null, 2)
++);
++console.log(md);
++console.log(`[matrix] 完成：${outDir}`);
++process.exit(rows.some((r) => r.agg.failed > 0) ? 1 : 0);
+diff --git a/v33/tools/run_series.mjs b/v33/tools/run_series.mjs
+index 0b837d8..9dd8c6e 100644
+--- a/v33/tools/run_series.mjs
++++ b/v33/tools/run_series.mjs
+@@ -7,8 +7,10 @@
+  * 選項：
+  *   --matches N        場數（預設 3，上限 10）
+  *   --map ID           fortress | taiji（預設 fortress）
+- *   --blue CMD         藍方 Agent 指令（預設 "node v33/agents/vision_agent.mjs"）
+- *   --red  CMD|pcN     紅方：pc1 / pc2 / pc3（預設 pc2），或另一個 Agent 指令（AI vs AI）
++ *   --blue CMD|pcN     藍方：Agent 指令（預設 "node v33/agents/vision_agent.mjs"），或 pc1 / pc2 / pc3
++ *   --red  CMD|pcN     紅方：pc1 / pc2 / pc3（預設 pc2），或 Agent 指令（AI vs AI）
++ *   --strategy PATH    戰術提示詞（預設 v33/AI_STRATEGY_PROMPT.md），傳給所有 Agent 的 STRATEGY_PATH
++ *   --no-strategy      不使用戰術提示詞（只有規則書）
+  *   --blue-env K=V,..  只給藍方 Agent 的環境變數（例：AI_PROVIDER=gemini,AI_MODEL=gemini-4-neon）
+  *   --red-env  K=V,..  只給紅方 Agent 的環境變數
+  *   --tick MS          模擬一個 tick 的毫秒數（預設 50＝正常速度；接真實模型時請勿加速）
+@@ -24,11 +26,24 @@ import { existsSync, readFileSync } from 'node:fs';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { createOnlineServer } from '../server.mjs';
++import { analyzeHqDamage, damageReportMd } from './analyze_damage.mjs';
+ 
+ const __dirname = path.dirname(fileURLToPath(import.meta.url));
+ 
+ function parseArgs(argv) {
+-  const o = { matches: 3, map: 'fortress', blue: `node ${path.join(__dirname, '..', 'agents', 'vision_agent.mjs')}`, red: 'pc2', tick: 50, vision: true, blueEnv: {}, redEnv: {}, out: '' };
++  const defaultStrategy = path.join(__dirname, '..', 'AI_STRATEGY_PROMPT.md');
++  const o = {
++    matches: 3,
++    map: 'fortress',
++    blue: `node ${path.join(__dirname, '..', 'agents', 'vision_agent.mjs')}`,
++    red: 'pc2',
++    tick: 50,
++    vision: true,
++    blueEnv: {},
++    redEnv: {},
++    out: '',
++    strategy: existsSync(defaultStrategy) ? defaultStrategy : '',
++  };
+   const kv = (s) => Object.fromEntries(String(s || '').split(',').filter(Boolean).map((p) => [p.slice(0, p.indexOf('=')), p.slice(p.indexOf('=') + 1)]));
+   for (let i = 0; i < argv.length; i++) {
+     const a = argv[i];
+@@ -42,13 +57,20 @@ function parseArgs(argv) {
+     else if (a === '--blue-env') o.blueEnv = kv(v());
+     else if (a === '--red-env') o.redEnv = kv(v());
+     else if (a === '--out') o.out = v();
++    else if (a === '--strategy') o.strategy = path.resolve(v());
++    else if (a === '--no-strategy') o.strategy = '';
+     else throw new Error(`未知參數 ${a}`);
+   }
+   return o;
+ }
+ 
+ const opt = parseArgs(process.argv.slice(2));
+-const redIsPc = /^pc[123]$/.test(opt.red);
++const isPc = (v) => /^pc[123]$/.test(v);
++const redIsPc = isPc(opt.red);
++const blueIsPc = isPc(opt.blue);
++if (blueIsPc && redIsPc) throw new Error('至少一方必須是 Agent');
++const strategyEnv = { STRATEGY_PATH: opt.strategy || 'none' };
++const strategyLabel = opt.strategy ? path.basename(opt.strategy) : '無（只有規則書）';
+ const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+ const outDir = path.resolve(opt.out || path.join(__dirname, '..', 'records', stamp));
+ await fs.mkdir(outDir, { recursive: true });
+@@ -59,7 +81,7 @@ const { port } = server.address();
+ const httpBase = `http://127.0.0.1:${port}`;
+ const wsBase = `ws://127.0.0.1:${port}`;
+ const modeZh = opt.vision ? '純視覺（只看圖）' : 'JSON（非純視覺）';
+-console.log(`[series] ${opt.matches} 場｜${opt.map}｜藍=${opt.blue}｜紅=${opt.red}｜${modeZh}｜tick ${opt.tick}ms`);
++console.log(`[series] ${opt.matches} 場｜${opt.map}｜藍=${opt.blue}｜紅=${opt.red}｜${modeZh}｜戰術提示詞 ${strategyLabel}｜tick ${opt.tick}ms`);
+ 
+ function openWs(url) {
+   return new Promise((resolve, reject) => {
+@@ -137,7 +159,7 @@ async function playOne(idx) {
+       headers: { 'Content-Type': 'application/json' },
+       body: JSON.stringify({
+         mapId: opt.map,
+-        blueController: 'ws_agent',
++        blueController: blueIsPc ? opt.blue : 'ws_agent',
+         redController: redIsPc ? opt.red : 'ws_agent',
+         visionOnly: opt.vision,
+         spectatorDelaySec: 0,
+@@ -153,12 +175,13 @@ async function playOne(idx) {
+   host.send({ type: 'join_room', roomCode: code, role: 'spectator', playerName: 'SeriesHost', hostToken: created.hostToken });
+   await host.waitFor((m) => m.type === 'joined');
+ 
+-  const sides = [{ team: 'blue', cmd: opt.blue, env: opt.blueEnv }];
++  const sides = [];
++  if (!blueIsPc) sides.push({ team: 'blue', cmd: opt.blue, env: opt.blueEnv });
+   if (!redIsPc) sides.push({ team: 'red', cmd: opt.red, env: opt.redEnv });
+   const agents = sides.map((s) =>
+     spawnAgent(
+       s.cmd,
+-      { ...s.env, AGENT_LOG: path.join(matchDir, `agent-${s.team}.jsonl`), AGENT_FRAMES_DIR: path.join(matchDir, `frames-${s.team}`) },
++      { ...strategyEnv, ...s.env, AGENT_LOG: path.join(matchDir, `agent-${s.team}.jsonl`), AGENT_FRAMES_DIR: path.join(matchDir, `frames-${s.team}`) },
+       [code, created.agentTokens[s.team], s.team, wsBase],
+       s.team
+     )
+@@ -197,6 +220,13 @@ async function playOne(idx) {
+     await fs.writeFile(path.join(matchDir, `agent-${a.tag}.stdout.log`), a.lines.join('\n'));
+   }
+ 
++  let damage = null;
++  try {
++    damage = replay ? analyzeHqDamage(replay) : null;
++  } catch (err) {
++    damage = { error: err.message };
++  }
++
+   const rec = {
+     match: idx,
+     roomCode: code,
+@@ -210,6 +240,9 @@ async function playOne(idx) {
+     wallSeconds: wallSec,
+     scores: end.scores,
+     agentStats,
++    aiTeams: sides.map((s) => s.team),
++    strategy: opt.strategy ? { file: path.basename(opt.strategy) } : null,
++    damage,
+     replayId: end.replayId,
+   };
+   await fs.writeFile(path.join(matchDir, 'match.json'), JSON.stringify(rec, null, 2));
+@@ -224,13 +257,15 @@ async function playOne(idx) {
+     `| 房間 | ${code} |`,
+     `| 模式 | ${modeZh} |`,
+     `| 地圖 | ${opt.map} |`,
+-    `| 藍方 | ${agentStats.blue?.agent || opt.blue} |`,
++    `| 藍方 | ${blueIsPc ? opt.blue.toUpperCase() : agentStats.blue?.agent || opt.blue} |`,
+     `| 紅方 | ${redIsPc ? opt.red.toUpperCase() : agentStats.red?.agent || opt.red} |`,
++    `| 戰術提示詞 | ${strategyLabel} |`,
+     `| 勝方 | ${end.winner}（${end.winReason}） |`,
+     `| 遊戲時間 / 實際耗時 | ${rec.gameSeconds}s / ${wallSec}s |`,
+     ...['blue', 'red'].map((t) => `| ${t === 'blue' ? '藍' : '紅'}方評分 | ${sc(t)?.total}分 [${sc(t)?.grade}] 營${bd(t).hqDamage}/殲${bd(t).combatElim}/控${bd(t).mapControl}/存${bd(t).survival}/賞${bd(t).tacticalBonus}/勝${bd(t).outcome} |`),
+     `| 回放檔 | \`replays/${end.replayId}.replay.json\` |`,
+     '',
++    damage && !damage.error ? damageReportMd(damage) : `## 主營傷害來源\n\n分析失敗：${damage?.error || '找不到回放'}\n`,
+     '## AI 統計',
+     '',
+     '| 方 | 決策次數 | 已送出 | 被接受 | 鎖定拒收 | 格式不合法 | 錯誤 | 違規收到 JSON | 開局用預設 | 平均延遲 | 最長延遲 | 輸入/輸出 token |',
+@@ -254,9 +289,10 @@ async function playOne(idx) {
+     ]),
+   ].join('\n');
+   await fs.writeFile(path.join(matchDir, 'match.md'), md);
+-  const bs = agentStats.blue;
++  const ai = sides[0].team;
++  const as = agentStats[ai];
+   console.log(
+-    `[series] 第 ${idx} 場：${end.winner} 勝｜藍 ${sc('blue')?.total}[${sc('blue')?.grade}] vs 紅 ${sc('red')?.total}[${sc('red')?.grade}]｜${rec.gameSeconds}s｜藍方決策 ${bs?.decisions} 次，違規 ${bs?.violations}`
++    `[series] 第 ${idx} 場：${end.winner} 勝｜藍 ${sc('blue')?.total}[${sc('blue')?.grade}] vs 紅 ${sc('red')?.total}[${sc('red')?.grade}]｜${rec.gameSeconds}s｜AI(${ai}) 決策 ${as?.decisions} 次，違規 ${as?.violations}`
+   );
+   return rec;
+ }
+@@ -273,6 +309,15 @@ for (let i = 1; i <= opt.matches; i++) {
+ 
+ const blueWins = results.filter((x) => x.winner === 'blue').length;
+ const redWins = results.filter((x) => x.winner === 'red').length;
++const firstOk = results.find((r) => r.agentStats);
++const sideName = (t) =>
++  (t === 'blue' ? blueIsPc : redIsPc) ? opt[t].toUpperCase() : firstOk?.agentStats?.[t]?.agent || opt[t];
++const aiOf = (x) => (x.aiTeams || [])[0];
++const aiCell = (x, f) => {
++  const s = x.agentStats?.[aiOf(x)];
++  return s ? f(s) : '-';
++};
++const dmg = (x, t) => x.damage?.teams?.[t];
+ const summary = [
+   `# 連戰總結（${stamp}）`,
+   '',
+@@ -280,17 +325,18 @@ const summary = [
+   '|---|---|',
+   `| 模式 | ${modeZh} |`,
+   `| 地圖 | ${opt.map} |`,
+-  `| 藍方 | ${results.find((r) => r.agentStats)?.agentStats?.blue?.agent || opt.blue} |`,
+-  `| 紅方 | ${redIsPc ? opt.red.toUpperCase() : results.find((r) => r.agentStats)?.agentStats?.red?.agent || opt.red} |`,
+-  `| 場數 | ${opt.matches}（藍勝 ${blueWins}／紅勝 ${redWins}） |`,
++  `| 藍方 | ${sideName('blue')} |`,
++  `| 紅方 | ${sideName('red')} |`,
++  `| 戰術提示詞 | ${strategyLabel} |`,
++  `| 場數 | ${opt.matches}（藍勝 ${blueWins}／紅勝 ${redWins}／其他 ${opt.matches - blueWins - redWins}） |`,
+   `| tick | ${opt.tick}ms${opt.tick < 50 ? '（加速，僅供流程測試）' : '（正常速度）'} |`,
+   '',
+-  '| 場次 | 勝方 | 原因 | 遊戲秒數 | 藍評分 | 紅評分 | 藍決策 | 藍平均延遲 | 違規 | 紀錄 |',
+-  '|---:|---|---|---:|---|---|---:|---:|---:|---|',
++  '| 場次 | 勝方 | 原因 | 秒數 | 藍評分 | 紅評分 | 藍主營 | 紅主營 | 藍被中繼打擊 | 紅被中繼打擊 | AI 決策 | AI 平均延遲 | 違規 | 紀錄 |',
++  '|---:|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|',
+   ...results.map((x) =>
+     x.error
+-      ? `| ${x.match} | 失敗 | ${x.error} | | | | | | | |`
+-      : `| ${x.match} | ${x.winner} | ${x.winReason} | ${x.gameSeconds} | ${x.scores?.blue?.total} [${x.scores?.blue?.grade}] | ${x.scores?.red?.total} [${x.scores?.red?.grade}] | ${x.agentStats.blue?.decisions} | ${x.agentStats.blue?.avgLatencyMs ?? '-'}ms | ${(x.agentStats.blue?.violations || 0) + (x.agentStats.red?.violations || 0)} | [match-${String(x.match).padStart(2, '0')}/match.md](match-${String(x.match).padStart(2, '0')}/match.md) |`
++      ? `| ${x.match} | 失敗 | ${x.error} | | | | | | | | | | | |`
++      : `| ${x.match} | ${x.winner} | ${x.winReason} | ${x.gameSeconds} | ${x.scores?.blue?.total} [${x.scores?.blue?.grade}] | ${x.scores?.red?.total} [${x.scores?.red?.grade}] | ${dmg(x, 'blue')?.endHp ?? '-'} | ${dmg(x, 'red')?.endHp ?? '-'} | ${dmg(x, 'blue')?.relayDamage ?? '-'} | ${dmg(x, 'red')?.relayDamage ?? '-'} | ${aiCell(x, (s) => s.decisions)} | ${aiCell(x, (s) => `${s.avgLatencyMs ?? '-'}ms`)} | ${(x.agentStats.blue?.violations || 0) + (x.agentStats.red?.violations || 0)} | [match-${String(x.match).padStart(2, '0')}/match.md](match-${String(x.match).padStart(2, '0')}/match.md) |`
+   ),
+   '',
+ ].join('\n');

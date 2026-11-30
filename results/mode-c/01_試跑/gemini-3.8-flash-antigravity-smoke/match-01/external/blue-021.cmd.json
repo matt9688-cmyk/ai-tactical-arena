@@ -1,0 +1,37 @@
+{
+  "thought": "1.RL1藍方持有、RL2紅方持有；2.全圖沙塵暴降視野，敵R2狗(54血)與R4無人機在G5，B1在F4(288血)，B2在F4後撤E3(83血)；3.主營-120剩420；4.目標：雷達照射G5克服沙塵暴視野扣減，B1在F4以low_hp轟殺G5敵狗R2，B2全力evade撤往E3保全85造價優勢，雙工蜂守F4固守",
+  "hq": {
+    "mode": "radar_pulse",
+    "radar_grid": "G5"
+  },
+  "units": [
+    {
+      "id": "B1",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "low_hp",
+      "retreat_hp": 25
+    },
+    {
+      "id": "B2",
+      "target_grid": "E3",
+      "stance": "evade",
+      "focus": "low_hp",
+      "retreat_hp": 50
+    },
+    {
+      "id": "B3",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    },
+    {
+      "id": "B4",
+      "target_grid": "F4",
+      "stance": "hold",
+      "focus": "support",
+      "retreat_hp": 30
+    }
+  ]
+}

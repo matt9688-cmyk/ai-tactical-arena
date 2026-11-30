@@ -1,0 +1,10 @@
+{
+  "thought": "1.雙中繼點持續打擊敵主營至960，己方主營2040穩固領先1080血。2.敵B2狗殘血89逃至G5，B1重裝在L6，B4/B5無人機在北線。3.己方主營無損。4.R4無人機在H6追擊消滅G5殘血B2狗，R1重裝在K7接火B1，R5工蜂在K7持續保修R1，R2狗死守F4陰眼。",
+  "hq": { "mode": "radar_pulse", "radar_grid": "F4" },
+  "units": [
+    { "id": "R1", "target_grid": "K7", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R2", "target_grid": "F4", "stance": "hold", "focus": "nearest", "retreat_hp": 25 },
+    { "id": "R4", "target_grid": "G5", "stance": "skirmish", "focus": "low_hp", "retreat_hp": 20 },
+    { "id": "R5", "target_grid": "K7", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

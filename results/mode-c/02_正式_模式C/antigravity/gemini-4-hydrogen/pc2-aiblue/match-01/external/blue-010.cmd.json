@@ -1,0 +1,10 @@
+{
+  "thought": "1. RL1(F4)與RL2(K7)皆為藍方持有！(雙中繼點) 2. R5已陣亡，R4無人機殘血90@F2、R1重裝@F4與B1單挑、R3工蜂(103)@L7與R2狗(218)@M7在K7和B2交戰；B3已回血至66% 3. 主營-60(奪下K7前最後一次打擊) 4. 目標：B3前往F4治療B1助其擊敗R1，B5在F4收掉90血R4無人機，B2在K7固守拖住R2/R3並集火殘血R3，主營切focus_fire",
+  "hq": { "mode": "focus_fire", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "K7", "stance": "hold",     "focus": "low_hp",  "retreat_hp": 25 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",     "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "F4", "stance": "skirmish", "focus": "low_hp",  "retreat_hp": 30 }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "thought": "1. RL1(F4)藍持、RL2(K7)紅持 2. B5因skirmish拉扯到E7降至50%；敵R4(147)@D8、R5(145)@F6、R2狗(441)@G5 3. 主營-60(軌道打擊) 4. 目標：B1/B2/B3/B4穩守F4，B5改evade直線撤往D4/F4與主力會合回血",
+  "hq": { "mode": "radar_pulse", "radar_grid": "K7" },
+  "units": [
+    { "id": "B1", "target_grid": "F4", "stance": "hold",  "focus": "low_hp",  "retreat_hp": 35 },
+    { "id": "B2", "target_grid": "F4", "stance": "hold",  "focus": "low_hp",  "retreat_hp": 30 },
+    { "id": "B3", "target_grid": "F4", "stance": "hold",  "focus": "support", "retreat_hp": 35 },
+    { "id": "B4", "target_grid": "F4", "stance": "hold",  "focus": "support", "retreat_hp": 35 },
+    { "id": "B5", "target_grid": "D4", "stance": "evade", "focus": "support", "retreat_hp": 35 }
+  ]
+}

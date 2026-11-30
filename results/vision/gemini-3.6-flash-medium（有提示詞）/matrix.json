@@ -1,0 +1,155 @@
+{
+  "stamp": "2026-11-29T17-59-14",
+  "options": {
+    "map": "taiji",
+    "opponents": [
+      "pc1",
+      "pc2"
+    ],
+    "sides": [
+      "blue",
+      "red"
+    ],
+    "matches": 3,
+    "agent": "node <local>\\.gemini\\antigravity\\scratch\\ai-tactical-arena\\v33\\agents\\vision_agent.mjs",
+    "env": "",
+    "strategy": null,
+    "noStrategy": false,
+    "tick": 50,
+    "out": "v33/records/matrix-strategy"
+  },
+  "combos": [
+    {
+      "pc": "pc1",
+      "side": "blue",
+      "id": "taiji-pc1-aiblue",
+      "exitCode": 0,
+      "agg": {
+        "played": 3,
+        "failed": 0,
+        "wins": 1,
+        "losses": 2,
+        "draws": 0,
+        "winRate": 0.3333333333333333,
+        "aiScore": 41.666666666666664,
+        "oppScore": 61.333333333333336,
+        "aiHqEnd": 460,
+        "oppHqEnd": 1250.6666666666667,
+        "aiRelayTaken": 1940,
+        "aiRelayHold": 124.53333333333335,
+        "oppRelayHold": 188.6,
+        "aiUnitsLost": 1,
+        "decisions": 12.666666666666666,
+        "latency": 9309.666666666666,
+        "invalid": 0,
+        "errors": 0,
+        "violations": 0,
+        "agent": "gemini:gemini-3.5-flash"
+      },
+      "matchIds": [
+        "match-2026-11-29T18-03-03-TVA6VC-taiji",
+        "match-2026-11-29T18-06-51-5RRN2B-taiji",
+        "match-2026-11-29T18-11-58-2ZCZ3H-taiji"
+      ]
+    },
+    {
+      "pc": "pc1",
+      "side": "red",
+      "id": "taiji-pc1-aired",
+      "exitCode": 0,
+      "agg": {
+        "played": 3,
+        "failed": 0,
+        "wins": 1,
+        "losses": 2,
+        "draws": 0,
+        "winRate": 0.3333333333333333,
+        "aiScore": 57,
+        "oppScore": 58.666666666666664,
+        "aiHqEnd": 578.3333333333334,
+        "oppHqEnd": 658,
+        "aiRelayTaken": 1760,
+        "aiRelayHold": 185.93333333333337,
+        "oppRelayHold": 174.16666666666666,
+        "aiUnitsLost": 1,
+        "decisions": 12.333333333333334,
+        "latency": 9686.666666666666,
+        "invalid": 0,
+        "errors": 0,
+        "violations": 0,
+        "agent": "gemini:gemini-3.5-flash"
+      },
+      "matchIds": [
+        "match-2026-11-29T18-17-10-ZQWGKF-taiji",
+        "match-2026-11-29T18-20-38-VTJAVP-taiji",
+        "match-2026-11-29T18-24-49-AE38CN-taiji"
+      ]
+    },
+    {
+      "pc": "pc2",
+      "side": "blue",
+      "id": "taiji-pc2-aiblue",
+      "exitCode": 0,
+      "agg": {
+        "played": 3,
+        "failed": 0,
+        "wins": 1,
+        "losses": 2,
+        "draws": 0,
+        "winRate": 0.3333333333333333,
+        "aiScore": 47.666666666666664,
+        "oppScore": 65.66666666666667,
+        "aiHqEnd": 419.3333333333333,
+        "oppHqEnd": 1120,
+        "aiRelayTaken": 1980,
+        "aiRelayHold": 126.63333333333334,
+        "oppRelayHold": 194.36666666666667,
+        "aiUnitsLost": 2,
+        "decisions": 13.333333333333334,
+        "latency": 9382.333333333334,
+        "invalid": 0,
+        "errors": 0,
+        "violations": 0,
+        "agent": "gemini:gemini-3.5-flash"
+      },
+      "matchIds": [
+        "match-2026-11-29T18-28-37-D8E3YY-taiji",
+        "match-2026-11-29T18-32-49-3UZ4FG-taiji",
+        "match-2026-11-29T18-37-57-ED99CT-taiji"
+      ]
+    },
+    {
+      "pc": "pc2",
+      "side": "red",
+      "id": "taiji-pc2-aired",
+      "exitCode": 0,
+      "agg": {
+        "played": 3,
+        "failed": 0,
+        "wins": 2,
+        "losses": 1,
+        "draws": 0,
+        "winRate": 0.6666666666666666,
+        "aiScore": 71.33333333333333,
+        "oppScore": 58.666666666666664,
+        "aiHqEnd": 600,
+        "oppHqEnd": 460,
+        "aiRelayTaken": 1280,
+        "aiRelayHold": 187.63333333333333,
+        "oppRelayHold": 125.13333333333333,
+        "aiUnitsLost": 2.6666666666666665,
+        "decisions": 15.333333333333334,
+        "latency": 8822.333333333334,
+        "invalid": 0,
+        "errors": 0,
+        "violations": 0,
+        "agent": "gemini:gemini-3.5-flash"
+      },
+      "matchIds": [
+        "match-2026-11-29T18-43-00-AXMHLJ-taiji",
+        "match-2026-11-29T18-47-11-735DPP-taiji",
+        "match-2026-11-29T18-51-42-SNED7U-taiji"
+      ]
+    }
+  ]
+}
