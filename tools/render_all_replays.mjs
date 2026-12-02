@@ -32,6 +32,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { cardHtml } from './replay_card.mjs';  // 片頭資訊卡（藍在左、紅在右）
 
 // ---------- 參數 ----------
 const argv = process.argv.slice(2);
@@ -132,17 +133,6 @@ const page = await ctx.newPage();
 const cardPage = await ctx.newPage();
 await cardPage.setViewportSize({ width: 1920, height: 1080 });
 
-function cardHtml(j) {
-  const color = j.result === '勝' ? '#22c55e' : j.result === '敗' ? '#ef4444' : '#eab308';
-  const aiSide = j.side === 'aiblue' ? '藍方' : '紅方';
-  return `<html><body style="margin:0;width:1920px;height:1080px;background:#0f172a;color:#f8fafc;font-family:'Microsoft JhengHei','Noto Sans CJK TC',sans-serif;display:flex;flex-direction:column;justify-content:center;padding-left:180px;box-sizing:border-box;border-left:18px solid ${j.version === '看圖決策版' ? '#38bdf8' : '#f59e0b'}">
-  <div style="font-size:44px;color:#94a3b8">AI 視覺戰術沙盤競技場｜${j.version}${j.version === '看圖決策版' ? '（只看截圖）' : '（每 10 秒文字戰報）'}</div>
-  <div style="font-size:96px;font-weight:700;margin:24px 0">${j.short}</div>
-  <div style="font-size:56px">對手 ${j.pc}｜AI 為${aiSide}｜第 ${j.idx} 場｜地圖 ${j.map === 'taiji' ? '太極雙環' : '要塞破襲'}</div>
-  <div style="font-size:64px;margin-top:36px">結果：<b style="color:${color}">AI ${j.result}</b>　<span style="font-size:44px;color:#cbd5e1">${j.reason}</span></div>
-  <div style="font-size:40px;color:#94a3b8;margin-top:24px">${j.score}　｜　回放 ${j.id}${j.seed ? `｜種子 ${j.seed}` : ''}</div>
-  </body></html>`;
-}
 const ff = (args) => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args], { stdio: ['ignore', 'ignore', 'pipe'] });
 const hasAudio = (f) => execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', f]).toString().trim() !== '';
 
@@ -159,6 +149,7 @@ for (const j of todo) {
     await cardPage.setContent(cardHtml(j));
     const cardPng = j.out.replace(/\.mp4$/, '.card.png');
     await cardPage.screenshot({ path: cardPng });
+    // 截完片頭卡要把焦點切回 3D 分頁，否則背景分頁會被 Chromium 降頻（rAF 變慢，錄到逾時）
     await page.bringToFront();
 
     // 2) 載入回放（用頁面的「匯入」功能，不需要放進伺服器 replays）

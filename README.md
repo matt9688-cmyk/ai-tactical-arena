@@ -164,6 +164,7 @@ node tools/render_all_replays.mjs --release . --out ./full_replays
 |---|---|
 | `tools/normalize_audio.mjs` | 把所有影片的遊戲音效調到 −16 LUFS（只重新編碼聲音，畫面不動），適合上傳前使用 |
 | `tools/make_upload_list.mjs` | 依 `index.csv` 產生 YouTube 上傳清單（標題、說明、播放清單） |
+| `tools/recard_replays.mjs` | 把已錄好影片的開頭資訊卡換成新格式（不用重錄） |
 
 > 疑難排解：若錄到一半逾時，通常是 3D 分頁被瀏覽器當成背景分頁而降頻。請確認視窗沒有被最小化或完全遮住。
 

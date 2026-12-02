@@ -9,6 +9,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { matchTitle, sides } from './replay_card.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1]; };
@@ -78,14 +79,18 @@ for (const p of playlists) {
     const file = r['影片'].replace(/\\/g, '/');
     const id = path.basename(file).replace(/\.mp4$/, '').split('_').slice(4).join('_');
     const side = r['AI邊'] === 'AI藍方' ? '藍方' : '紅方';
-    const title = `【${VERSION[p.ver]?.tag || p.ver}】${p.m.name} vs ${r['對手']}｜AI ${side}｜第 ${r['場次']} 場｜AI ${r['結果']}`.slice(0, 100);
+    const row = { version: p.ver, short: p.short, pc: r['對手'], side: r['AI邊'], idx: r['場次'], result: r['結果'] };
+    const title = matchTitle(row);
+    const sd = sides(row);
     const desc = [
       `AI 視覺戰術沙盤競技場｜完整回放（${p.ver}）`,
       '',
       VERSION[p.ver]?.desc || '',
       '',
       `模型：${p.m.name}${p.m.think && p.m.think !== '—' ? `（思考強度：${p.m.think}）` : ''}`,
-      `對手：${PC_DESC[r['對手']] || r['對手']}｜AI 為${side}｜地圖：${MAP_OF(file)}`,
+      `藍方：${sd.aiBlue ? sd.blue : PC_DESC[r['對手']] || r['對手']}`,
+      `紅方：${sd.aiBlue ? PC_DESC[r['對手']] || r['對手'] : sd.red}`,
+      `AI 為${side}｜第 ${r['場次']} 場｜地圖：${MAP_OF(file)}`,
       `結果：AI ${r['結果']}${r['結束原因'] ? `（${r['結束原因']}）` : ''}`,
       r['終局評分'] ? `終局評分：${r['終局評分']}` : '',
       `回放 ID：${id}（可在 repo 的 3D 工作室重播並重算驗證）`,
