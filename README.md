@@ -108,6 +108,67 @@ results/         各模型的比賽摘要與紀錄
 tools/           發布前檢查工具
 ```
 
+---
+
+## 🎬 自己產生完整回放影片
+
+repo 內附的回放檔（`results/vision/**/replays/*.replay.json` 與 `v33/replays/C-*.replay.json`）都能在 3D 工作室重播。想一次把全部對戰輸出成影片，可以用 `tools/render_all_replays.mjs`。
+
+### 需要
+
+| 項目 | 說明 |
+|---|---|
+| Node.js 20 以上 | 執行伺服器與腳本 |
+| ffmpeg／ffprobe | 放在 PATH 中，用來轉檔 |
+| Playwright＋Chromium | `npm i -D playwright` 後執行 `npx playwright install chromium` |
+| 有 GPU 的電腦 | 3D 畫面用 WebGL 即時繪製；錄製時瀏覽器視窗不要最小化，也不要讓電腦睡眠 |
+
+### 步驟
+
+```bash
+# 1. 在 repo 根目錄啟動伺服器（保持執行）
+node v33/server.mjs
+
+# 2. 另開一個終端機，先列出清單與預估時間（不錄）
+node tools/render_all_replays.mjs --release . --out ./full_replays --list
+
+# 3. 試錄一場，確認畫面、音效與結算畫面
+node tools/render_all_replays.mjs --release . --out ./full_replays --filter 62X3BW
+
+# 4. 全部錄製（已存在的影片會跳過，中斷後重跑同一個指令即可續錄）
+node tools/render_all_replays.mjs --release . --out ./full_replays
+```
+
+### 常用選項
+
+| 選項 | 作用 | 預設 |
+|---|---|---|
+| `--filter 關鍵字` | 只錄版本、模型、對手或回放 ID 含關鍵字的場次，例如 `資訊決策版`、`3.8 Flash`、`PC2` | 全部 |
+| `--speed 1\|2\|4` | 完整版的播放倍速 | `1` |
+| `--style highlight` | 精華版：平時 4 倍快轉，高光時刻 0.5 倍慢動作 | `full` |
+| `--view god\|blue\|red` | 上帝視角或單方迷霧視角 | `god` |
+| `--cam auto\|tactical\|orbit` | 鏡頭模式 | `auto` |
+| `--no-audio` | 不錄遊戲音效 | 錄 |
+| `--crf N` | H.264 品質，數字越大檔案越小 | `20` |
+
+### 輸出
+
+- 每場一支 1080p MP4：開頭 3 秒資訊卡（版本、模型、對手、AI 所在方、勝負、終局評分），接著是整場回放。
+- 依「看圖決策版／資訊決策版 → 模型設定」分資料夾，檔名例：`PC2_AI紅方_第02場_勝_match-2026-11-30T04-52-31-62X3BW-taiji.mp4`。
+- 自動產生 `INDEX.md` 與 `index.csv`（Excel 可直接開）。
+- 參考數據：作者電腦上 1x 錄完 85 場約 5.5 小時，總容量約 2.1 GB。
+
+### 選用工具
+
+| 腳本 | 用途 |
+|---|---|
+| `tools/normalize_audio.mjs` | 把所有影片的遊戲音效調到 −16 LUFS（只重新編碼聲音，畫面不動），適合上傳前使用 |
+| `tools/make_upload_list.mjs` | 依 `index.csv` 產生 YouTube 上傳清單（標題、說明、播放清單） |
+
+> 疑難排解：若錄到一半逾時，通常是 3D 分頁被瀏覽器當成背景分頁而降頻。請確認視窗沒有被最小化或完全遮住。
+
+---
+
 ## 授權
 
 程式碼：MIT（`LICENSE`）。規則書、戰術提示詞、文件與圖表：CC BY 4.0（`LICENSE-docs.md`）。`v2/vendor/three.min.js` 依其原授權（MIT）。
